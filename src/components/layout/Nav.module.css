@@ -172,7 +172,8 @@
 .dropdownList {
   position: absolute;
   top: calc(100% + 10px);
-  left: -16px;
+  /* Opens from its right edge: Reservar sits on the right side of the bar. */
+  right: -16px;
   min-width: 230px;
   margin: 0;
   padding: 8px 0;
@@ -218,6 +219,11 @@
 }
 
 @media (max-width: 760px) {
+  /* Icons only: the cart sits next to the burger. */
+  .right {
+    gap: 14px;
+  }
+
   .desktopOnly {
     display: none;
   }

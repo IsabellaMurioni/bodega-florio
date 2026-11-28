@@ -98,6 +98,11 @@
   text-decoration: none;
 }
 
+/* Keep the name white on hover (the global a:hover would turn it bordeaux on the red page). */
+.detail:hover {
+  color: inherit;
+}
+
 /* Summary over the lower part of the bottle area, on hover/focus (pointer devices only). */
 .bottleArea {
   position: relative;

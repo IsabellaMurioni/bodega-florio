@@ -14,7 +14,7 @@ const reserveLinks = [
   { to: '/enoturismo', label: 'Visitas y degustaciones' },
 ];
 
-const rightLinks = [
+const pageLinks = [
   { to: '/enoturismo', label: 'Enoturismo' },
   { to: '/vinos', label: 'Vinos' },
 ];
@@ -136,19 +136,37 @@ function Nav() {
     >
       <nav className={styles.bar} aria-label="Principal">
         <div className={styles.left}>
+          {pageLinks.map(({ to, label }, i) => (
+            <NavLink
+              key={to}
+              to={to}
+              className={(state) => `${linkClass(state)} ${styles.reveal} ${styles.desktopOnly}`}
+              style={{ '--i': i } as CSSProperties}
+            >
+              {label}
+            </NavLink>
+          ))}
+        </div>
+
+        <Link to="/" className={styles.logo} aria-label="Bodega Florio, inicio">
+          <img src={logoWhite} alt="" width={410} height={140} className={styles.logoWhite} />
+          <img src={logoBordeaux} alt="" width={410} height={140} className={styles.logoBordeaux} />
+        </Link>
+
+        <div className={styles.right}>
           <a
             href={TIENDA_URL}
             target="_blank"
             rel="noopener"
             className={`${styles.link} ${styles.reveal} ${styles.desktopOnly}`}
-            style={{ '--i': 0 } as CSSProperties}
+            style={{ '--i': 2 } as CSSProperties}
           >
             Tienda <ArrowUpRight />
           </a>
           <div
             ref={dropdownRef}
             className={`${styles.dropdown} ${styles.reveal} ${styles.desktopOnly}`}
-            style={{ '--i': 1 } as CSSProperties}
+            style={{ '--i': 3 } as CSSProperties}
           >
             <button
               type="button"
@@ -178,24 +196,6 @@ function Nav() {
           >
             <CartIcon size={24} />
           </a>
-        </div>
-
-        <Link to="/" className={styles.logo} aria-label="Bodega Florio, inicio">
-          <img src={logoWhite} alt="" width={410} height={140} className={styles.logoWhite} />
-          <img src={logoBordeaux} alt="" width={410} height={140} className={styles.logoBordeaux} />
-        </Link>
-
-        <div className={styles.right}>
-          {rightLinks.map(({ to, label }, i) => (
-            <NavLink
-              key={to}
-              to={to}
-              className={(state) => `${linkClass(state)} ${styles.reveal} ${styles.desktopOnly}`}
-              style={{ '--i': i + 2 } as CSSProperties}
-            >
-              {label}
-            </NavLink>
-          ))}
           <button
             ref={burgerRef}
             type="button"
