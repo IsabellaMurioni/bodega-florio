@@ -1,4 +1,4 @@
-/* White hero under the transparent nav (the route uses the light nav theme). */
+/* White hero under the transparent nav (routes using it set the light nav theme). */
 .hero {
   display: grid;
   place-content: center;

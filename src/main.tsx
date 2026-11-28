@@ -44,7 +44,7 @@ const router = createBrowserRouter([
         Component: VinoDetalle,
         handle: { noHero: true, theme: 'bordeaux' },
       },
-      { path: 'reservas', Component: Reservas },
+      { path: 'reservas', Component: Reservas, handle: { theme: 'light' } },
       { path: 'contacto', Component: Contacto },
       ...devRoutes,
       { path: '*', Component: NotFound, handle: { noHero: true } },

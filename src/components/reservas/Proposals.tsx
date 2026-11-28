@@ -1,5 +1,7 @@
+import Button from '@/components/ui/Button';
+import ImagePlaceholder from '@/components/ui/ImagePlaceholder';
 import Reveal from '@/components/ui/Reveal';
-import SectionHeading from '@/components/ui/SectionHeading';
+import RevealText from '@/components/ui/RevealText';
 import { contactReasons } from '@/data/contact';
 import { proposals } from '@/data/proposals';
 import { buildWhatsAppUrl } from '@/services/whatsapp';
@@ -7,58 +9,53 @@ import styles from './Proposals.module.css';
 
 const turismo = contactReasons.find((reason) => reason.id === 'turismo');
 
+/** The proposals as large alternating rows: photo on one side, text and "Reservar" on the other. */
 function Proposals() {
   return (
     <section className={styles.section} aria-labelledby="propuestas-title">
-      <div className="container">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Elegí tu experiencia"
-            title={<span id="propuestas-title">Nuestras propuestas</span>}
-          />
-        </Reveal>
+      <RevealText
+        as="h2"
+        id="propuestas-title"
+        className={styles.heading}
+        lines={['Nuestras propuestas']}
+      />
 
-        <ol className={styles.list}>
-          {proposals.map(({ id, title, summary, includes, duration, price }, index) => (
-            <li key={id}>
-              <Reveal delay={index * 100} className={styles.item}>
-                <span className={styles.number} aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
+      <ol className={styles.list}>
+        {proposals.map(({ id, title, summary, includes, duration, price }, index) => (
+          <li key={id} className={styles.row}>
+            <Reveal className={styles.media}>
+              <ImagePlaceholder label={title} ratio="4 / 3" className={styles.photo} />
+            </Reveal>
 
-                <div>
-                  <h3 className={styles.title}>{title}</h3>
-                  <p className={styles.summary}>{summary}</p>
-                  {includes.length > 0 && (
-                    <ul className={styles.includes}>
-                      {includes.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-
-                <div className={styles.meta}>
-                  {duration && <p className={styles.detail}>{duration}</p>}
-                  <p className={price ? styles.detail : styles.pending}>
-                    {price ?? 'Precio a confirmar'}
-                  </p>
-                  {turismo && (
-                    <a
-                      href={buildWhatsAppUrl(turismo.whatsapp, `Hola, quiero reservar: ${title}.`)}
-                      target="_blank"
-                      rel="noopener"
-                      className={styles.link}
-                    >
-                      Reservar esta propuesta →
-                    </a>
-                  )}
-                </div>
+            <div className={styles.body}>
+              <span className={styles.number} aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <RevealText as="h3" className={styles.title} lines={[title]} />
+              <Reveal className={styles.details}>
+                <p className={styles.summary}>{summary}</p>
+                {includes.length > 0 && (
+                  <ul className={styles.includes}>
+                    {includes.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+                {(duration || price) && (
+                  <p className={styles.meta}>{[duration, price].filter(Boolean).join(' · ')}</p>
+                )}
+                {turismo && (
+                  <Button
+                    href={buildWhatsAppUrl(turismo.whatsapp, `Hola, quiero reservar: ${title}.`)}
+                  >
+                    Reservar
+                  </Button>
+                )}
               </Reveal>
-            </li>
-          ))}
-        </ol>
-      </div>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

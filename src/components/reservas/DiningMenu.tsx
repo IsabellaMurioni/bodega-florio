@@ -3,7 +3,10 @@ import SectionHeading from '@/components/ui/SectionHeading';
 import { menuSections } from '@/data/proposals';
 import styles from './DiningMenu.module.css';
 
+/** The restaurant menu. Hidden until at least one dish is loaded in src/data/proposals.ts. */
 function DiningMenu() {
+  if (!menuSections.some((section) => section.dishes.length > 0)) return null;
+
   return (
     <section className={styles.section} aria-labelledby="menu-title">
       <div className="container">
