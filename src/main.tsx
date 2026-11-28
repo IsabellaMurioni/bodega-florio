@@ -37,7 +37,7 @@ const router = createBrowserRouter([
     Component: Layout,
     children: [
       { index: true, Component: Home },
-      { path: 'enoturismo', Component: Enoturismo },
+      { path: 'enoturismo', Component: Enoturismo, handle: { theme: 'light' } },
       { path: 'vinos', Component: Vinos, handle: { noHero: true, theme: 'bordeaux' } },
       {
         path: 'vinos/:slug',

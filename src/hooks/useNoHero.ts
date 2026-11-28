@@ -5,9 +5,14 @@ export function useNoHero() {
   return useMatches().some((match) => (match.handle as { noHero?: boolean } | undefined)?.noHero);
 }
 
-/** Page theme from `handle: { theme: 'bordeaux' }` (whole page on bordeaux), if any. */
+export type PageTheme = 'bordeaux' | 'light';
+
+/**
+ * Page theme from the route handle, if any: `theme: 'bordeaux'` (whole page on bordeaux) or
+ * `theme: 'light'` (white hero under the transparent nav, so the nav starts in bordeaux).
+ */
 export function usePageTheme() {
   return useMatches()
-    .map((match) => (match.handle as { theme?: 'bordeaux' } | undefined)?.theme)
+    .map((match) => (match.handle as { theme?: PageTheme } | undefined)?.theme)
     .find(Boolean);
 }

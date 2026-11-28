@@ -1,48 +1,88 @@
 .section {
-  padding-block: var(--section-padding);
-  border-top: 1px solid var(--color-rule);
-}
-
-.eyebrow {
-  margin-bottom: var(--space-7);
-  color: var(--color-bordeaux);
-}
-
-.steps {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-6);
-  padding: 0;
-  list-style: none;
-}
-
-.step {
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--color-gold);
-}
-
-.number {
-  display: block;
-  margin-bottom: var(--space-4);
-  font-family: var(--font-display);
-  font-size: var(--text-h1);
-  line-height: 1;
+  gap: 56px;
+  padding: var(--space-lg) var(--space-sm);
+  background-color: var(--color-white);
   color: var(--color-bordeaux);
 }
 
 .title {
-  font-size: var(--text-lead);
-  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--display-m);
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.viewport {
+  overflow: hidden;
+}
+
+.track {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  gap: 12px;
+}
+
+/* Arched top, like a doorway. */
+.photo {
+  margin-bottom: 8px;
+  border-radius: 999px 999px 0 0;
+}
+
+.number {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1;
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: var(--display-card);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
 .text {
-  margin-top: var(--space-3);
-  color: var(--color-muted);
+  color: var(--color-ink);
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
 }
 
+/* Mobile: Embla carousel, about one and a half cards visible. */
 @media (max-width: 760px) {
-  .steps {
-    grid-template-columns: 1fr;
-    gap: var(--space-7);
+  .section {
+    gap: 40px;
+    padding: 80px 0;
+  }
+
+  .title {
+    padding-inline: 20px;
+  }
+
+  .viewport {
+    padding-inline: 20px;
+  }
+
+  .track {
+    display: flex;
+    gap: 0;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .slide {
+    flex: 0 0 72%;
+    min-width: 0;
+    padding-right: 16px;
   }
 }

@@ -1,4 +1,34 @@
-import type { ExperienceStep, VisitHours, VisitorTestimonial } from '@/types';
+import { wines } from '@/data/wines';
+import type { ExperienceStep, VisitHours } from '@/types';
+
+const FOUNDED = 1912;
+
+export const enoturismoHero = {
+  eyebrow: 'Maipú · Mendoza',
+  title: 'Enoturismo',
+  photoLabel: 'Visitantes recorriendo el viñedo',
+};
+
+// Historia: rewritten from the old site's text, no facts added.
+export const historia = {
+  eyebrow: 'Nuestra historia',
+  titleLines: ['Una historia', 'desde 1912'],
+  paragraphs: [
+    'Bodega Florio fue fundada en 1912 por Antonio Florio, un inmigrante italiano que trajo su tradición vitivinícola a Mendoza.',
+    'Con los años se sumaron dos familias argentinas, que ampliaron la gama de la casa: vinos dulces naturales, varietales tintos, vinos de guarda y espumantes.',
+    'Más tarde, la bodega abrió sus puertas al turismo, con recorridos, degustaciones y experiencias.',
+  ],
+  photoLabel: 'La fachada histórica de la bodega',
+};
+
+/** Big numbers band. Years of history and the wine count follow the calendar and the catalog. */
+export const enoturismoStats = [
+  { value: FOUNDED, label: 'Año de fundación' },
+  { value: new Date().getFullYear() - FOUNDED, label: 'Años de historia' },
+  { value: wines.length, label: 'Vinos' },
+];
+
+export const experienceTitle = 'La experiencia';
 
 export const experienceSteps: ExperienceStep[] = [
   {
@@ -24,39 +54,3 @@ export const visitHours: VisitHours = {
   languages: 'Visitas guiadas en español e inglés.',
   pending: 'Confirmar domingos, duración y precio.',
 };
-
-// Sample testimonials (placeholder copy until real ones are collected).
-export const visitorTestimonials: VisitorTestimonial[] = [
-  {
-    quote: 'Vinimos por el malbec, nos quedamos por la sobremesa.',
-    who: 'Grupo de amigos, Buenos Aires',
-    isSample: true,
-  },
-  {
-    quote: 'La vista a la Cordillera desde el viñedo no se olvida.',
-    who: 'Pareja, Córdoba',
-    isSample: true,
-  },
-  { quote: 'El mejor asado que comimos en Mendoza.', who: 'Familia, Rosario', isSample: true },
-  {
-    quote: 'Nos explicaron todo el proceso con una pasión total.',
-    who: 'Turistas, España',
-    isSample: true,
-  },
-  {
-    quote: 'Volvimos al año siguiente con más amigos.',
-    who: 'Grupo, Buenos Aires',
-    isSample: true,
-  },
-  { quote: 'La cata fue el punto más alto del viaje.', who: 'Pareja, Chile', isSample: true },
-  {
-    quote: 'Un lugar con historia de verdad, se siente.',
-    who: 'Visitante, Brasil',
-    isSample: true,
-  },
-  {
-    quote: 'Ideal para una tarde larga entre viñedos.',
-    who: 'Familia, Buenos Aires',
-    isSample: true,
-  },
-];

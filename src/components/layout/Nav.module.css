@@ -47,6 +47,20 @@
   opacity: 0;
 }
 
+/* Light pages (/enoturismo): white hero, so the transparent top state uses bordeaux text and logo. */
+.header.light {
+  --nav-fg: var(--color-bordeaux);
+  --color-focus: var(--color-bordeaux);
+}
+
+.light .logoWhite {
+  opacity: 0;
+}
+
+.light .logoBordeaux {
+  opacity: 1;
+}
+
 .bar {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);

@@ -58,7 +58,9 @@ function Caret() {
 function Nav() {
   const { pathname } = useLocation();
   const noHero = useNoHero();
-  const dark = usePageTheme() === 'bordeaux';
+  const theme = usePageTheme();
+  const dark = theme === 'bordeaux';
+  const light = theme === 'light';
   const introDone = useIntro();
   // Menu and dropdown are tied to the path they were opened on, so any route change closes them.
   const [menuOn, setMenuOn] = useState<string | null>(null);
@@ -130,7 +132,12 @@ function Nav() {
 
   return (
     <header
-      className={[styles.header, introDone && styles.ready, dark && styles.dark]
+      className={[
+        styles.header,
+        introDone && styles.ready,
+        dark && styles.dark,
+        light && styles.light,
+      ]
         .filter(Boolean)
         .join(' ')}
     >
@@ -154,19 +161,10 @@ function Nav() {
         </Link>
 
         <div className={styles.right}>
-          <a
-            href={TIENDA_URL}
-            target="_blank"
-            rel="noopener"
-            className={`${styles.link} ${styles.reveal} ${styles.desktopOnly}`}
-            style={{ '--i': 2 } as CSSProperties}
-          >
-            Tienda <ArrowUpRight />
-          </a>
           <div
             ref={dropdownRef}
             className={`${styles.dropdown} ${styles.reveal} ${styles.desktopOnly}`}
-            style={{ '--i': 3 } as CSSProperties}
+            style={{ '--i': 2 } as CSSProperties}
           >
             <button
               type="button"
@@ -187,6 +185,15 @@ function Nav() {
               ))}
             </ul>
           </div>
+          <a
+            href={TIENDA_URL}
+            target="_blank"
+            rel="noopener"
+            className={`${styles.link} ${styles.reveal} ${styles.desktopOnly}`}
+            style={{ '--i': 3 } as CSSProperties}
+          >
+            Tienda <ArrowUpRight />
+          </a>
           <a
             href={TIENDA_URL}
             target="_blank"

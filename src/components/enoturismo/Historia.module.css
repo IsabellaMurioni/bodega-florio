@@ -1,0 +1,50 @@
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-sm);
+  background-color: var(--color-white);
+  color: var(--color-ink);
+  /* Home's "Nuestra historia" link lands here, below the compact nav. */
+  scroll-margin-top: var(--nav-h-compact);
+}
+
+.text {
+  display: grid;
+  gap: 28px;
+  color: var(--color-bordeaux);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--display-m);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.body {
+  display: grid;
+  gap: 18px;
+  max-width: 34rem;
+  color: var(--color-ink);
+  font-size: var(--body-lead);
+  line-height: var(--body-leading);
+}
+
+.photo {
+  border-radius: 0;
+}
+
+@media (max-width: 760px) {
+  .section {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 80px 20px;
+  }
+
+  .body {
+    font-size: 17px;
+  }
+}
