@@ -1,7 +1,7 @@
 /* R3b footer: one centered block (logo, four columns, legal line). */
 .footer {
   --color-focus: var(--color-gold);
-  padding: var(--space-md) var(--space-sm) 32px;
+  padding: var(--space-sm) var(--space-sm) 32px;
   background-color: var(--color-bordeaux-dark);
   color: var(--color-white);
 }
@@ -19,7 +19,7 @@
 
 .inner {
   display: grid;
-  gap: 56px;
+  gap: 48px;
   max-width: 1200px;
   margin-inline: auto;
 }
@@ -33,8 +33,8 @@
 }
 
 .logo img {
-  width: 64px;
-  height: 64px;
+  width: 88px;
+  height: 88px;
 }
 
 .columns {
@@ -104,7 +104,7 @@
 /* Single centered column on phones. */
 @media (max-width: 599px) {
   .footer {
-    padding: 64px 20px 28px;
+    padding: 32px 20px 28px;
   }
 
   .inner {
@@ -112,8 +112,8 @@
   }
 
   .logo img {
-    width: 52px;
-    height: 52px;
+    width: 68px;
+    height: 68px;
   }
 
   .columns {

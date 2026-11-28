@@ -152,6 +152,13 @@
   }
 }
 
+/* Bordeaux pages (/vinos, html[data-nav-size='full']): the bar never shrinks, so the compact
+   sizes (and with them --header-height) equal the top-state ones, desktop and mobile. */
+:root[data-nav-size='full'] {
+  --nav-h-compact: var(--nav-h-top);
+  --nav-logo-compact: var(--nav-logo-top);
+}
+
 /* Scrolled: sticky content sits right below the compact bar. */
 :root[data-nav='compact'] {
   --header-height: var(--nav-h-compact);

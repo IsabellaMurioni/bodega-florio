@@ -96,6 +96,16 @@ function Nav() {
     };
   }, [noHero]);
 
+  // Bordeaux pages (/vinos) keep the full top-state size even when scrolled.
+  useEffect(() => {
+    if (!dark) return;
+    const root = document.documentElement;
+    root.dataset.navSize = 'full';
+    return () => {
+      delete root.dataset.navSize;
+    };
+  }, [dark]);
+
   // Close the "Reservar" dropdown on outside click or Escape.
   useEffect(() => {
     if (!dropdownOpen) return;

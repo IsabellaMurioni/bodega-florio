@@ -90,7 +90,7 @@ function Footer() {
       <div className={styles.inner}>
         <Reveal className={styles.logoWrap}>
           <Link to="/" className={styles.logo}>
-            <img src={markWhite} alt="Bodega Florio" width={64} height={64} />
+            <img src={markWhite} alt="Bodega Florio" width={88} height={88} />
           </Link>
         </Reveal>
 
