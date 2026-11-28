@@ -1,0 +1,291 @@
+.page {
+  --rule: rgb(255 255 255 / 0.2);
+}
+
+/* ---- Hero: one screen below the nav, giant name behind the bottle ---- */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  height: calc(100svh - var(--header-height));
+  min-height: 520px;
+  padding: 16px var(--space-sm) 32px;
+  overflow: hidden;
+}
+
+.back {
+  justify-self: start;
+  z-index: 2;
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+  color: var(--color-white);
+  font-size: 10px;
+  font-weight: var(--ui-weight);
+  letter-spacing: 2.5px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.title {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  z-index: 0;
+  width: max-content;
+  max-width: 100%;
+  translate: -50% -50%;
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: min(var(--display-xl), 15vw);
+  font-weight: 400;
+  line-height: 0.9;
+  text-align: center;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.heroBottle {
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  width: auto;
+  height: clamp(260px, 56svh, 560px);
+  filter: drop-shadow(0 24px 22px rgb(0 0 0 / 0.4));
+}
+
+.heroInfo {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  text-align: center;
+}
+
+.meta {
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  list-style: none;
+}
+
+/* ---- Description + tasting notes ---- */
+.about {
+  display: grid;
+  gap: 56px;
+  padding: var(--space-md) var(--space-lg);
+  border-top: 1px solid var(--rule);
+}
+
+.description {
+  max-width: 44rem;
+  margin-inline: auto;
+  font-size: var(--body-lead);
+  line-height: var(--body-leading);
+  text-align: center;
+}
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+}
+
+.note {
+  display: grid;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.sectionTitle {
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: clamp(36px, 3.4vw, 48px);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* ---- Technical sheet: sticky bottle left, data scrolling right ---- */
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border-top: 1px solid var(--rule);
+}
+
+.sheetBottle {
+  position: sticky;
+  top: var(--header-height);
+  align-self: start;
+  display: grid;
+  place-items: center;
+  height: calc(100svh - var(--header-height));
+  border-right: 1px solid var(--rule);
+}
+
+.sheetBottle svg {
+  width: auto;
+  height: clamp(260px, 60svh, 480px);
+  filter: drop-shadow(0 20px 18px rgb(0 0 0 / 0.35));
+}
+
+.sheetData {
+  display: grid;
+  align-content: center;
+  gap: 32px;
+  padding: var(--space-md) var(--space-sm);
+}
+
+.rows {
+  margin: 0;
+}
+
+.row {
+  display: grid;
+  gap: 6px;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.row dt {
+  font-size: 10px;
+  font-weight: var(--ui-weight);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}
+
+.row dd {
+  margin: 0;
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
+}
+
+/* ---- Buy band ---- */
+.buy {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  padding: var(--space-md) var(--space-sm);
+  border-top: 1px solid var(--rule);
+  text-align: center;
+}
+
+.buyName {
+  font-family: var(--font-display);
+  font-size: var(--display-m);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* ---- Other wines ---- */
+.related {
+  display: grid;
+  gap: 32px;
+  padding: var(--space-md) var(--space-sm);
+  border-top: 1px solid var(--rule);
+}
+
+.relatedList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px 12px;
+  color: var(--color-white);
+  text-align: center;
+  text-decoration: none;
+}
+
+.cardBottle {
+  width: auto;
+  height: clamp(150px, 16vw, 220px);
+  margin-bottom: 10px;
+  filter: drop-shadow(0 14px 12px rgb(0 0 0 / 0.3));
+  transition: transform var(--dur-ui) var(--ease-curtain);
+}
+
+.card:hover .cardBottle,
+.card:focus-visible .cardBottle {
+  transform: translateY(-8px);
+}
+
+.cardName {
+  font-family: var(--font-display);
+  font-size: var(--display-card);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.cardLine {
+  font-size: 10px;
+  font-weight: var(--ui-weight);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    min-height: 480px;
+    padding: 12px 20px 24px;
+  }
+
+  .title {
+    top: 40%;
+    font-size: 19vw;
+  }
+
+  .about {
+    gap: 40px;
+    padding: 56px 20px;
+  }
+
+  .description {
+    font-size: 17px;
+  }
+
+  .sheet {
+    grid-template-columns: 1fr;
+  }
+
+  .sheetBottle {
+    position: static;
+    height: auto;
+    padding-block: 40px 0;
+    border-right: 0;
+  }
+
+  .sheetBottle svg {
+    height: 300px;
+  }
+
+  .sheetData {
+    padding: 32px 20px 56px;
+  }
+
+  .buy,
+  .related {
+    padding: 56px 20px;
+  }
+
+  .relatedList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .cardName {
+    font-size: 18px;
+  }
+}

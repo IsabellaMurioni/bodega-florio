@@ -1,3 +1,4 @@
+import { Link, useLocation } from 'react-router';
 import BottlePlaceholder from '@/components/ui/BottlePlaceholder';
 import Button from '@/components/ui/Button';
 import Reveal from '@/components/ui/Reveal';
@@ -15,6 +16,7 @@ interface WineLineGridProps {
 /** One line in the grid view: sticky left column (name, description, button) + 2-column cards. */
 function WineLineGrid({ line, wines }: WineLineGridProps) {
   const wholesale = line.id === 'industriales';
+  const { search } = useLocation();
 
   return (
     <section className={styles.line} aria-labelledby={`linea-${line.id}`}>
@@ -47,16 +49,24 @@ function WineLineGrid({ line, wines }: WineLineGridProps) {
           return (
             <li key={wine.id} className={styles.card}>
               <Reveal className={styles.cardInner}>
-                <div className={styles.bottleArea}>
-                  <BottlePlaceholder
-                    label={wine.name}
-                    height={260}
-                    color="#240303"
-                    className={styles.bottle}
-                  />
-                  <p className={styles.summary}>{wine.summary}</p>
-                </div>
-                <h3 className={styles.name}>{wine.name}</h3>
+                {/* Bottle and name open the detail page; the buy button stays a separate link. */}
+                <Link
+                  to={`/vinos/${wine.id}`}
+                  state={{ from: search }}
+                  className={styles.detail}
+                  aria-label={`${wine.name}: ver ficha`}
+                >
+                  <span className={styles.bottleArea}>
+                    <BottlePlaceholder
+                      label={wine.name}
+                      height={260}
+                      color="#240303"
+                      className={styles.bottle}
+                    />
+                    <span className={styles.summary}>{wine.summary}</span>
+                  </span>
+                  <h3 className={styles.name}>{wine.name}</h3>
+                </Link>
                 <p className={styles.label}>{line.label}</p>
                 {buy.to ? (
                   <Button variant="white" to={buy.to}>

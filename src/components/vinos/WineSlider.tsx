@@ -6,7 +6,7 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import useEmblaCarousel from 'embla-carousel-react';
 import BottlePlaceholder from '@/components/ui/BottlePlaceholder';
 import Button from '@/components/ui/Button';
@@ -17,8 +17,8 @@ import styles from './WineSlider.module.css';
 
 const WHEEL_THRESHOLD = 40;
 const WHEEL_LOCK_MS = 600;
-/** The wine detail route (/vinos/:slug) arrives in R6; until then the "Ver ficha" link stays hidden. */
-const SHOW_DETAIL_LINK = false;
+/** "Ver ficha" link to the wine detail page (/vinos/:slug). */
+const SHOW_DETAIL_LINK = true;
 
 const lineLabel = (wine: Wine) =>
   wineCategories.find((category) => category.id === wine.category)?.label ?? '';
@@ -48,6 +48,7 @@ function WineSlider({ wines }: { wines: Wine[] }) {
   const [emblaRef, embla] = useEmblaCarousel({ align: 'center', loop: wines.length > 2 });
   const [index, setIndex] = useState(0);
   const cursorRef = useRef<HTMLSpanElement>(null);
+  const { search } = useLocation();
   const active = wines[index] ?? wines[0];
 
   useEffect(() => {
@@ -198,7 +199,7 @@ function WineSlider({ wines }: { wines: Wine[] }) {
             </Button>
           )}
           {SHOW_DETAIL_LINK && (
-            <Link to={`/vinos/${active.id}`} className={styles.detailLink}>
+            <Link to={`/vinos/${active.id}`} state={{ from: search }} className={styles.detailLink}>
               Ver ficha
             </Link>
           )}

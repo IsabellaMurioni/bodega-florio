@@ -7,6 +7,7 @@ import Layout from '@/components/layout/Layout';
 import Home from '@/pages/Home';
 import Enoturismo from '@/pages/Enoturismo';
 import Vinos from '@/pages/Vinos';
+import VinoDetalle from '@/pages/VinoDetalle';
 import Reservas from '@/pages/Reservas';
 import Contacto from '@/pages/Contacto';
 import NotFound from '@/pages/NotFound';
@@ -38,6 +39,11 @@ const router = createBrowserRouter([
       { index: true, Component: Home },
       { path: 'enoturismo', Component: Enoturismo },
       { path: 'vinos', Component: Vinos, handle: { noHero: true, theme: 'bordeaux' } },
+      {
+        path: 'vinos/:slug',
+        Component: VinoDetalle,
+        handle: { noHero: true, theme: 'bordeaux' },
+      },
       { path: 'reservas', Component: Reservas },
       { path: 'contacto', Component: Contacto },
       ...devRoutes,
