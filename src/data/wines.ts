@@ -1,4 +1,4 @@
-// Wine catalog (22 labels).
+// Wine catalog (20 labels). `ficha` texts are verbatim from the 2026 Canva catalog (prices left out).
 // TODO: per-product Tienda Nube links are pending; every "comprar" wine points to the store home for now.
 import { TIENDA_URL } from '@/services/links';
 import type { Wine } from '@/types';
@@ -20,6 +20,13 @@ export const wines: Wine[] = [
       'Licoroso y aromático, elaborado con Moscatel Rosada. Guarda notas a pasas de uva, almendras y cítricos, con el dulzor natural de la uva.',
     cta: 'comprar',
     buyUrl: TIENDA_URL,
+    ficha: {
+      descripcion: 'Vino licoroso y aromático. Elaborado a partir de la uva moscatel rosada.',
+      aromas: 'Seduce por su profusión de aromas florales, pasa de uvas y almendras.',
+      sabores: 'Sabor característico a las pasa de uva, almendras y cítricos.',
+      maridaje:
+        'Marida bien con la cocina gourmet y una de sus grandes tradiciones en Argentina es acompañar la pizza con faina.',
+    },
   },
   {
     id: 'marsala',
@@ -31,6 +38,14 @@ export const wines: Wine[] = [
       'El vino emblema de la casa, de color caramelo oscuro, con notas a tostado, café y fruta madura.',
     cta: 'comprar',
     buyUrl: TIENDA_URL,
+    ficha: {
+      descripcion:
+        'Emblemático vino de Florio. Se elabora a partir de un vino rosado, con la combinación de arrope de uva.',
+      aromas: 'En su aroma se aprecian sus notas tostadas de café, caramelo y frutas maduras.',
+      sabores: 'Su sabor contiene notas de caramelo y nueces, toques de ciruela mora y cereza.',
+      maridaje:
+        'Maridaje perfecto para las tablas de quesos, excelente combinación con frutos secos y chocolate amargo. Aplicable para una amplia variedad de recetas y postres.',
+    },
   },
   {
     id: 'oporto',
@@ -42,6 +57,14 @@ export const wines: Wine[] = [
       'Tinto licoroso, estibado en barrica durante varios meses. Endulzado con arrope, con aromas a especias y fruta seca.',
     cta: 'comprar',
     buyUrl: TIENDA_URL,
+    ficha: {
+      descripcion:
+        'Se trata de un vino tinto licoroso. Ideal para degustarlo a temperatura ambiente.',
+      aromas: 'Su aroma pleno de especias y frutas secas despierta los sentidos con suavidad.',
+      sabores: 'Su sabor dulce es gracias al arrope y la reducción del azúcar de uva.',
+      maridaje:
+        'Un buen compañero de quesos, ahumados, frutas secas, pasteles con frutos rojos y chocolates.',
+    },
   },
   {
     id: 'jerez',
@@ -53,6 +76,14 @@ export const wines: Wine[] = [
       'De tradición española, seco, criado bajo flor hasta lograr su color paja a dorado y su característico sabor a almendra.',
     cta: 'comprar',
     buyUrl: TIENDA_URL,
+    ficha: {
+      descripcion:
+        'Vino de tradición española. Generoso y fortificado, superando los 15° de alcohol.',
+      aromas: 'Con aroma avellanado, se percibe suave, equilibrado y elegante.',
+      sabores: 'Servido frío a una temperatura entre 9 ºC y 11 ºC es el aperitivo por antonomasia.',
+      maridaje:
+        'Compañero ideal de pastas, mariscos, jamón ibérico, aceitunas, patés, quesos suaves, tapas y delicatessen.',
+    },
   },
   {
     id: 'mistela',
@@ -63,6 +94,14 @@ export const wines: Wine[] = [
     summary: 'Elaborada con Moscatel Rosado cosechado a fines de abril para concentrar el dulzor.',
     cta: 'comprar',
     buyUrl: TIENDA_URL,
+    ficha: {
+      descripcion:
+        'Vino de Moscatel Rosado, dulce y elegante, elaborado con uvas de cosecha tardía y añejada.',
+      aromas: 'Aromas intensos y envolventes, con notas florales, acompañadas por frutas maduras.',
+      sabores: 'Se destacan sabores a frutas maduras y miel, con un final persistente y agradable.',
+      maridaje:
+        'Ideal para acompañar postres, especialmente aquellos a base de frutas o cremas. También es perfecto para disfrutar solo en un momento especial.',
+    },
   },
 
   // Espumante
@@ -75,6 +114,14 @@ export const wines: Wine[] = [
     summary: 'Un corte de Chenin y Sangiovese elaborado por el método Charmat.',
     cta: 'comprar',
     buyUrl: TIENDA_URL,
+    ficha: {
+      descripcion: 'Espumante que tiene como base un corte de vino chenin y sangiovese.',
+      aromas: 'Su aroma contiene la perfecta combinación entre notas cítricas y frutos rojos.',
+      sabores:
+        'Posee una equilibrada acidez permitiendo disfrutar tramas de frutos tropicales como ananá, mango y banana.',
+      maridaje:
+        'Se aconseja servirlo fresco, como vino aperitivo y en maridaje con pescados, mariscos o delicatessen.',
+    },
   },
   {
     id: 'nebiolo',
@@ -85,6 +132,15 @@ export const wines: Wine[] = [
     summary: 'Elaborado con la varietal Nebbiolo, de tradición piamontesa.',
     cta: 'comprar',
     buyUrl: TIENDA_URL,
+    ficha: {
+      descripcion:
+        'Vino de tradición italiana, elaborado a partir de la variedad nebiolo, una uva tradicional piamontesa.',
+      aromas: 'Refleja aromas frutados como cerezas, granada y ciruelas, así como violetas.',
+      sabores:
+        'Su sabor se destaca por la dulzura, la cual se debe a una mayor maduración de las uvas.',
+      maridaje:
+        'Excelente compañía para brindis y comidas, sobre todo carnes, pastas y quesos duros o picantes.',
+    },
   },
   {
     id: 'gamba-di-pernice-rosado',
@@ -96,6 +152,13 @@ export const wines: Wine[] = [
       'Un corte de Pedro Giménez y Syrah, edulcorado con mosto concentrado y carbonatado en frío.',
     cta: 'comprar',
     buyUrl: TIENDA_URL,
+    ficha: {
+      descripcion: 'Vino llevado a 2 grados centígrados para luego ser gasificado y envasado.',
+      aromas: 'Un vino muy particular, aromático y fresco.',
+      sabores:
+        'Un vino refrescante, con notas dulces bien determinadas, que le dan un sabor característico.',
+      maridaje: 'Ideal como aperitivo o para acompañar ocasiones especiales.',
+    },
   },
   {
     id: 'gamba-di-pernice-tinto',
@@ -106,6 +169,13 @@ export const wines: Wine[] = [
     summary: 'De uva Bonarda, con un color intenso y sabor a fruta roja fresca.',
     cta: 'comprar',
     buyUrl: TIENDA_URL,
+    ficha: {
+      descripcion: 'Vino elaborado a partir de uvas tintas de la variedad bonarda.',
+      aromas: 'Un vino muy particular, aromático y fresco.',
+      sabores:
+        'Sorprende al paladar con sabores a frutos rojos y un equilibrio característico de azúcar y acidez.',
+      maridaje: 'Ideal para acompañar pastas, carnes de ternera y tablas de quesos.',
+    },
   },
   {
     id: 'extra-brut',
@@ -117,6 +187,14 @@ export const wines: Wine[] = [
       'Elaborado con uva Chenin, de color amarillo con reflejos dorados y aromas a fruta seca.',
     cta: 'comprar',
     buyUrl: TIENDA_URL,
+    ficha: {
+      descripcion: 'Elaborado con vino de base chenin.',
+      aromas: 'Un vino muy particular, con aromas a frutos secos.',
+      sabores:
+        'Su sabor se basa en el chenin, variedad blanca que aporta su color característico amarillo con reflejos dorados',
+      maridaje:
+        'Se recomienda servirlo frio para acompañar pescados, mariscos, tablas de quesos y fiambres.',
+    },
     pending:
       'Confirmar descripción (en el sitio viejo estaba duplicada con Gamba di Pernice Tinto).',
   },
@@ -132,6 +210,15 @@ export const wines: Wine[] = [
       'Rojo intenso con reflejos granate, de fermentación controlada para preservar su carácter frutado.',
     cta: 'comprar',
     buyUrl: TIENDA_URL,
+    ficha: {
+      descripcion: 'La característica más sobresaliente del Malbec es su color oscuro intenso.',
+      aromas:
+        'Los aromas recuerdan a cerezas, frutillas o ciruelas, pasas de uva y pimienta negra.',
+      sabores:
+        'En boca, el Malbec es cálido, suave y dulce, con taninos no agresivos. Cuando se le añeja, adquiere tonos café y chocolate.',
+      maridaje:
+        'Acompaña muy bien carnes rojas, carnes a la parrilla, quesos duros y pastas con salsa de tomate.',
+    },
   },
   {
     id: 'targa-florio',
@@ -143,10 +230,17 @@ export const wines: Wine[] = [
       'Un corte de Malbec con la varietal italiana Ancellotta, ensamblado a degustación por nuestro enólogo.',
     cta: 'comprar',
     buyUrl: TIENDA_URL,
+    ficha: {
+      descripcion:
+        'Se realiza a partir de un corte de nuestro vino Malbec. Es pigmentado y oscuro.',
+      aromas: 'Su principal característica es el aroma a frutos rojos como ciruela y guindas.',
+      sabores:
+        'Brinda sabores complejos, gracias a sus taninos maduros y equilibrados. De sabores frutados como un dejo intenso y herbáceo, el cual hace de Targa un vino diferente.',
+    },
   },
   {
-    id: 'madero-tinto',
-    name: 'Madero Tinto',
+    id: 'madero-roble-frances',
+    name: 'Madero Roble Francés',
     category: 'tintos',
     description:
       '100% Malbec, elaborado de forma tradicional en la bodega. Taninos suaves, aromas intensos a fruta roja y color rojo rubí. Acompaña carnes rojas, asado, quesos duros y pastas.',
@@ -154,17 +248,14 @@ export const wines: Wine[] = [
       '100% Malbec, elaborado de forma tradicional en la bodega. Taninos suaves, aromas intensos a fruta roja y color rojo rubí.',
     cta: 'comprar',
     buyUrl: TIENDA_URL,
-  },
-  {
-    id: 'madero-gran-reserva',
-    name: 'Madero Gran Reserva',
-    category: 'tintos',
-    description:
-      'Elaborado en piletas con epoxi; parte del vino prensado se reincorpora para una fermentación maloláctica que suaviza la acidez y aporta un paladar untuoso. Estiba en barricas de roble francés, ganando estabilidad y complejidad.',
-    summary:
-      'Con fermentación maloláctica que suaviza la acidez y estiba en barricas de roble francés.',
-    cta: 'comprar',
-    buyUrl: TIENDA_URL,
+    ficha: {
+      descripcion: 'Es un vino de alta gama, elaborado de forma tradicional en nuestra bodega.',
+      aromas: 'El Madero contiene aromas intensos a frutos rojos y de color rubí.',
+      sabores:
+        'Se destaca en boca la suavidad de sus taninos característicos de nuestros viñedos, con la variedad emblema Malbec.',
+      maridaje:
+        'Los vinos elaborados con Malbec suelen acompañar las carnes rojas, asados, quesos duros y pastas.',
+    },
   },
   {
     id: 'patero',
@@ -175,13 +266,21 @@ export const wines: Wine[] = [
     summary: 'Nuestro homenaje a la pisada tradicional de la uva, el gesto fundacional de la casa.',
     cta: 'comprar',
     buyUrl: TIENDA_URL,
+    ficha: {
+      descripcion: 'Se caracteriza por su sabor dulce y su alto contenido de alcohol.',
+      aromas: 'El Patero contiene aromas a frutas rojas frescas como la ciruela.',
+      sabores:
+        'En boca, expresa un vigor altamente satisfactorio. Es un vino cálido y suave con taninos dulces.',
+      maridaje:
+        'Ideal para acompañar carnes rojas, quesos duros, pastas con salsa de tomate y carnes a la parrilla.',
+    },
     pending: 'Confirmar varietal y perfil real.',
   },
 
   // Dulces naturales
   {
-    id: 'dulce-florio',
-    name: 'Dulce Florio',
+    id: 'dolce-florio',
+    name: 'Dolce Florio',
     category: 'dulces',
     description:
       'Elaborado con Torrontés Riojano, con maceración pelicular nocturna en frío para extraer todo su aroma. Notas cítricas y de pomelo, fresco y equilibrado entre acidez y dulzor natural. Se sirve bien frío, como aperitivo o con comida picante e intensa.',
@@ -189,10 +288,19 @@ export const wines: Wine[] = [
       'Elaborado con Torrontés Riojano, con maceración pelicular nocturna en frío para extraer todo su aroma.',
     cta: 'comprar',
     buyUrl: TIENDA_URL,
+    ficha: {
+      descripcion:
+        'Vino elaborado a partir de la selección de uvas aromáticas, como es el torrontés riojano.',
+      aromas: 'Característicos son sus aromas cítricos a pomelo.',
+      sabores:
+        'Equilibrio de acidez y azúcar natural, lo que lo hace fresco y agradable al paladar.',
+      maridaje:
+        'Ideal como aperitivo, para acompañar tablas de fiambres, excelente maridaje con comidas condimentadas e intensas.',
+    },
   },
   {
-    id: 'dulce-florio-rosado',
-    name: 'Dulce Florio Rosado',
+    id: 'dolce-florio-rosado',
+    name: 'Dolce Florio Rosado',
     category: 'dulces',
     description:
       'De uva Syrah, que le aporta su color característico. El mosto se separa temprano de los hollejos y se frena en frío para conservar el azúcar natural de la uva. Aromático y fresco, con notas a fruta roja — acompaña pescados, mariscos, pastas, quesos, carnes y postres.',
@@ -200,17 +308,15 @@ export const wines: Wine[] = [
       'De uva Syrah, que le aporta su color característico. Aromático y fresco, con notas a fruta roja.',
     cta: 'comprar',
     buyUrl: TIENDA_URL,
-  },
-  {
-    id: 'madero-blanco',
-    name: 'Madero Blanco',
-    category: 'dulces',
-    description:
-      'Blanco elaborado con uvas aromáticas seleccionadas, con maceración pelicular nocturna en frío. Equilibrio delicado entre notas cítricas y dulces, se sirve bien frío.',
-    summary:
-      'Blanco elaborado con uvas aromáticas seleccionadas, con maceración pelicular nocturna en frío.',
-    cta: 'comprar',
-    buyUrl: TIENDA_URL,
+    ficha: {
+      descripcion:
+        'Elaborado a partir de la variedad de uva syrah, aportándole el color rojo característico.',
+      aromas: 'Aromático y fresco.',
+      sabores:
+        'Características y sabores delicados, con un dejo a frutos rojos. Ideal al paladar en temperaturas bajas.',
+      maridaje:
+        'Buen maridaje con pescados y mariscos, pastas, quesos y carnes. Como así también, para acompañar postres.',
+    },
   },
 
   // Industriales (sold on request, so they link to the contact page)

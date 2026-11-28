@@ -5,6 +5,17 @@ export function getWinesByCategory(category: WineCategory): Wine[] {
   return wines.filter((wine) => wine.category === category);
 }
 
+/** Old detail addresses that now live under a new slug (renamed wines). */
+const WINE_SLUG_REDIRECTS: Record<string, string> = {
+  'madero-tinto': 'madero-roble-frances',
+  'dulce-florio': 'dolce-florio',
+  'dulce-florio-rosado': 'dolce-florio-rosado',
+};
+
+export function getWineRedirect(slug: string | undefined): string | undefined {
+  return slug ? WINE_SLUG_REDIRECTS[slug] : undefined;
+}
+
 export function getWineBySlug(slug: string | undefined): Wine | undefined {
   return slug ? wines.find((wine) => wine.id === slug) : undefined;
 }
