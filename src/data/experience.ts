@@ -1,5 +1,8 @@
 import { wines } from '@/data/wines';
-import type { ExperienceStep, VisitHours } from '@/types';
+import { contactReasons } from '@/data/contact';
+import { WINEOBS_URL } from '@/services/links';
+import { buildWhatsAppUrl } from '@/services/whatsapp';
+import type { BookingBandContent, ExperienceStep } from '@/types';
 
 const FOUNDED = 1912;
 
@@ -49,8 +52,35 @@ export const experienceSteps: ExperienceStep[] = [
   },
 ];
 
-export const visitHours: VisitHours = {
-  days: 'Lunes a sábado, de 10 a 18 hs.',
-  languages: 'Visitas guiadas en español e inglés.',
-  pending: 'Confirmar domingos, duración y precio.',
+const turismo = contactReasons.find((reason) => reason.id === 'turismo');
+
+/** "Horarios y reserva" band on Enoturismo: hours line plus the three booking channels. */
+export const enoturismoBooking: BookingBandContent = {
+  title: 'Horarios y reserva',
+  titleFit: 9.5,
+  // TODO: Sunday hours, duration and price are pending confirmation from the winery.
+  info: 'Lunes a sábado, de 10 a 18 hs · Visitas guiadas en español e inglés · Domingo, duración y precio a confirmar',
+  channels: [
+    ...(turismo
+      ? [
+          {
+            label: 'Llamar',
+            icon: 'phone' as const,
+            detail: turismo.whatsapp,
+            href: `tel:${turismo.whatsapp}`,
+          },
+          {
+            label: 'WhatsApp',
+            icon: 'whatsapp' as const,
+            detail: 'Respuesta rápida',
+            href: buildWhatsAppUrl(
+              turismo.whatsapp,
+              'Hola, quiero reservar una visita a Bodega Florio.',
+            ),
+            external: true,
+          },
+        ]
+      : []),
+    { label: 'Online', icon: 'online', detail: 'Vía WineObs', href: WINEOBS_URL, external: true },
+  ],
 };

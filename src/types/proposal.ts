@@ -24,6 +24,17 @@ export interface BookingChannel {
   external?: boolean;
 }
 
+/** Content of a booking band (Reservas, Enoturismo). */
+export interface BookingBandContent {
+  /** Shown on one line, edge to edge. */
+  title: string;
+  /** The title's width in em in Krylon (plus a little room); sizes it to fit the line. */
+  titleFit: number;
+  /** Optional small line between the title and the cells. */
+  info?: string;
+  channels: BookingChannel[];
+}
+
 /** One piece of the Reservas "Sobremesa" sentence: words, or a small inline photo. */
 export type SobremesaPart = string | { photo: string; src?: string };
 

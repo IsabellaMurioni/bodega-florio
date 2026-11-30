@@ -1,53 +1,36 @@
-import type { CSSProperties, ReactNode } from 'react';
-import Eyebrow from '@/components/ui/Eyebrow';
+import type { CSSProperties } from 'react';
 import Reveal from '@/components/ui/Reveal';
 import RevealText from '@/components/ui/RevealText';
 import GlobeIcon from '@/components/ui/icons/GlobeIcon';
 import PhoneIcon from '@/components/ui/icons/PhoneIcon';
 import WhatsAppIcon from '@/components/ui/icons/WhatsAppIcon';
 import { useReveal } from '@/hooks/useReveal';
-import type { BookingChannel } from '@/types';
+import type { BookingBandContent, BookingChannel } from '@/types';
 import styles from './BookingBand.module.css';
 
-export interface BookingColumn {
-  label: string;
-  content: ReactNode;
-}
-
-interface BookingBandProps {
+interface BookingBandProps extends BookingBandContent {
   /** Id for the heading (the section is labelled by it). */
   id: string;
-  titleLines: string[];
-  /** Ruled columns of info (Enoturismo). */
-  columns?: BookingColumn[];
-  /** Row of channel cells (Reservas); used instead of columns. */
-  channels?: BookingChannel[];
-  /** Title on a single line spanning the full width edge to edge (Reservas). */
-  wideTitle?: boolean;
 }
 
-/** Bordeaux booking band: big centered title over ruled columns or large channel links. */
-function BookingBand({ id, titleLines, columns, channels, wideTitle }: BookingBandProps) {
+/**
+ * Bordeaux booking band closing a page (Enoturismo, Reservas): a one-line title spanning the
+ * full width edge to edge, an optional small info line, and a row of three channel cells.
+ */
+function BookingBand({ id, title, titleFit, info, channels }: BookingBandProps) {
   return (
-    <section className={styles.section} aria-labelledby={id}>
-      <RevealText
-        as="h2"
-        id={id}
-        className={[styles.title, wideTitle && styles.titleWide].filter(Boolean).join(' ')}
-        lines={titleLines}
-      />
-      {channels ? (
-        <ChannelList channels={channels} />
-      ) : (
-        <div className={styles.columns}>
-          {columns?.map(({ label, content }, i) => (
-            <Reveal key={label} className={styles.col} delay={i * 120}>
-              <Eyebrow as="p">{label}</Eyebrow>
-              {content}
-            </Reveal>
-          ))}
-        </div>
+    <section
+      className={styles.section}
+      aria-labelledby={id}
+      style={{ '--fit': titleFit } as CSSProperties}
+    >
+      <RevealText as="h2" id={id} className={styles.title} lines={[title]} />
+      {info && (
+        <Reveal>
+          <p className={styles.info}>{info}</p>
+        </Reveal>
       )}
+      <ChannelList channels={channels} />
     </section>
   );
 }
@@ -91,11 +74,6 @@ function ChannelList({ channels }: { channels: BookingChannel[] }) {
       })}
     </ul>
   );
-}
-
-/** Muted line inside a column (pending data). */
-export function BookingNote({ children }: { children: ReactNode }) {
-  return <p className={styles.note}>{children}</p>;
 }
 
 export default BookingBand;

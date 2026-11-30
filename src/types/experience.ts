@@ -3,9 +3,3 @@ export interface ExperienceStep {
   title: string;
   text: string;
 }
-
-export interface VisitHours {
-  days: string;
-  languages: string;
-  pending?: string;
-}

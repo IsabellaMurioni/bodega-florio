@@ -1,7 +1,7 @@
 import { contactReasons } from '@/data/contact';
 import { WINEOBS_URL } from '@/services/links';
 import { buildWhatsAppUrl } from '@/services/whatsapp';
-import type { BookingChannel, MenuSection, Proposal, Sobremesa } from '@/types';
+import type { BookingBandContent, MenuSection, Proposal, Sobremesa } from '@/types';
 
 /** Reservas intro: a large sentence with three small inline photos, filled in on scroll. */
 export const reservasSobremesa: Sobremesa = {
@@ -24,13 +24,9 @@ export const restaurantPhone = { display: '261 661 4184', tel: '+542616614184' }
 const comedor = contactReasons.find((reason) => reason.id === 'comedor');
 
 /** "Reservá tu mesa" band on Reservas: the three booking channels as a row of cells. */
-export const reservasBooking: {
-  titleLines: string[];
-  channels: BookingChannel[];
-  wideTitle: boolean;
-} = {
-  titleLines: ['Reservá tu mesa'],
-  wideTitle: true,
+export const reservasBooking: BookingBandContent = {
+  title: 'Reservá tu mesa',
+  titleFit: 7.9,
   channels: [
     {
       label: 'Llamar',
