@@ -1,12 +1,19 @@
-import type { MenuSection, Proposal } from '@/types';
+import type { MenuSection, Proposal, Sobremesa } from '@/types';
 
-export const reservasHero = {
+/** Reservas intro: a large sentence with three small inline photos, filled in on scroll. */
+export const reservasSobremesa: Sobremesa = {
   eyebrow: 'Restaurante Florio',
-  title: 'Reservas',
-  photoLabel: 'Mesa puesta en el comedor, entre los viñedos',
+  parts: [
+    'Una mesa larga,',
+    { photo: 'Mesa larga puesta entre los viñedos' },
+    'un vino de la casa',
+    { photo: 'Copa de vino Florio' },
+    'y una tarde',
+    { photo: 'Atardecer sobre los viñedos' },
+    'que no termina.',
+  ],
+  cue: 'Nuestras propuestas',
 };
-
-export const reservasIntro = 'Una mesa entre los viñedos, en Cruz de Piedra, Maipú.';
 
 /** Restaurant phone, shown as written locally and dialled in international format. */
 export const restaurantPhone = { display: '261 661 4184', tel: '+542616614184' };

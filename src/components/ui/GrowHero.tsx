@@ -13,7 +13,7 @@ interface GrowHeroProps {
 }
 
 /**
- * White page hero (Enoturismo, Reservas): giant centered title, then a photo that starts as a
+ * White page hero (Enoturismo): giant centered title, then a photo that starts as a
  * centered rectangle and grows to full width while its pinned section scrolls (--p from
  * useScrollProgress). The placeholder can later take a wide photo or a video.
  */
