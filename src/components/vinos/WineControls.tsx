@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import dropdown from '@/components/ui/Dropdown.module.css';
 import { wineCategories } from '@/data/wineCategories';
+import { useHoverMenu } from '@/hooks/useHoverMenu';
 import type { WineCategory } from '@/types';
 import styles from './WineControls.module.css';
 
@@ -58,7 +60,11 @@ function WineControls({ line, view, onLineChange, onViewChange }: WineControlsPr
       if (!ref.current?.contains(event.target as Node)) setOpen(false);
     };
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key !== 'Escape') return;
+      setOpen(false);
+      // The closed panel is hidden, so bring focus back to the trigger instead of losing it.
+      if (ref.current?.contains(document.activeElement))
+        ref.current.querySelector('button')?.focus();
     };
     document.addEventListener('pointerdown', onPointer);
     document.addEventListener('keydown', onKey);
@@ -68,6 +74,8 @@ function WineControls({ line, view, onLineChange, onViewChange }: WineControlsPr
     };
   }, [open]);
 
+  const hover = useHoverMenu(open, setOpen);
+
   const choose = (value: WineCategory | null) => {
     onLineChange(value);
     setOpen(false);
@@ -75,23 +83,26 @@ function WineControls({ line, view, onLineChange, onViewChange }: WineControlsPr
 
   return (
     <div className={styles.controls}>
-      <div ref={ref} className={styles.filter}>
+      <div ref={ref} className={styles.filter} {...hover.wrapperProps}>
         <button
           type="button"
           className={styles.filterButton}
           aria-expanded={open}
           aria-controls="filtro-linea"
-          onClick={() => setOpen((value) => !value)}
+          onClick={hover.onTriggerClick}
         >
           Línea: {current} <span aria-hidden="true">▾</span>
         </button>
-        <ul id="filtro-linea" className={styles.menu} hidden={!open}>
-          {[{ id: null, label: 'Todas' }, ...wineCategories].map(({ id, label }) => (
-            <li key={label}>
+        <ul
+          id="filtro-linea"
+          className={[dropdown.panel, styles.menu, open && dropdown.open].filter(Boolean).join(' ')}
+        >
+          {[{ id: null, label: 'Todas' }, ...wineCategories].map(({ id, label }, i) => (
+            <li key={label} style={{ '--i': i } as CSSProperties}>
               <button
                 type="button"
                 aria-pressed={line === id}
-                className={line === id ? `${styles.option} ${styles.selected}` : styles.option}
+                className={line === id ? `${dropdown.item} ${dropdown.selected}` : dropdown.item}
                 onClick={() => choose(id as WineCategory | null)}
               >
                 {label}

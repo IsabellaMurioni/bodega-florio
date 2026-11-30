@@ -1,0 +1,122 @@
+/*
+ * Shared dropdown panel (nav "Reservar", Vinos "Línea" filter): smoky frosted glass that reads
+ * on white and on bordeaux, white text. Always rendered; toggled with .open so it can animate
+ * (closed it is visibility: hidden, so it leaves the tab order and the accessibility tree).
+ */
+.panel {
+  position: absolute;
+  z-index: 10;
+  min-width: 250px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 10px;
+  background-color: rgb(54 6 6 / 0.68);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.18);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.18s var(--ease-ui),
+    transform 0.18s var(--ease-ui),
+    visibility 0s linear 0.18s;
+}
+
+.open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.3s var(--ease-ui),
+    transform 0.3s var(--ease-out),
+    visibility 0s;
+}
+
+/* Options rise in one after another when the panel opens (--i set per item). */
+.panel > li {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.15s var(--ease-ui),
+    transform 0.15s var(--ease-ui);
+}
+
+.open > li {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.3s var(--ease-ui) calc(60ms + var(--i, 0) * 40ms),
+    transform 0.3s var(--ease-out) calc(60ms + var(--i, 0) * 40ms);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--color-white);
+  font: inherit;
+  font-size: 15px;
+  font-weight: var(--ui-weight);
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-ui) var(--ease-ui),
+    color var(--dur-ui) var(--ease-ui);
+}
+
+/* Small arrow that slides in on hover/focus. */
+.item::after {
+  content: '→';
+  margin-left: auto;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity var(--dur-ui) var(--ease-ui),
+    transform var(--dur-ui) var(--ease-ui);
+}
+
+.item:hover,
+.item:focus-visible {
+  background-color: rgb(255 255 255 / 0.1);
+  color: var(--color-gold);
+}
+
+.item:hover::after,
+.item:focus-visible::after {
+  opacity: 1;
+  transform: none;
+}
+
+/* Selected option (Vinos filter): small gold dot before the label. */
+.selected::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-gold);
+}
+
+.selected {
+  color: var(--color-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .open,
+  .panel > li,
+  .open > li {
+    transform: none;
+    transition: none;
+  }
+}

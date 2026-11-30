@@ -183,32 +183,18 @@
   position: relative;
 }
 
+/* Panel look and animation come from ui/Dropdown.module.css; this only places it. */
 .dropdownList {
-  position: absolute;
   top: calc(100% + 10px);
   /* Opens from its right edge: Reservar sits on the right side of the bar. */
   right: -16px;
-  min-width: 230px;
-  margin: 0;
-  padding: 8px 0;
-  list-style: none;
-  border-radius: var(--radius-btn);
-  background-color: var(--color-white);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 0.14);
 }
 
-.dropdownList a {
-  display: block;
-  padding: 12px 16px;
-  color: var(--color-bordeaux);
-  font-size: 15px;
-  font-weight: var(--ui-weight);
-  text-decoration: none;
-  transition: background-color 0.1s var(--ease-ui);
-}
-
-.dropdownList a:hover {
-  background-color: var(--color-band);
+/* Invisible bridge over the gap, so moving the mouse down to the panel keeps it open. */
+.dropdownList::before {
+  content: '';
+  position: absolute;
+  inset: -12px 0 100%;
 }
 
 /* Links reveal with a clip-path mask once the loader is gone. */
@@ -221,11 +207,6 @@
 
 .ready .reveal {
   clip-path: inset(-20% -20% -20% -20%);
-}
-
-/* The revealed mask of the dropdown leaves room for its panel below. */
-.ready .dropdown {
-  clip-path: inset(-20% -400px -400px -400px);
 }
 
 .mobileOnly {

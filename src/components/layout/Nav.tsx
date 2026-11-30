@@ -2,7 +2,9 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import logoBordeaux from '@/assets/brand/logo-bordeaux.png';
 import logoWhite from '@/assets/brand/logo-white.png';
+import dropdown from '@/components/ui/Dropdown.module.css';
 import CartIcon from '@/components/ui/icons/CartIcon';
+import { useHoverMenu } from '@/hooks/useHoverMenu';
 import { useIntro } from '@/hooks/useIntro';
 import { useNoHero, usePageTheme } from '@/hooks/useNoHero';
 import { TIENDA_URL } from '@/services/links';
@@ -115,7 +117,11 @@ function Nav() {
       if (!dropdownRef.current?.contains(event.target as Node)) setDropdownOn(null);
     };
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setDropdownOn(null);
+      if (event.key !== 'Escape') return;
+      setDropdownOn(null);
+      // The closed panel is hidden, so bring focus back to the trigger instead of losing it.
+      const wrapper = dropdownRef.current;
+      if (wrapper?.contains(document.activeElement)) wrapper.querySelector('button')?.focus();
     };
     document.addEventListener('pointerdown', onPointer);
     document.addEventListener('keydown', onKey);
@@ -124,6 +130,8 @@ function Nav() {
       document.removeEventListener('keydown', onKey);
     };
   }, [dropdownOpen]);
+
+  const dropdownHover = useHoverMenu(dropdownOpen, (open) => setDropdownOn(open ? pathname : null));
 
   const closeMenu = () => {
     setMenuOn(null);
@@ -161,24 +169,32 @@ function Nav() {
         </Link>
 
         <div className={styles.right}>
+          {/* The reveal mask sits on the button only: a clip-path on the wrapper would cut the
+              panel and stop its backdrop blur from seeing the page. */}
           <div
             ref={dropdownRef}
-            className={`${styles.dropdown} ${styles.reveal} ${styles.desktopOnly}`}
-            style={{ '--i': 2 } as CSSProperties}
+            className={`${styles.dropdown} ${styles.desktopOnly}`}
+            {...dropdownHover.wrapperProps}
           >
             <button
               type="button"
-              className={styles.link}
+              className={`${styles.link} ${styles.reveal}`}
+              style={{ '--i': 2 } as CSSProperties}
               aria-expanded={dropdownOpen}
               aria-controls="reservar-menu"
-              onClick={() => setDropdownOn(dropdownOpen ? null : pathname)}
+              onClick={dropdownHover.onTriggerClick}
             >
               Reservar <Caret />
             </button>
-            <ul id="reservar-menu" className={styles.dropdownList} hidden={!dropdownOpen}>
-              {reserveLinks.map(({ to, label }) => (
-                <li key={to}>
-                  <Link to={to} onClick={() => setDropdownOn(null)}>
+            <ul
+              id="reservar-menu"
+              className={[dropdown.panel, styles.dropdownList, dropdownOpen && dropdown.open]
+                .filter(Boolean)
+                .join(' ')}
+            >
+              {reserveLinks.map(({ to, label }, i) => (
+                <li key={to} style={{ '--i': i } as CSSProperties}>
+                  <Link to={to} className={dropdown.item} onClick={() => setDropdownOn(null)}>
                     {label}
                   </Link>
                 </li>
