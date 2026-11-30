@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { preload } from 'react-dom';
 import { createRoot } from 'react-dom/client';
-import { createBrowserRouter, RouterProvider } from 'react-router';
+import { createBrowserRouter, redirect, RouterProvider } from 'react-router';
 import './index.css';
 import Layout from '@/components/layout/Layout';
 import Home from '@/pages/Home';
@@ -44,7 +44,9 @@ const router = createBrowserRouter([
         Component: VinoDetalle,
         handle: { noHero: true, theme: 'bordeaux' },
       },
-      { path: 'reservas', Component: Reservas, handle: { theme: 'light' } },
+      { path: 'restaurante', Component: Reservas, handle: { theme: 'light' } },
+      // Old address: keep links and bookmarks to /reservas working.
+      { path: 'reservas', loader: () => redirect('/restaurante') },
       { path: 'contacto', Component: Contacto },
       ...devRoutes,
       { path: '*', Component: NotFound, handle: { noHero: true } },

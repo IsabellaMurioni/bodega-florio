@@ -8,7 +8,7 @@ import { reservasBooking, reservasSobremesa } from '@/data/proposals';
 function Reservas() {
   return (
     <>
-      <title>Reservas | Bodega Florio</title>
+      <title>Restaurante | Bodega Florio</title>
       <Sobremesa {...reservasSobremesa} />
       <Proposals />
       <DiningMenu />

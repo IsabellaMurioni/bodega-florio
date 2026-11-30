@@ -45,7 +45,7 @@ export const homeGastronomy = {
   eyebrow: 'Restaurante',
   titleLines: ['Una mesa', 'entre los viñedos'],
   text: 'Cocina de estación, productos de la zona y nuestros vinos en la mesa. Reservá tu lugar para almorzar en la bodega.', // placeholder
-  cta: { label: 'Reservar mesa', to: '/reservas' },
+  cta: { label: 'Reservar mesa', to: '/restaurante' },
   photos: {
     large: 'Mesa puesta en el comedor',
     small: 'Plato de estación',

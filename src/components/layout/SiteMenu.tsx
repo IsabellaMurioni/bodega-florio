@@ -15,7 +15,7 @@ export const MENU_ID = 'site-menu';
 const items = [
   { to: '/enoturismo', word: 'Enoturismo', chip: 'linear-gradient(150deg, #8a8f6a, #3f4a2c)' },
   { to: '/vinos', word: 'Vinos', chip: 'linear-gradient(150deg, #7a2236, #2c0a12)' },
-  { to: '/reservas', word: 'Reservas', chip: 'linear-gradient(150deg, #c9b9a3, #6e5a45)' },
+  { to: '/restaurante', word: 'Restaurante', chip: 'linear-gradient(150deg, #c9b9a3, #6e5a45)' },
   { to: '/contacto', word: 'Contacto', chip: 'linear-gradient(150deg, #b5aa98, #5f564a)' },
 ];
 
@@ -166,7 +166,7 @@ function SiteMenu({ open, onClose, pathname }: SiteMenuProps) {
             <Button variant="outline" href={TIENDA_URL}>
               Tienda ↗
             </Button>
-            <Button variant="outline" to="/reservas" onClick={onClose}>
+            <Button variant="outline" to="/restaurante" onClick={onClose}>
               Reservar
             </Button>
           </div>
@@ -232,11 +232,6 @@ function SiteMenu({ open, onClose, pathname }: SiteMenuProps) {
                 <span className={styles.number}>06</span>Tienda online ↗
               </a>
             </li>
-            <li>
-              <Link to="/contacto?motivo=mayorista" onClick={onClose}>
-                <span className={styles.number}>07</span>Mayoristas
-              </Link>
-            </li>
           </ul>
         </nav>
 
@@ -244,7 +239,7 @@ function SiteMenu({ open, onClose, pathname }: SiteMenuProps) {
           <Button variant="white" href={whatsappUrl}>
             Reservar por WhatsApp
           </Button>
-          <Button variant="outline" to="/reservas" onClick={onClose}>
+          <Button variant="outline" to="/restaurante" onClick={onClose}>
             Reservar
           </Button>
           <Button variant="outline" href={TIENDA_URL}>

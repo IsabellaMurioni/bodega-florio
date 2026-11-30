@@ -178,25 +178,6 @@
   transform: translateX(-6px);
 }
 
-/* "Reservar" dropdown. */
-.dropdown {
-  position: relative;
-}
-
-/* Panel look and animation come from ui/Dropdown.module.css; this only places it. */
-.dropdownList {
-  top: calc(100% + 10px);
-  /* Opens from its right edge: Reservar sits on the right side of the bar. */
-  right: -16px;
-}
-
-/* Invisible bridge over the gap, so moving the mouse down to the panel keeps it open. */
-.dropdownList::before {
-  content: '';
-  position: absolute;
-  inset: -12px 0 100%;
-}
-
 /* Links reveal with a clip-path mask once the loader is gone. */
 .reveal {
   clip-path: inset(0 0 100% 0);

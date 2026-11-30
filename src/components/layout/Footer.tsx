@@ -22,7 +22,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
     title: 'Visitanos',
     links: [
       { label: 'Enoturismo', to: '/enoturismo' },
-      { label: 'Reservas', to: '/reservas' },
+      { label: 'Restaurante', to: '/restaurante' },
       { label: 'Contacto', to: '/contacto' },
     ],
   },
@@ -30,7 +30,6 @@ const columns: { title: string; links: FooterLink[] }[] = [
     title: 'Tienda',
     links: [
       { label: 'Tienda online ↗', href: TIENDA_URL },
-      { label: 'Mayoristas', to: '/contacto?motivo=mayorista' },
       { label: 'Instagram vinoteca ↗', href: INSTAGRAM_VINOTECA_URL },
     ],
   },

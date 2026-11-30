@@ -61,12 +61,6 @@ export const proposals: Proposal[] = [
     includes: [],
   },
   {
-    id: 'cata',
-    title: 'Cata guiada',
-    summary: 'Degustación de nuestros vinos de la mano de un anfitrión.',
-    includes: [],
-  },
-  {
     id: 'evento-privado',
     title: 'Evento privado',
     summary: 'El espacio completo para tu celebración o reunión de trabajo.',
