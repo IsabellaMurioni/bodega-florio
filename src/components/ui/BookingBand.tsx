@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
-import Reveal from '@/components/ui/Reveal';
 import RevealText from '@/components/ui/RevealText';
+import ClockIcon from '@/components/ui/icons/ClockIcon';
 import GlobeIcon from '@/components/ui/icons/GlobeIcon';
 import PhoneIcon from '@/components/ui/icons/PhoneIcon';
 import WhatsAppIcon from '@/components/ui/icons/WhatsAppIcon';
@@ -15,9 +15,9 @@ interface BookingBandProps extends BookingBandContent {
 
 /**
  * Bordeaux booking band closing a page (Enoturismo, Reservas): a one-line title spanning the
- * full width edge to edge, an optional small info line, and a row of three channel cells.
+ * full width edge to edge, and a row of three channel cells.
  */
-function BookingBand({ id, title, titleFit, info, channels }: BookingBandProps) {
+function BookingBand({ id, title, titleFit, channels }: BookingBandProps) {
   return (
     <section
       className={styles.section}
@@ -25,22 +25,25 @@ function BookingBand({ id, title, titleFit, info, channels }: BookingBandProps) 
       style={{ '--fit': titleFit } as CSSProperties}
     >
       <RevealText as="h2" id={id} className={styles.title} lines={[title]} />
-      {info && (
-        <Reveal>
-          <p className={styles.info}>{info}</p>
-        </Reveal>
-      )}
       <ChannelList channels={channels} />
     </section>
   );
 }
 
-const CHANNEL_ICONS = { phone: PhoneIcon, whatsapp: WhatsAppIcon, online: GlobeIcon };
+const CHANNEL_ICONS = {
+  phone: PhoneIcon,
+  whatsapp: WhatsAppIcon,
+  online: GlobeIcon,
+  clock: ClockIcon,
+};
+
+const newTab = (external?: boolean) => external && { target: '_blank', rel: 'noopener' };
 
 /**
- * Channels as one row of three ruled cells, as wide as the title (stacked on mobile). Each cell
- * is a link: icon in a gold circle, name, detail and arrow. The cells rise in staggered on entry;
- * on hover or focus the cell darkens, the circle fills gold and the arrow slides in.
+ * Channels as one row of three ruled cells, as wide as the title (stacked on mobile). A cell is
+ * either one link (icon in a gold circle, name, detail, arrow) or a block with info lines and
+ * its own links. The cells rise in staggered on entry; on hover or focus every cell darkens and
+ * its circle fills gold (link cells also slide in the arrow).
  * Reduced motion: no entry motion, hover is only the color change.
  */
 function ChannelList({ channels }: { channels: BookingChannel[] }) {
@@ -51,24 +54,51 @@ function ChannelList({ channels }: { channels: BookingChannel[] }) {
       ref={ref}
       className={[styles.channels, visible && styles.visible].filter(Boolean).join(' ')}
     >
-      {channels.map(({ label, detail, href, external, icon }, i) => {
+      {channels.map(({ label, icon, detail, lines, actions, href, external }, i) => {
         const ChannelIcon = CHANNEL_ICONS[icon];
-        return (
-          <li key={label} className={styles.channel} style={{ '--i': i } as CSSProperties}>
-            <a
-              href={href}
-              className={styles.channelLink}
-              {...(external && { target: '_blank', rel: 'noopener' })}
-            >
-              <span className={styles.channelIcon}>
-                <ChannelIcon size={26} />
+        const body = (
+          <>
+            <span className={styles.channelIcon}>
+              <ChannelIcon size={26} />
+            </span>
+            <span className={styles.channelWord}>{label}</span>
+            {(detail || lines || actions) && (
+              <span className={styles.channelBody}>
+                {detail && <span className={styles.channelDetail}>{detail}</span>}
+                {lines?.map((line) => (
+                  <span key={line} className={styles.channelDetail}>
+                    {line}
+                  </span>
+                ))}
+                {actions?.map((action) => (
+                  <a
+                    key={action.href}
+                    href={action.href}
+                    className={action.pill ? styles.channelPill : styles.channelAction}
+                    {...newTab(action.external)}
+                  >
+                    {action.label}
+                  </a>
+                ))}
               </span>
-              <span className={styles.channelWord}>{label}</span>
-              <span className={styles.channelDetail}>{detail}</span>
+            )}
+            {href && (
               <span className={styles.channelArrow} aria-hidden="true">
                 ↗
               </span>
-            </a>
+            )}
+          </>
+        );
+
+        return (
+          <li key={label} className={styles.channel} style={{ '--i': i } as CSSProperties}>
+            {href ? (
+              <a href={href} className={styles.channelLink} {...newTab(external)}>
+                {body}
+              </a>
+            ) : (
+              <div className={styles.channelLink}>{body}</div>
+            )}
           </li>
         );
       })}

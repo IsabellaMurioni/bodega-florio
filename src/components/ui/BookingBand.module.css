@@ -21,16 +21,6 @@
   white-space: nowrap;
 }
 
-/* Small centered line between the title and the cells (Enoturismo hours). */
-.info {
-  max-width: 90ch;
-  margin-inline: auto;
-  font-size: var(--body-size);
-  line-height: var(--body-leading);
-  text-align: center;
-  opacity: 0.85;
-}
-
 @media (max-width: 760px) {
   .section {
     gap: 40px;
@@ -42,7 +32,7 @@
   }
 }
 
-/* ---- Channels (Reservas): one row of three cells, as wide as the title ---- */
+/* ---- Channels: one row of three cells, as wide as the title ---- */
 .channels {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -56,7 +46,7 @@
   border-left: 1px solid rgb(221 185 114 / 0.5);
 }
 
-/* Each cell is one link; it rises in on entry, staggered. */
+/* A cell (one link, or a block with its own links); it rises in on entry, staggered. */
 .channelLink {
   display: grid;
   justify-items: center;
@@ -115,6 +105,56 @@
   opacity: 0.8;
 }
 
+/* Detail, info lines and links under the name. */
+.channelBody {
+  display: grid;
+  justify-items: inherit;
+  gap: 8px;
+}
+
+/* Plain link inside a cell, e.g. the phone number. */
+.channelAction {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-size: var(--body-size);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: color var(--dur-ui) var(--ease-ui);
+}
+
+/* Small gold-outline pill inside a cell, e.g. WhatsApp. */
+.channelPill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 0 20px;
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-pill);
+  color: inherit;
+  font-size: var(--label-size);
+  font-weight: var(--ui-weight);
+  letter-spacing: var(--label-tracking);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background-color var(--dur-ui) var(--ease-ui),
+    color var(--dur-ui) var(--ease-ui);
+}
+
+.channelAction:hover,
+.channelAction:focus-visible {
+  color: var(--color-gold);
+}
+
+.channelPill:hover,
+.channelPill:focus-visible {
+  background-color: var(--color-gold);
+  color: var(--color-bordeaux-dark);
+}
+
 .channelArrow {
   font-size: 20px;
   opacity: 0;
@@ -125,12 +165,14 @@
 }
 
 .channelLink:hover,
-.channelLink:focus-visible {
+.channelLink:focus-visible,
+.channelLink:focus-within {
   background-color: var(--color-bordeaux-dark);
 }
 
 .channelLink:hover .channelIcon,
-.channelLink:focus-visible .channelIcon {
+.channelLink:focus-visible .channelIcon,
+.channelLink:focus-within .channelIcon {
   background-color: var(--color-gold);
   color: var(--color-bordeaux);
 }
@@ -177,6 +219,7 @@
 
   .channelIcon {
     grid-row: 1 / 3;
+    align-self: start;
     width: 52px;
     height: 52px;
     margin: 0;
@@ -187,9 +230,11 @@
     font-size: 32px;
   }
 
-  .channelDetail {
+  .channelBody {
     grid-column: 2;
     align-self: start;
+    justify-items: start;
+    gap: 6px;
   }
 
   /* No hover on touch: the arrow stays visible as the tap cue. */

@@ -13,13 +13,27 @@ export interface MenuSection {
   note?: string;
 }
 
-/** A booking channel shown as a cell in the Reservas booking band. */
+/** A link inside a booking cell: plain (e.g. a phone number) or a small gold-outline pill. */
+export interface BookingAction {
+  label: string;
+  href: string;
+  external?: boolean;
+  pill?: boolean;
+}
+
+/**
+ * A cell in a booking band. With `href` the whole cell is the link; without it the cell holds
+ * info `lines` and/or its own `actions` (e.g. Enoturismo's Horarios and Teléfono).
+ */
 export interface BookingChannel {
   label: string;
-  icon: 'phone' | 'whatsapp' | 'online';
-  /** Small line beside the label, e.g. the phone number. */
-  detail: string;
-  href: string;
+  icon: 'phone' | 'whatsapp' | 'online' | 'clock';
+  /** Small line under the label, e.g. the phone number. */
+  detail?: string;
+  /** Small info lines under the label. */
+  lines?: string[];
+  actions?: BookingAction[];
+  href?: string;
   /** Opens in a new tab. */
   external?: boolean;
 }
@@ -30,8 +44,6 @@ export interface BookingBandContent {
   title: string;
   /** The title's width in em in Krylon (plus a little room); sizes it to fit the line. */
   titleFit: number;
-  /** Optional small line between the title and the cells. */
-  info?: string;
   channels: BookingChannel[];
 }
 

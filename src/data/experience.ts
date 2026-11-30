@@ -54,30 +54,38 @@ export const experienceSteps: ExperienceStep[] = [
 
 const turismo = contactReasons.find((reason) => reason.id === 'turismo');
 
-/** "Horarios y reserva" band on Enoturismo: hours line plus the three booking channels. */
+/** "Horarios y reserva" band on Enoturismo: hours, phone (call or WhatsApp) and online booking. */
 export const enoturismoBooking: BookingBandContent = {
   title: 'Horarios y reserva',
   titleFit: 9.5,
-  // TODO: Sunday hours, duration and price are pending confirmation from the winery.
-  info: 'Lunes a sábado, de 10 a 18 hs · Visitas guiadas en español e inglés · Domingo, duración y precio a confirmar',
   channels: [
+    {
+      label: 'Horarios',
+      icon: 'clock',
+      // TODO: Sunday hours, duration and price are pending confirmation from the winery.
+      lines: [
+        'Lun a sáb · 10 a 18 hs',
+        'Visitas en español e inglés',
+        'Domingo, duración y precio a confirmar',
+      ],
+    },
     ...(turismo
       ? [
           {
-            label: 'Llamar',
+            label: 'Teléfono',
             icon: 'phone' as const,
-            detail: turismo.whatsapp,
-            href: `tel:${turismo.whatsapp}`,
-          },
-          {
-            label: 'WhatsApp',
-            icon: 'whatsapp' as const,
-            detail: 'Respuesta rápida',
-            href: buildWhatsAppUrl(
-              turismo.whatsapp,
-              'Hola, quiero reservar una visita a Bodega Florio.',
-            ),
-            external: true,
+            actions: [
+              { label: turismo.whatsapp, href: `tel:${turismo.whatsapp}` },
+              {
+                label: 'Escribinos por WhatsApp',
+                href: buildWhatsAppUrl(
+                  turismo.whatsapp,
+                  'Hola, quiero reservar una visita a Bodega Florio.',
+                ),
+                external: true,
+                pill: true,
+              },
+            ],
           },
         ]
       : []),
