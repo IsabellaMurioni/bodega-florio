@@ -73,3 +73,175 @@
     border-top: 1px solid rgb(255 255 255 / 0.2);
   }
 }
+
+/* Single line spanning the content width (Reservas). "Reservá tu mesa" in Krylon is about
+   7.75em wide, so the size is the content width / 7.9 (a little room for the scrollbar). */
+.titleWide {
+  font-size: calc((100vw - 2 * var(--space-sm)) / 7.9);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .titleWide {
+    font-size: calc((100vw - 40px) / 7.9);
+  }
+}
+
+/* ---- Channels (Reservas): one row of three cells, as wide as the title ---- */
+.channels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgb(221 185 114 / 0.5);
+  list-style: none;
+}
+
+.channel + .channel {
+  border-left: 1px solid rgb(221 185 114 / 0.5);
+}
+
+/* Each cell is one link; it rises in on entry, staggered. */
+.channelLink {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 14px;
+  height: 100%;
+  padding: 48px 24px 40px;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity var(--dur-base) var(--ease-ui) calc(var(--i) * 120ms),
+    transform var(--dur-base) var(--ease-curtain) calc(var(--i) * 120ms),
+    background-color var(--dur-ui) var(--ease-ui);
+}
+
+.visible .channelLink {
+  opacity: 1;
+  transform: none;
+}
+
+/* The global a:hover is bordeaux, which would vanish on this band. */
+.channelLink:hover {
+  color: inherit;
+}
+
+.channelIcon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 6px;
+  border: 1px solid var(--color-gold);
+  border-radius: 50%;
+  color: var(--color-gold);
+  transition:
+    background-color var(--dur-ui) var(--ease-ui),
+    color var(--dur-ui) var(--ease-ui);
+}
+
+.channelWord {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.4vw, 52px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.channelDetail {
+  font-size: var(--label-size);
+  font-weight: var(--ui-weight);
+  line-height: 1.4;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.channelArrow {
+  font-size: 20px;
+  opacity: 0;
+  transform: translate(-8px, 8px);
+  transition:
+    opacity var(--dur-ui) var(--ease-ui),
+    transform var(--dur-ui) var(--ease-ui);
+}
+
+.channelLink:hover,
+.channelLink:focus-visible {
+  background-color: var(--color-bordeaux-dark);
+}
+
+.channelLink:hover .channelIcon,
+.channelLink:focus-visible .channelIcon {
+  background-color: var(--color-gold);
+  color: var(--color-bordeaux);
+}
+
+.channelLink:hover .channelArrow,
+.channelLink:focus-visible .channelArrow {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .channelLink,
+  .channelArrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  .channelLink {
+    transition: background-color var(--dur-ui) var(--ease-ui);
+  }
+}
+
+/* Mobile: cells stacked, icon at the left and the text beside it. */
+@media (max-width: 760px) {
+  .channels {
+    grid-template-columns: 1fr;
+  }
+
+  .channel + .channel {
+    border-top: 1px solid rgb(221 185 114 / 0.5);
+    border-left: 0;
+  }
+
+  .channelLink {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    row-gap: 4px;
+    justify-items: start;
+    align-items: center;
+    padding: 20px 4px;
+    text-align: left;
+  }
+
+  .channelIcon {
+    grid-row: 1 / 3;
+    width: 52px;
+    height: 52px;
+    margin: 0;
+  }
+
+  .channelWord {
+    align-self: end;
+    font-size: 32px;
+  }
+
+  .channelDetail {
+    grid-column: 2;
+    align-self: start;
+  }
+
+  /* No hover on touch: the arrow stays visible as the tap cue. */
+  .channelArrow {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    opacity: 1;
+    transform: none;
+  }
+}

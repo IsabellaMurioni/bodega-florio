@@ -1,0 +1,14 @@
+import Icon, { type IconProps } from './Icon';
+
+/** Line globe, for online booking. */
+function GlobeIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M3.5 12h17" />
+      <path d="M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z" />
+    </Icon>
+  );
+}
+
+export default GlobeIcon;

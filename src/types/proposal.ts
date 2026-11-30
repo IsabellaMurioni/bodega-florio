@@ -13,6 +13,17 @@ export interface MenuSection {
   note?: string;
 }
 
+/** A booking channel shown as a cell in the Reservas booking band. */
+export interface BookingChannel {
+  label: string;
+  icon: 'phone' | 'whatsapp' | 'online';
+  /** Small line beside the label, e.g. the phone number. */
+  detail: string;
+  href: string;
+  /** Opens in a new tab. */
+  external?: boolean;
+}
+
 /** One piece of the Reservas "Sobremesa" sentence: words, or a small inline photo. */
 export type SobremesaPart = string | { photo: string; src?: string };
 
