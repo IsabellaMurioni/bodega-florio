@@ -132,9 +132,9 @@
   transition: color var(--dur-ui) var(--ease-ui);
 }
 
-/* Stacked actions (opt-in per cell): one column under the label, the same 12px between every
-   item. The plain links drop their 44px box so the gap is what you see. Two classes, so it
-   also wins over the mobile .channelActions rules below. */
+/* Stacked actions (opt-in per cell): one column under the label, 12px between the text links
+   and 24px above the pill. The plain links drop their 44px box so the gap is what you see.
+   Two classes, so it also wins over the mobile .channelActions rules below. */
 .channelActions.stack {
   gap: 12px;
   margin-top: 0;
@@ -146,7 +146,7 @@
 }
 
 .stack .channelPill {
-  margin-top: 0;
+  margin-top: 12px;
 }
 
 /* Small gold-outline pill inside a cell, e.g. WhatsApp. */
