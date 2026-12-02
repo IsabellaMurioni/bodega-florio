@@ -54,7 +54,7 @@ export const experienceSteps: ExperienceStep[] = [
 
 const turismo = contactReasons.find((reason) => reason.id === 'turismo');
 
-/** "Horarios y reserva" band on Enoturismo: hours, phone (call or WhatsApp) and online booking. */
+/** "Horarios y reserva" band on Enoturismo: hours, a WhatsApp button and online booking. */
 export const enoturismoBooking: BookingBandContent = {
   title: 'Horarios y reserva',
   titleFit: 9.5,
@@ -72,10 +72,9 @@ export const enoturismoBooking: BookingBandContent = {
     ...(turismo
       ? [
           {
-            label: 'Teléfono',
-            icon: 'phone' as const,
+            label: 'WhatsApp',
+            icon: 'whatsapp' as const,
             actions: [
-              { label: turismo.whatsapp, href: `tel:${turismo.whatsapp}` },
               {
                 label: 'Escribinos por WhatsApp',
                 href: buildWhatsAppUrl(

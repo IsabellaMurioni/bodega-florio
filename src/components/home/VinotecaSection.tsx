@@ -24,7 +24,8 @@ function isOpenNow() {
 /**
  * Home: Vinoteca Florio in Buenos Aires. An illustrated journey from Maipú to the shop in
  * La Boca, then the same three-cell row as the booking bands: the vinoteca (address, hours,
- * open now), directions (Google Maps) and contact (Instagram, WhatsApp, email).
+ * open now), directions (Google Maps) and contact: the Instagram handle and the email as text
+ * links, then a WhatsApp pill under them (same pill as on Contacto).
  */
 function VinotecaSection() {
   // The badge follows the clock: checked on render and again every minute.
@@ -52,20 +53,17 @@ function VinotecaSection() {
       label: 'Contacto',
       icon: 'social',
       actions: [
+        { label: vinoteca.instagram.handle, href: vinoteca.instagram.href, external: true },
+        { label: vinoteca.email, href: `mailto:${vinoteca.email}` },
         {
-          label: `Instagram ${vinoteca.instagram.handle}`,
-          href: vinoteca.instagram.href,
-          external: true,
-        },
-        {
-          label: `WhatsApp ${vinoteca.whatsapp.display}`,
+          label: 'WhatsApp',
           href: buildWhatsAppUrl(
             vinoteca.whatsapp.number,
             'Hola, les escribo a la Vinoteca Florio.',
           ),
           external: true,
+          pill: true,
         },
-        { label: vinoteca.email, href: `mailto:${vinoteca.email}` },
       ],
     },
   ];
