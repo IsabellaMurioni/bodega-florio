@@ -1,7 +1,9 @@
-/* Three equal contact cards, container width. */
+/* Three equal contact cards, container width, on the bordeaux top block (flush with the map). */
 .section {
+  --color-focus: var(--color-gold);
   padding-bottom: var(--section-padding-sm);
-  background-color: var(--color-white);
+  background-color: var(--color-bordeaux);
+  color: var(--color-white);
 }
 
 .grid {
@@ -12,16 +14,15 @@
   list-style: none;
 }
 
-/* White card; on hover/focus it fills bordeaux. Rises in on entry, staggered. */
+/* Darker translucent panel; on hover/focus it turns white. Rises in on entry, staggered. */
 .card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   padding: 36px 32px 32px;
-  border: 1px solid var(--color-rule);
-  background-color: var(--color-white);
-  box-shadow: 0 12px 32px -20px rgb(54 6 6 / 0.35);
-  color: var(--color-ink);
+  border: 1px solid rgb(255 255 255 / 0.2);
+  background-color: rgb(54 6 6 / 0.35);
+  color: var(--color-white);
   opacity: 0;
   transform: translateY(32px);
   transition:
@@ -43,29 +44,27 @@
   width: 56px;
   height: 56px;
   margin-bottom: 28px;
-  border: 1px solid var(--color-bordeaux);
+  border: 1px solid var(--color-gold);
   border-radius: 50%;
-  color: var(--color-bordeaux);
+  color: var(--color-gold);
   transition:
-    background-color var(--dur-ui) var(--ease-ui),
     border-color var(--dur-ui) var(--ease-ui),
     color var(--dur-ui) var(--ease-ui);
 }
 
 .title {
-  color: var(--color-bordeaux);
   font-family: var(--font-body);
   font-size: var(--label-size);
   font-weight: var(--ui-weight);
   line-height: 1.4;
   letter-spacing: var(--label-tracking);
   text-transform: uppercase;
-  transition: color var(--dur-ui) var(--ease-ui);
 }
 
+/* The number (or the place), in gold on the red. */
 .headline {
   margin-top: 12px;
-  color: var(--color-bordeaux);
+  color: var(--color-gold);
   font-family: var(--font-display);
   font-size: clamp(30px, 2.6vw, 40px);
   line-height: 1;
@@ -75,7 +74,7 @@
 
 .text {
   margin-top: 14px;
-  color: var(--color-muted);
+  color: var(--color-on-dark-soft);
   font-size: var(--body-size);
   line-height: var(--body-leading);
   transition: color var(--dur-ui) var(--ease-ui);
@@ -100,9 +99,9 @@
   gap: 8px;
   min-height: 44px;
   padding: 0 20px;
-  border: 1px solid var(--color-bordeaux);
+  border: 1px solid var(--color-white);
   border-radius: var(--radius-pill);
-  color: var(--color-bordeaux);
+  color: var(--color-white);
   font-size: var(--label-size);
   font-weight: var(--ui-weight);
   letter-spacing: var(--label-tracking);
@@ -114,50 +113,38 @@
     color var(--dur-ui) var(--ease-ui);
 }
 
-.pill:hover,
-.pill:focus-visible {
-  background-color: var(--color-bordeaux);
-  color: var(--color-white);
-}
-
-/* ---- Active card: bordeaux fill, white text, gold circle, inverted pills ---- */
+/* ---- Active card: white, bordeaux text, bordeaux pill ---- */
 .card:hover,
 .card:focus-within {
-  --color-focus: var(--color-gold);
-  border-color: var(--color-bordeaux);
-  background-color: var(--color-bordeaux);
-  color: var(--color-white);
+  --color-focus: var(--color-bordeaux);
+  border-color: var(--color-white);
+  background-color: var(--color-white);
+  color: var(--color-bordeaux);
 }
 
-.card:hover :is(.title, .headline),
-.card:focus-within :is(.title, .headline) {
-  color: var(--color-white);
-}
-
-.card:hover .text,
-.card:focus-within .text {
-  color: var(--color-on-dark-soft);
+.card:hover :is(.headline, .text),
+.card:focus-within :is(.headline, .text) {
+  color: var(--color-bordeaux);
 }
 
 .card:hover .icon,
 .card:focus-within .icon {
-  border-color: var(--color-gold);
-  background-color: var(--color-gold);
+  border-color: var(--color-bordeaux);
   color: var(--color-bordeaux);
 }
 
 .card:hover .pill,
 .card:focus-within .pill {
-  border-color: var(--color-white);
+  border-color: var(--color-bordeaux);
+  background-color: var(--color-bordeaux);
   color: var(--color-white);
 }
 
-.card:hover .pill:hover,
-.card:hover .pill:focus-visible,
-.card:focus-within .pill:hover,
-.card:focus-within .pill:focus-visible {
-  background-color: var(--color-white);
-  color: var(--color-bordeaux);
+.card .pill:hover,
+.card .pill:focus-visible {
+  border-color: var(--color-bordeaux-dark);
+  background-color: var(--color-bordeaux-dark);
+  color: var(--color-white);
 }
 
 @media (prefers-reduced-motion: reduce) {

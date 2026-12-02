@@ -1,4 +1,5 @@
 import Eyebrow from '@/components/ui/Eyebrow';
+import WhatsAppIcon from '@/components/ui/icons/WhatsAppIcon';
 import { bodegaInstagram, emails, vinoteca } from '@/data/contact';
 import styles from './ContactStrip.module.css';
 
@@ -35,14 +36,18 @@ function ContactStrip() {
             {vinoteca.address}, {vinoteca.area}
             <br />
             {vinoteca.hours}
+            <br />
+            {vinoteca.whatsapp.display}
           </p>
           <a
             href={waLink(vinoteca.whatsapp.number)}
             target="_blank"
             rel="noopener"
-            className={styles.link}
+            className={styles.pill}
+            aria-label={`WhatsApp de ${vinoteca.name}`}
           >
-            WhatsApp {vinoteca.whatsapp.display}
+            <WhatsAppIcon size={16} />
+            WhatsApp
           </a>
         </div>
       </div>

@@ -47,7 +47,8 @@ function Nav() {
   const { pathname } = useLocation();
   const noHero = useNoHero();
   const theme = usePageTheme();
-  const dark = theme === 'bordeaux';
+  // Bordeaux pages and pages with a bordeaux top block share the white-on-red nav.
+  const dark = theme === 'bordeaux' || theme === 'bordeaux-top';
   const light = theme === 'light';
   const introDone = useIntro();
   // The menu is tied to the path it was opened on, so any route change closes it.

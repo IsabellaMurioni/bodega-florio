@@ -49,6 +49,35 @@
   text-underline-offset: 4px;
 }
 
+/* Same pill as the contact cards (their active state: bordeaux on a light background). */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0 20px;
+  border: 1px solid var(--color-bordeaux);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bordeaux);
+  color: var(--color-white);
+  font-size: var(--label-size);
+  font-weight: var(--ui-weight);
+  letter-spacing: var(--label-tracking);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background-color var(--dur-ui) var(--ease-ui),
+    border-color var(--dur-ui) var(--ease-ui);
+}
+
+.pill:hover,
+.pill:focus-visible {
+  border-color: var(--color-bordeaux-dark);
+  background-color: var(--color-bordeaux-dark);
+  color: var(--color-white);
+}
+
 @media (max-width: 760px) {
   .grid {
     grid-template-columns: 1fr;

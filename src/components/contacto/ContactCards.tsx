@@ -38,25 +38,19 @@ function Card({ icon: CardIcon, title, headline, children, actions, index }: Car
   );
 }
 
-function PhonePills({ reason }: { reason: ContactReason }) {
+function WhatsAppPill({ reason }: { reason: ContactReason }) {
   return (
-    <>
-      <a href={`tel:${reason.whatsapp}`} className={styles.pill}>
-        <PhoneIcon size={16} />
-        Llamar
-      </a>
-      <a href={waLink(reason.whatsapp)} target="_blank" rel="noopener" className={styles.pill}>
-        <WhatsAppIcon size={16} />
-        WhatsApp
-      </a>
-    </>
+    <a href={waLink(reason.whatsapp)} target="_blank" rel="noopener" className={styles.pill}>
+      <WhatsAppIcon size={16} />
+      WhatsApp
+    </a>
   );
 }
 
 /**
- * Contacto: three equal cards (visits and restaurant, sales and shipping, the winery). On hover
- * or focus a card fills bordeaux, its icon circle turns gold and the pills invert. They rise in
- * staggered on entry (none with reduced motion). Stacked on mobile.
+ * Contacto: three equal cards on the bordeaux top block (visits and restaurant, sales and
+ * shipping, the winery). On hover or focus a card turns white with bordeaux text and pill. They
+ * rise in staggered on entry (none with reduced motion). Stacked on mobile.
  */
 function ContactCards() {
   const { ref, visible } = useReveal<HTMLUListElement>();
@@ -74,7 +68,7 @@ function ContactCards() {
             icon={PhoneIcon}
             title="Visitas y restaurante"
             headline={turismo.display}
-            actions={<PhonePills reason={turismo} />}
+            actions={<WhatsAppPill reason={turismo} />}
             index={0}
           >
             Tours, degustaciones y reservas en el restaurante.
@@ -86,7 +80,7 @@ function ContactCards() {
             icon={ShopIcon}
             title="Venta y envíos"
             headline={minorista.display}
-            actions={<PhonePills reason={minorista} />}
+            actions={<WhatsAppPill reason={minorista} />}
             index={1}
           >
             Hacemos envíos a todo el país.

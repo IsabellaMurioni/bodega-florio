@@ -47,7 +47,7 @@ const router = createBrowserRouter([
       { path: 'restaurante', Component: Reservas, handle: { theme: 'light' } },
       // Old address: keep links and bookmarks to /reservas working.
       { path: 'reservas', loader: () => redirect('/restaurante') },
-      { path: 'contacto', Component: Contacto, handle: { theme: 'light' } },
+      { path: 'contacto', Component: Contacto, handle: { theme: 'bordeaux-top' } },
       ...devRoutes,
       { path: '*', Component: NotFound, handle: { noHero: true } },
     ],

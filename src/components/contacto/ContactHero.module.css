@@ -1,12 +1,17 @@
-/* White hero under the light nav: same title as GrowHero, tighter. */
+/* Bordeaux hero under the transparent white nav (route theme 'bordeaux-top'); the cards below
+   continue the same red. */
 .hero {
   display: grid;
   justify-items: center;
   gap: 20px;
   padding: calc(var(--nav-h-top) + 56px) var(--space-sm) 64px;
-  background-color: var(--color-white);
-  color: var(--color-bordeaux);
+  background-color: var(--color-bordeaux);
+  color: var(--color-white);
   text-align: center;
+}
+
+.eyebrow {
+  color: var(--color-gold);
 }
 
 .title {
@@ -19,7 +24,7 @@
 
 .intro {
   max-width: 36em;
-  color: var(--color-ink);
+  color: var(--color-on-dark-soft);
   font-size: var(--body-lead);
   line-height: var(--body-leading);
   text-wrap: balance;
