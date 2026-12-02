@@ -1,7 +1,9 @@
 export interface ContactReason {
-  id: 'turismo' | 'comedor' | 'minorista' | 'mayorista';
+  id: 'turismo' | 'minorista';
   label: string;
-  /** International format, e.g. +5492617158633. */
+  /** Number as written locally, e.g. 261 654 2398. */
+  display: string;
+  /** International format, e.g. +5492616542398 (used for tel: and wa.me). */
   whatsapp: string;
   /** Whether the number has been confirmed by the winery. */
   verified: boolean;

@@ -23,6 +23,15 @@
   border-left: 1px solid var(--color-gold);
 }
 
+.eyebrow {
+  color: var(--color-bordeaux);
+}
+
+.title {
+  margin-top: 16px;
+  color: var(--color-bordeaux);
+}
+
 .form {
   display: grid;
   gap: var(--space-6);

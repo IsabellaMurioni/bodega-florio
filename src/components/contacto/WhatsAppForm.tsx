@@ -1,7 +1,8 @@
 import { useRef, useState, type FormEvent } from 'react';
 import Button from '@/components/ui/Button';
 import Reveal from '@/components/ui/Reveal';
-import SectionHeading from '@/components/ui/SectionHeading';
+import DisplayTitle from '@/components/ui/DisplayTitle';
+import Eyebrow from '@/components/ui/Eyebrow';
 import WhatsAppIcon from '@/components/ui/icons/WhatsAppIcon';
 import { contactReasons } from '@/data/contact';
 import type { ContactReason } from '@/types';
@@ -13,10 +14,8 @@ type ReasonId = ContactReason['id'];
 
 // Short labels used in the form (copy from the design canvas).
 const formLabels: Record<ReasonId, string> = {
-  turismo: 'Turismo',
-  comedor: 'Comedor',
+  turismo: 'Turismo y restaurante',
   minorista: 'Venta minorista',
-  mayorista: 'Venta mayorista',
 };
 
 type Errors = { name?: string; message?: string };
@@ -55,10 +54,12 @@ function WhatsAppForm({ initialReason }: { initialReason: ReasonId }) {
     <section className={styles.section} aria-labelledby="whatsapp-title">
       <div className={`container ${styles.grid}`}>
         <Reveal className={styles.formCol}>
-          <SectionHeading
-            eyebrow="Escribinos"
-            title={<span id="whatsapp-title">Contacto directo por WhatsApp</span>}
-          />
+          <Eyebrow as="p" className={styles.eyebrow}>
+            Escribinos
+          </Eyebrow>
+          <DisplayTitle id="whatsapp-title" size="m" className={styles.title}>
+            Contacto directo por WhatsApp
+          </DisplayTitle>
 
           <form className={styles.form} onSubmit={onSubmit} noValidate>
             <fieldset className={styles.reasons}>
@@ -164,8 +165,7 @@ function WhatsAppForm({ initialReason }: { initialReason: ReasonId }) {
         <Reveal className={styles.aside} delay={150}>
           <p className={styles.quote}>Te respondemos directo por WhatsApp, a la brevedad.</p>
           <p className={styles.asideText}>
-            Si preferís, también podés llamarnos o escribirnos por los canales de siempre — los vas
-            a encontrar más abajo.
+            Si preferís, también podés llamarnos a los teléfonos de arriba.
           </p>
         </Reveal>
       </div>

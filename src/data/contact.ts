@@ -1,17 +1,26 @@
 import { BODEGA_MAPS_URL, INSTAGRAM_VINOTECA_URL, VINOTECA_MAPS_URL } from '@/services/links';
 import type { ContactReason, Location } from '@/types';
 
-// TODO: numbers and emails not yet verified with the winery.
+/** The two contact channels (phone and WhatsApp), confirmed by the winery. */
 export const contactReasons: ContactReason[] = [
-  { id: 'turismo', label: 'Turismo y visitas', whatsapp: '+5492617158633', verified: false },
-  { id: 'comedor', label: 'Comedor', whatsapp: '+542616614184', verified: false },
-  { id: 'minorista', label: 'Venta minorista', whatsapp: '+542615610429', verified: false },
-  { id: 'mayorista', label: 'Venta mayorista', whatsapp: '+541179000020', verified: false },
+  {
+    id: 'turismo',
+    label: 'Turismo y restaurante',
+    display: '261 654 2398',
+    whatsapp: '+5492616542398',
+    verified: true,
+  },
+  {
+    id: 'minorista',
+    label: 'Venta minorista y envíos a todo el país',
+    display: '261 561 5722',
+    whatsapp: '+5492615615722',
+    verified: true,
+  },
 ];
 
 export const emails = {
   minorista: 'ventasbodegaflorio@gmail.com',
-  mayorista: 'ventas@bodegaflorio.com.ar',
 };
 
 /**

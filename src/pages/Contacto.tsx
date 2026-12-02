@@ -1,8 +1,7 @@
 import { useSearchParams } from 'react-router';
-import Channels from '@/components/contacto/Channels';
-import Locations from '@/components/contacto/Locations';
+import ContactSplit from '@/components/contacto/ContactSplit';
 import WhatsAppForm from '@/components/contacto/WhatsAppForm';
-import PageHero from '@/components/ui/PageHero';
+import GrowHero from '@/components/ui/GrowHero';
 import { contactReasons } from '@/data/contact';
 import type { ContactReason } from '@/types';
 
@@ -14,21 +13,16 @@ const isReason = (value: string | null): value is ReasonId =>
 function Contacto() {
   const [searchParams] = useSearchParams();
   const param = searchParams.get('motivo');
+  // Unknown values (including the old ?motivo=comedor) fall back to turismo.
   const initialReason: ReasonId = isReason(param) ? param : 'turismo';
 
   return (
     <>
       <title>Contacto | Bodega Florio</title>
-      <PageHero
-        eyebrow="Visitanos o escribinos"
-        title="Contacto"
-        tone="stone"
-        photoLabel="entrada de la bodega"
-      />
-      <Locations />
+      <GrowHero eyebrow="Visitanos o escribinos" title="Contacto" />
+      <ContactSplit />
       {/* Re-mount when ?motivo= changes so the preselected reason follows the URL. */}
       <WhatsAppForm key={initialReason} initialReason={initialReason} />
-      <Channels />
     </>
   );
 }

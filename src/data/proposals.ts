@@ -21,7 +21,8 @@ export const reservasSobremesa: Sobremesa = {
 /** Restaurant phone, shown as written locally and dialled in international format. */
 export const restaurantPhone = { display: '261 661 4184', tel: '+542616614184' };
 
-const comedor = contactReasons.find((reason) => reason.id === 'comedor');
+// Restaurant bookings go through the "Turismo y restaurante" WhatsApp.
+const comedor = contactReasons.find((reason) => reason.id === 'turismo');
 
 /** "Reservá tu mesa" band on Reservas: the three booking channels as a row of cells. */
 export const reservasBooking: BookingBandContent = {
