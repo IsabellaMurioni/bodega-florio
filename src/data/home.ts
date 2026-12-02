@@ -53,10 +53,13 @@ export const homeGastronomy = {
   },
 };
 
-export const homeReviews = {
-  titleLines: ['Lo que', 'dicen'],
-  cta: { label: 'Reservar visita', to: '/enoturismo' },
-  sampleNote: 'Reseñas de ejemplo',
+/** Vinoteca Florio section; address, hours and contacts live in data/contact (vinoteca). */
+export const homeVinoteca = {
+  eyebrow: 'Vinoteca Florio',
+  titleLines: ['De Maipú a La Boca'],
+  // Approximate road distance Maipú - Buenos Aires.
+  distance: '1.050 km',
+  photo: 'Fachada de la vinoteca en La Boca',
 };
 
 // Pre-redesign data, kept for reuse in later steps.

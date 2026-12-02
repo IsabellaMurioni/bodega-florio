@@ -1,0 +1,36 @@
+/* Bordeaux band: title, illustrated journey, then the booking-band cells. */
+.section {
+  --color-focus: var(--color-gold);
+  display: grid;
+  gap: var(--space-sm);
+  overflow: hidden;
+  padding: var(--space-md) var(--space-sm) var(--space-lg);
+  background-color: var(--color-bordeaux);
+  color: var(--color-white);
+}
+
+.header {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--color-gold);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--display-l);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .section {
+    gap: 40px;
+    padding: 80px 20px;
+  }
+}

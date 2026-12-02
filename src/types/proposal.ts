@@ -27,7 +27,9 @@ export interface BookingAction {
  */
 export interface BookingChannel {
   label: string;
-  icon: 'phone' | 'whatsapp' | 'online' | 'clock';
+  icon: 'phone' | 'whatsapp' | 'online' | 'clock' | 'shop' | 'pin' | 'social';
+  /** Small status pill under the label, e.g. "Abierto ahora" (`on` lights its dot). */
+  badge?: { label: string; on: boolean };
   /** Small line under the label, e.g. the phone number. */
   detail?: string;
   /** Small info lines under the label. */

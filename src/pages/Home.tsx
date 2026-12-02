@@ -1,8 +1,8 @@
 import EnoturismoSplit from '@/components/home/EnoturismoSplit';
 import GastronomyCollage from '@/components/home/GastronomyCollage';
 import HomeHero from '@/components/home/HomeHero';
-import HomeReviews from '@/components/home/HomeReviews';
 import PassionBand from '@/components/home/PassionBand';
+import VinotecaSection from '@/components/home/VinotecaSection';
 import WineLines from '@/components/home/WineLines';
 
 function Home() {
@@ -14,7 +14,7 @@ function Home() {
       <WineLines />
       <PassionBand />
       <GastronomyCollage />
-      <HomeReviews />
+      <VinotecaSection />
     </>
   );
 }

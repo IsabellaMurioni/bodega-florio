@@ -1,0 +1,271 @@
+/*
+ * --p goes 0 -> 1 while the map passes through the viewport ('pass': it is 0.5 exactly when the
+ * map is centered). --t, the journey's progress, starts as the map comes in (p 0.1) and is
+ * complete when it is centered (p 0.5). --u is 1 - t, for the Bézier formula below.
+ */
+.map {
+  --t: clamp(0, calc((var(--p, 0) - 0.1) / 0.4), 1);
+  --u: calc(1 - var(--t));
+  position: relative;
+  padding-bottom: 56px;
+  color: var(--color-white);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Every stroke keeps the same fine width whatever the map's size (non-scaling-stroke). */
+.svg path,
+.svg rect,
+.svg circle {
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.line,
+.thin,
+.snow,
+.row,
+.ground,
+.plain,
+.guide,
+.route,
+.wave {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.5);
+  stroke-width: 1px;
+}
+
+.stripes,
+.bottleLine {
+  fill: none;
+}
+
+.line {
+  stroke: rgb(255 255 255 / 0.9);
+  stroke-width: 1.1px;
+}
+
+.thin {
+  stroke: rgb(255 255 255 / 0.55);
+  stroke-width: 1px;
+}
+
+/* Ridges: filled with the band's bordeaux, so nearer ones hide the lines behind them. */
+.ridgeFar,
+.ridgeNear {
+  fill: var(--color-bordeaux);
+  stroke-width: 1px;
+}
+
+.ridgeFar {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.35);
+}
+
+.ridgeNear {
+  stroke: rgb(255 255 255 / 0.9);
+  stroke-width: 1.1px;
+}
+
+.snow {
+  stroke: var(--color-gold);
+  stroke-width: 1px;
+}
+
+.ground {
+  stroke: rgb(255 255 255 / 0.7);
+  stroke-width: 1px;
+}
+
+.plain {
+  stroke: rgb(255 255 255 / 0.25);
+  stroke-width: 1px;
+  stroke-dasharray: 1 7;
+}
+
+.row {
+  stroke: rgb(221 185 114 / 0.55);
+  stroke-width: 1px;
+}
+
+.vine {
+  fill: var(--color-gold);
+  opacity: 0.85;
+}
+
+.star {
+  fill: rgb(255 255 255 / 0.6);
+}
+
+/* Shop details. */
+.wave {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.5);
+  stroke-width: 1px;
+}
+
+.stripes,
+.bottleLine {
+  stroke: var(--color-gold);
+  stroke-width: 1px;
+}
+
+.knob {
+  fill: var(--color-gold);
+}
+
+.sign {
+  fill: var(--color-gold);
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.2em;
+}
+
+/* Journey. */
+.guide {
+  stroke: rgb(221 185 114 / 0.35);
+  stroke-width: 1px;
+  stroke-dasharray: 1 8;
+}
+
+/* The route draws in with --t (pathLength is 1). */
+.route {
+  stroke: var(--color-gold);
+  stroke-width: 1.8px;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--t));
+}
+
+.start {
+  fill: var(--color-gold);
+}
+
+/* Pin and distance appear as the route reaches La Boca. */
+.pin,
+.distance {
+  --show: clamp(0, calc((var(--t) - 0.9) * 10), 1);
+  opacity: var(--show);
+}
+
+.pin {
+  transform: translateY(calc((1 - var(--show)) * -14px));
+}
+
+.pinShape {
+  fill: var(--color-gold);
+}
+
+.pinDot {
+  fill: var(--color-bordeaux);
+}
+
+/*
+ * The bottle sits on the route's cubic Bézier, P0 (300,204), P1 (470,-20), P2 (800,0),
+ * P3 (980,156), evaluated at --t: B = u³P0 + 3u²tP1 + 3ut²P2 + t³P3. Units are the SVG's.
+ * It fades out as the pin lands.
+ */
+.bottle {
+  fill: var(--color-white);
+  opacity: clamp(0, min(calc(var(--t) * 20), calc((1 - var(--t)) * 14)), 1);
+  transform: translate(
+    calc(
+      (
+          var(--u) * var(--u) * var(--u) * 300 + 3 * var(--u) * var(--u) * var(--t) * 470 + 3 *
+            var(--u) * var(--t) * var(--t) * 800 + var(--t) * var(--t) * var(--t) * 980
+        ) *
+        1px
+    ),
+    calc(
+      (
+          var(--u) * var(--u) * var(--u) * 204 + 3 * var(--u) * var(--u) * var(--t) * -20 + 3 *
+            var(--u) * var(--t) * var(--t) * 0 + var(--t) * var(--t) * var(--t) * 156
+        ) *
+        1px - 4px
+    )
+  );
+}
+
+.label {
+  fill: var(--color-gold);
+}
+
+/* Place names under each end, and the distance over the arc. */
+.place {
+  position: absolute;
+  bottom: 0;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.4vw, 36px);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.place small {
+  color: var(--color-gold);
+  font-family: var(--font-body);
+  font-size: var(--label-size);
+  font-weight: var(--ui-weight);
+  letter-spacing: var(--label-tracking);
+}
+
+.from {
+  left: 16%;
+}
+
+.to {
+  left: 81.7%;
+}
+
+.distance {
+  position: absolute;
+  top: 0;
+  left: 54.5%;
+  color: var(--color-gold);
+  font-size: var(--label-size);
+  font-weight: var(--ui-weight);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  /* Just above the top of the arc. */
+  transform: translate(-50%, -60%);
+}
+
+/* Reduced motion: the journey is shown complete. */
+@media (prefers-reduced-motion: reduce) {
+  .map {
+    --t: 1;
+  }
+}
+
+@media (max-width: 760px) {
+  .map {
+    padding-bottom: 44px;
+  }
+
+  .place {
+    font-size: 18px;
+  }
+
+  /* Pinned to the edges so the names never run off the screen. */
+  .from {
+    left: 0;
+    justify-items: start;
+    transform: none;
+  }
+
+  .to {
+    right: 0;
+    left: auto;
+    justify-items: end;
+    transform: none;
+  }
+}

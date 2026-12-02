@@ -3,7 +3,7 @@ import markWhite from '@/assets/brand/mark-white.png';
 import Reveal from '@/components/ui/Reveal';
 import { contactReasons, emails, locations } from '@/data/contact';
 import { wineCategories } from '@/data/wineCategories';
-import { INSTAGRAM_VINOTECA_URL, TIENDA_URL } from '@/services/links';
+import { GOOGLE_REVIEWS_URL, INSTAGRAM_VINOTECA_URL, TIENDA_URL } from '@/services/links';
 import styles from './Footer.module.css';
 
 const bodega = locations[0];
@@ -24,6 +24,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
       { label: 'Enoturismo', to: '/enoturismo' },
       { label: 'Restaurante', to: '/restaurante' },
       { label: 'Contacto', to: '/contacto' },
+      { label: 'Reseñas en Google ★', href: GOOGLE_REVIEWS_URL },
     ],
   },
   {

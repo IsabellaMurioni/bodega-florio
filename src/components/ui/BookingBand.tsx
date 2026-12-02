@@ -3,6 +3,9 @@ import RevealText from '@/components/ui/RevealText';
 import ClockIcon from '@/components/ui/icons/ClockIcon';
 import GlobeIcon from '@/components/ui/icons/GlobeIcon';
 import PhoneIcon from '@/components/ui/icons/PhoneIcon';
+import PinIcon from '@/components/ui/icons/PinIcon';
+import ShopIcon from '@/components/ui/icons/ShopIcon';
+import SocialIcon from '@/components/ui/icons/SocialIcon';
 import WhatsAppIcon from '@/components/ui/icons/WhatsAppIcon';
 import { useReveal } from '@/hooks/useReveal';
 import type { BookingBandContent, BookingChannel } from '@/types';
@@ -35,6 +38,9 @@ const CHANNEL_ICONS = {
   whatsapp: WhatsAppIcon,
   online: GlobeIcon,
   clock: ClockIcon,
+  shop: ShopIcon,
+  pin: PinIcon,
+  social: SocialIcon,
 };
 
 const newTab = (external?: boolean) => external && { target: '_blank', rel: 'noopener' };
@@ -44,9 +50,10 @@ const newTab = (external?: boolean) => external && { target: '_blank', rel: 'noo
  * either one link (icon in a gold circle, name, detail, arrow) or a block with info lines and
  * its own links. The cells rise in staggered on entry; on hover or focus every cell darkens and
  * its circle fills gold (link cells also slide in the arrow).
- * Reduced motion: no entry motion, hover is only the color change.
+ * Reduced motion: no entry motion, hover is only the color change. Also used on its own under
+ * the Home vinoteca map.
  */
-function ChannelList({ channels }: { channels: BookingChannel[] }) {
+export function ChannelList({ channels }: { channels: BookingChannel[] }) {
   const { ref, visible } = useReveal<HTMLUListElement>();
 
   return (
@@ -54,7 +61,7 @@ function ChannelList({ channels }: { channels: BookingChannel[] }) {
       ref={ref}
       className={[styles.channels, visible && styles.visible].filter(Boolean).join(' ')}
     >
-      {channels.map(({ label, icon, detail, lines, actions, href, external }, i) => {
+      {channels.map(({ label, icon, badge, detail, lines, actions, href, external }, i) => {
         const ChannelIcon = CHANNEL_ICONS[icon];
         const body = (
           <>
@@ -62,8 +69,13 @@ function ChannelList({ channels }: { channels: BookingChannel[] }) {
               <ChannelIcon size={26} />
             </span>
             <span className={styles.channelWord}>{label}</span>
-            {(detail || lines || actions) && (
+            {(badge || detail || lines || actions) && (
               <span className={styles.channelBody}>
+                {badge && (
+                  <span className={`${styles.badge} ${badge.on ? styles.badgeOn : ''}`}>
+                    {badge.label}
+                  </span>
+                )}
                 {detail && <span className={styles.channelDetail}>{detail}</span>}
                 {lines?.map((line) => (
                   <span key={line} className={styles.channelDetail}>
