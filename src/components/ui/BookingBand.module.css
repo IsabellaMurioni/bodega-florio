@@ -48,9 +48,9 @@
 
 /* A cell (one link, or a block with its own links); it rises in on entry, staggered. */
 .channelLink {
-  display: grid;
-  justify-items: center;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 14px;
   height: 100%;
   padding: 48px 24px 40px;
@@ -105,11 +105,19 @@
   opacity: 0.8;
 }
 
-/* Detail, info lines and links under the name. */
+/* Detail and info lines under the name. */
 .channelBody {
   display: grid;
-  justify-items: inherit;
+  justify-items: center;
   gap: 8px;
+}
+
+/* The cell's links, pushed to the bottom so the buttons of all cells in a row line up. */
+.channelActions {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin-top: auto;
 }
 
 /* Plain link inside a cell, e.g. the phone number. */
@@ -207,8 +215,9 @@
   }
 
   .channelLink {
+    display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-rows: auto auto;
+    grid-template-rows: auto auto auto;
     column-gap: 16px;
     row-gap: 4px;
     justify-items: start;
@@ -218,7 +227,7 @@
   }
 
   .channelIcon {
-    grid-row: 1 / 3;
+    grid-row: 1 / 4;
     align-self: start;
     width: 52px;
     height: 52px;
@@ -230,17 +239,22 @@
     font-size: 32px;
   }
 
-  .channelBody {
+  .channelBody,
+  .channelActions {
     grid-column: 2;
     align-self: start;
     justify-items: start;
     gap: 6px;
   }
 
+  .channelActions {
+    margin-top: 0;
+  }
+
   /* No hover on touch: the arrow stays visible as the tap cue. */
   .channelArrow {
     grid-column: 3;
-    grid-row: 1 / 3;
+    grid-row: 1 / 4;
     opacity: 1;
     transform: none;
   }

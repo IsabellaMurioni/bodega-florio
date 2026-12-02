@@ -49,6 +49,22 @@
   text-underline-offset: 4px;
 }
 
+/* One WhatsApp line in the "Teléfono" column: its use, the number and the pill. */
+.phone {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+
+.phone + .phone {
+  margin-top: 20px;
+}
+
+.number {
+  font-size: var(--body-lead);
+  letter-spacing: 0.04em;
+}
+
 /* Ghost pill: transparent with a bordeaux outline; fills bordeaux on hover/focus. */
 .pill {
   display: inline-flex;

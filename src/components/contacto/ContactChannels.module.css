@@ -1,13 +1,13 @@
 /* Same side padding as the booking band, so the cells are as wide as on Enoturismo. */
 .section {
   --color-focus: var(--color-gold);
-  padding: 0 var(--space-sm) var(--space-md);
+  padding: 0 var(--space-sm) var(--space-sm);
   background-color: var(--color-bordeaux);
   color: var(--color-white);
 }
 
 @media (max-width: 760px) {
   .section {
-    padding: 0 20px 64px;
+    padding: 0 20px 32px;
   }
 }

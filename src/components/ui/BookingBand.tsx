@@ -48,8 +48,9 @@ const newTab = (external?: boolean) => external && { target: '_blank', rel: 'noo
 /**
  * Channels as one row of three ruled cells, as wide as the title (stacked on mobile). A cell is
  * either one link (icon in a gold circle, name, detail, arrow) or a block with info lines and
- * its own links. The cells rise in staggered on entry; on hover or focus every cell darkens and
- * its circle fills gold (link cells also slide in the arrow).
+ * its own links (pinned to the bottom, so the buttons of a row line up). The cells rise in
+ * staggered on entry; on hover or focus every cell darkens and its circle fills gold (link
+ * cells also slide in the arrow).
  * Reduced motion: no entry motion, hover is only the color change. Also used on its own under
  * the Home vinoteca map.
  */
@@ -69,7 +70,7 @@ export function ChannelList({ channels }: { channels: BookingChannel[] }) {
               <ChannelIcon size={26} />
             </span>
             <span className={styles.channelWord}>{label}</span>
-            {(badge || detail || lines || actions) && (
+            {(badge || detail || lines) && (
               <span className={styles.channelBody}>
                 {badge && (
                   <span className={`${styles.badge} ${badge.on ? styles.badgeOn : ''}`}>
@@ -82,7 +83,12 @@ export function ChannelList({ channels }: { channels: BookingChannel[] }) {
                     {line}
                   </span>
                 ))}
-                {actions?.map((action) => (
+              </span>
+            )}
+            {/* Pinned to the bottom of the cell, so the buttons of a row line up. */}
+            {actions && (
+              <span className={styles.channelActions}>
+                {actions.map((action) => (
                   <a
                     key={action.href}
                     href={action.href}
