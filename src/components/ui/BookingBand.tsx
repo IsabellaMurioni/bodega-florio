@@ -62,7 +62,7 @@ export function ChannelList({ channels }: { channels: BookingChannel[] }) {
       ref={ref}
       className={[styles.channels, visible && styles.visible].filter(Boolean).join(' ')}
     >
-      {channels.map(({ label, icon, badge, detail, lines, actions, href, external }, i) => {
+      {channels.map(({ label, icon, badge, detail, lines, actions, stack, href, external }, i) => {
         const ChannelIcon = CHANNEL_ICONS[icon];
         const body = (
           <>
@@ -85,9 +85,14 @@ export function ChannelList({ channels }: { channels: BookingChannel[] }) {
                 ))}
               </span>
             )}
-            {/* Pinned to the bottom of the cell, so the buttons of a row line up. */}
+            {/* Pinned to the bottom of the cell, so the buttons of a row line up; with `stack`,
+                one even column right under the label instead. */}
             {actions && (
-              <span className={styles.channelActions}>
+              <span
+                className={
+                  stack ? `${styles.channelActions} ${styles.stack}` : styles.channelActions
+                }
+              >
                 {actions.map((action) => (
                   <a
                     key={action.href}

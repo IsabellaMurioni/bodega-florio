@@ -52,6 +52,7 @@ function VinotecaSection() {
     {
       label: 'Contacto',
       icon: 'social',
+      stack: true,
       actions: [
         { label: vinoteca.instagram.handle, href: vinoteca.instagram.href, external: true },
         { label: vinoteca.email, href: `mailto:${vinoteca.email}` },

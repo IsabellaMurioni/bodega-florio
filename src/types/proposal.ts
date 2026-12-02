@@ -35,6 +35,11 @@ export interface BookingChannel {
   /** Small info lines under the label. */
   lines?: string[];
   actions?: BookingAction[];
+  /**
+   * Stacks the actions right under the label as one column with an even gap (no 44px link
+   * boxes, not pinned to the cell's bottom). Used by the Home vinoteca's Contacto cell.
+   */
+  stack?: boolean;
   href?: string;
   /** Opens in a new tab. */
   external?: boolean;
