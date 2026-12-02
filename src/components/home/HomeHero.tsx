@@ -12,8 +12,8 @@ import styles from './HomeHero.module.css';
 const EASE_CURTAIN = [0.68, 0.09, 0, 0.97] as const;
 
 /**
- * Pinned hero (~140vh): the photo and the three words stay on screen while the section scrolls.
- * Split parallax: the first two words rise faster than the photo, the third stays lower.
+ * Pinned hero (~140vh): the photo and the title stay on screen while the section scrolls.
+ * The two words and the paragraph sit centered; split parallax makes them rise faster than the photo.
  * The words enter once the loader is gone. Followed by a bordeaux band.
  */
 function HomeHero() {
@@ -21,7 +21,7 @@ function HomeHero() {
   const introDone = useIntro();
   const reduceMotion = useReducedMotion() ?? false;
   useScrollProgress(ref, 'pin');
-  const [first, second, third] = homeHero.words;
+  const [first, second] = homeHero.words;
 
   const enter = (i: number) => ({
     initial: reduceMotion ? false : { clipPath: 'inset(0% 0% 100% 0%)', y: '30%' },
@@ -42,7 +42,7 @@ function HomeHero() {
 
           {/* Accessible title; the big words below are its visual version. */}
           <h1 id="home-hero-title" className="visually-hidden">
-            {first} {second}, {third}
+            {first} {second}
           </h1>
 
           <div className={styles.content} aria-hidden="true">
@@ -64,11 +64,6 @@ function HomeHero() {
                 {homeHero.text}
               </m.p>
             </div>
-            <span className={styles.third}>
-              <m.span className={styles.word} {...enter(2)}>
-                {third}
-              </m.span>
-            </span>
           </div>
         </div>
       </section>

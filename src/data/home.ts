@@ -3,8 +3,8 @@ import type { Commitment, Metric } from '@/types';
 // R4 home copy. Texts marked "placeholder" are provisional until isa confirms them.
 
 export const homeHero = {
-  /** Three display words; the first two rise faster than the photo, the third stays lower. */
-  words: ['Bodega', 'Florio', 'Tradición italiana'] as [string, string, string],
+  /** Two display words, centered with the paragraph; they rise faster than the photo. */
+  words: ['Bodega', 'Florio'] as [string, string],
   text: 'La tierra que hizo el vino, y el vino que hizo la casa. Desde 1912 en Cruz de Piedra, Maipú.',
   photoLabel: 'Viñedos de la bodega con la Cordillera',
   band: {
