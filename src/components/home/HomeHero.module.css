@@ -39,10 +39,9 @@
   border-radius: 0;
 }
 
-/* Words layout: the lead group (two words + paragraph) is centered in the hero. The top padding
-   keeps it clear of the nav; the bottom padding mirrors it so the group sits on the true center. */
+/* Words layout: the lead group (two words + paragraph) sits on the true center of the screen.
+   Equal top/bottom padding (the nav's height) keeps it clear of the nav without offsetting it. */
 .content {
-  --hero-gap: 5vh;
   position: relative;
   z-index: 2;
   display: flex;
@@ -51,7 +50,7 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  padding: calc(var(--nav-h-top) + var(--hero-gap)) var(--space-sm);
+  padding: var(--nav-h-top) var(--space-sm);
   font-family: var(--font-display);
   line-height: 1;
   text-align: center;
@@ -59,13 +58,14 @@
 }
 
 /* Parallax from --p (0-1 while pinned). The centered lead group rises faster than the photo and
-   is fully faded by --p ~0.55, i.e. after ~16vh of rise, so it never reaches the nav. */
+   is fully faded by --p 0.4, i.e. after 8vh of rise, so it never reaches the nav (even on 720px
+   screens, where the bigger title starts closer to it). */
 .lead {
   display: grid;
   justify-items: center;
-  gap: 3vh;
-  transform: translateY(calc(var(--p, 0) * -30vh));
-  opacity: clamp(0, calc(1 - var(--p, 0) * 1.8), 1);
+  gap: 4vh;
+  transform: translateY(calc(var(--p, 0) * -20vh));
+  opacity: clamp(0, calc(1 - var(--p, 0) * 2.5), 1);
 }
 
 .pair,
@@ -74,15 +74,18 @@
 }
 
 .pair {
-  font-size: var(--display-xl);
+  /* Fills most of the width; capped by height so two lines fit on short screens. */
+  font-size: clamp(96px, min(16vw, 28svh), 260px);
+  line-height: 0.9;
 }
 
 .text {
-  width: min(360px, 100%);
-  margin: 0;
+  width: min(620px, 90%);
+  margin: 0 auto;
   font-family: var(--font-body);
-  font-size: var(--body-size);
+  font-size: clamp(18px, 1.6vw, 24px);
   line-height: var(--body-leading);
+  text-align: center;
   text-transform: none;
 }
 
@@ -114,7 +117,7 @@
   }
 
   .pair {
-    font-size: 56px;
+    font-size: 80px;
   }
 
   .band {
