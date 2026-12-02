@@ -4,11 +4,11 @@
      fades out, blurred. Shared so both look the same. */
   --aura: radial-gradient(
     closest-side,
-    rgb(255 236 200 / 0.55),
-    rgb(221 185 114 / 0.28) 55%,
+    rgb(255 236 200 / 0.85),
+    rgb(221 185 114 / 0.45) 55%,
     rgb(221 185 114 / 0)
   );
-  --aura-blur: 36px;
+  --aura-blur: 44px;
 }
 
 /* ---- Hero: one screen below the nav, giant name behind the bottle ---- */
@@ -115,15 +115,15 @@
   isolation: isolate;
 }
 
-/* Static aura behind the bottle: an ellipse ~70% of its height, centered on it. */
+/* Static aura behind the bottle: an ellipse 60% x 85% of its height, centered on it. */
 .sheetBottle::before {
   content: '';
   position: absolute;
   top: 50%;
   left: 50%;
   z-index: -1;
-  width: calc(var(--bottle-h) * 0.45);
-  height: calc(var(--bottle-h) * 0.7);
+  width: calc(var(--bottle-h) * 0.6);
+  height: calc(var(--bottle-h) * 0.85);
   background: var(--aura);
   filter: blur(var(--aura-blur));
   transform: translate(-50%, -50%);
@@ -224,8 +224,8 @@
   top: calc(24px + var(--bottle-h) / 2);
   left: 50%;
   z-index: -1;
-  width: calc(var(--bottle-h) * 0.45);
-  height: calc(var(--bottle-h) * 0.7);
+  width: calc(var(--bottle-h) * 0.6);
+  height: calc(var(--bottle-h) * 0.85);
   background: var(--aura);
   filter: blur(var(--aura-blur));
   opacity: 0;
