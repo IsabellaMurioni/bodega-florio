@@ -1,5 +1,14 @@
 .page {
   --rule: rgb(255 255 255 / 0.2);
+  /* Aura behind the bottles (ficha and Otros vinos hover): a warm white-to-gold glow that
+     fades out, blurred. Shared so both look the same. */
+  --aura: radial-gradient(
+    closest-side,
+    rgb(255 236 200 / 0.55),
+    rgb(221 185 114 / 0.28) 55%,
+    rgb(221 185 114 / 0)
+  );
+  --aura-blur: 36px;
 }
 
 /* ---- Hero: one screen below the nav, giant name behind the bottle ---- */
@@ -95,6 +104,7 @@
 }
 
 .sheetBottle {
+  --bottle-h: clamp(260px, 60svh, 480px);
   position: sticky;
   top: var(--header-height);
   align-self: start;
@@ -102,11 +112,27 @@
   place-items: center;
   height: calc(100svh - var(--header-height));
   border-right: 1px solid var(--rule);
+  isolation: isolate;
+}
+
+/* Static aura behind the bottle: an ellipse ~70% of its height, centered on it. */
+.sheetBottle::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: calc(var(--bottle-h) * 0.45);
+  height: calc(var(--bottle-h) * 0.7);
+  background: var(--aura);
+  filter: blur(var(--aura-blur));
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
 .sheetBottle svg {
   width: auto;
-  height: clamp(260px, 60svh, 480px);
+  height: var(--bottle-h);
   filter: drop-shadow(0 20px 18px rgb(0 0 0 / 0.35));
 }
 
@@ -177,18 +203,48 @@
 }
 
 .card {
+  --bottle-h: clamp(150px, 16vw, 220px);
+  position: relative;
   display: grid;
   justify-items: center;
   gap: 8px;
   padding: 24px 12px;
+  isolation: isolate;
   color: var(--color-white);
   text-align: center;
   text-decoration: none;
 }
 
+/* Same aura behind the card's bottle, hidden until hover/focus: it fades and grows in with the
+   bottle's lift (same duration and ease) and rises with it. Centered on the bottle (top
+   padding 24px + half its height). */
+.card::before {
+  content: '';
+  position: absolute;
+  top: calc(24px + var(--bottle-h) / 2);
+  left: 50%;
+  z-index: -1;
+  width: calc(var(--bottle-h) * 0.45);
+  height: calc(var(--bottle-h) * 0.7);
+  background: var(--aura);
+  filter: blur(var(--aura-blur));
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.8);
+  transition:
+    opacity var(--dur-ui) var(--ease-curtain),
+    transform var(--dur-ui) var(--ease-curtain);
+  pointer-events: none;
+}
+
+.card:hover::before,
+.card:focus-visible::before {
+  opacity: 1;
+  transform: translate(-50%, calc(-50% - 8px)) scale(1);
+}
+
 .cardBottle {
   width: auto;
-  height: clamp(150px, 16vw, 220px);
+  height: var(--bottle-h);
   margin-bottom: 10px;
   filter: drop-shadow(0 14px 12px rgb(0 0 0 / 0.3));
   transition: transform var(--dur-ui) var(--ease-curtain);
@@ -218,6 +274,16 @@
   font-weight: var(--ui-weight);
   letter-spacing: var(--label-tracking);
   text-transform: uppercase;
+}
+
+/* Reduced motion: the card aura only fades, it does not grow or move. */
+@media (prefers-reduced-motion: reduce) {
+  .card::before,
+  .card:hover::before,
+  .card:focus-visible::before {
+    transform: translate(-50%, -50%);
+    transition: opacity var(--dur-ui) var(--ease-curtain);
+  }
 }
 
 @media (max-width: 760px) {
