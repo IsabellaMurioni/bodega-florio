@@ -1,12 +1,18 @@
 /*
- * --p goes 0 -> 1 while the map passes through the viewport ('pass': it is 0.5 exactly when the
- * map is centered). --t, the journey's progress, starts as the map comes in (p 0.1) and is
- * complete when it is centered (p 0.5). --u is 1 - t, for the Bézier formula below.
+ * --p goes 0 -> 1 while the map passes through the viewport ('pass'). --p-full (set in the TSX)
+ * is the --p at which the whole map has just come into view. --t, the journey's progress, starts
+ * once the top 40% of the map is in view (the Maipú peak, where the route starts, reaches the
+ * viewport's bottom) and is complete when all of it is. --u is 1 - t, for the Bézier below.
+ * Width is capped so the whole map fits on screen with the section title; everything inside
+ * scales with it.
  */
 .map {
-  --t: clamp(0, calc((var(--p, 0) - 0.1) / 0.4), 1);
+  --p-full: 0.42;
+  --t: clamp(0, calc((var(--p, 0) - 0.4 * var(--p-full)) / (0.6 * var(--p-full))), 1);
   --u: calc(1 - var(--t));
   position: relative;
+  width: min(100%, 1040px, calc(58svh * 1200 / 440));
+  margin-inline: auto;
   padding-bottom: 56px;
   color: var(--color-white);
 }
@@ -146,7 +152,7 @@
   fill: var(--color-gold);
 }
 
-/* Pin and distance appear as the route reaches La Boca. */
+/* Pin and distance drop in as the route reaches the shop (t >= 0.9). */
 .pin,
 .distance {
   --show: clamp(0, calc((var(--t) - 0.9) * 10), 1);
@@ -166,27 +172,27 @@
 }
 
 /*
- * The bottle sits on the route's cubic Bézier, P0 (300,204), P1 (470,-20), P2 (800,0),
- * P3 (980,156), evaluated at --t: B = u³P0 + 3u²tP1 + 3ut²P2 + t³P3. Units are the SVG's.
- * It fades out as the pin lands.
+ * The bottle sits on the route's cubic Bézier, P0 (300,204), P1 (470,-20), P2 (810,-10),
+ * P3 (980,178), evaluated at --t: B = u³P0 + 3u²tP1 + 3ut²P2 + t³P3. Units are the SVG's.
+ * Its base touches the line's head the whole way (the small offset clears the stroke) and at
+ * the end it stands on the parapet. Always visible.
  */
 .bottle {
   fill: var(--color-white);
-  opacity: clamp(0, min(calc(var(--t) * 20), calc((1 - var(--t)) * 14)), 1);
   transform: translate(
     calc(
       (
           var(--u) * var(--u) * var(--u) * 300 + 3 * var(--u) * var(--u) * var(--t) * 470 + 3 *
-            var(--u) * var(--t) * var(--t) * 800 + var(--t) * var(--t) * var(--t) * 980
+            var(--u) * var(--t) * var(--t) * 810 + var(--t) * var(--t) * var(--t) * 980
         ) *
         1px
     ),
     calc(
       (
           var(--u) * var(--u) * var(--u) * 204 + 3 * var(--u) * var(--u) * var(--t) * -20 + 3 *
-            var(--u) * var(--t) * var(--t) * 0 + var(--t) * var(--t) * var(--t) * 156
+            var(--u) * var(--t) * var(--t) * -10 + var(--t) * var(--t) * var(--t) * 178
         ) *
-        1px - 4px
+        1px - 1px
     )
   );
 }

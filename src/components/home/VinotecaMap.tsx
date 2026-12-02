@@ -1,9 +1,12 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useScrollProgress } from '@/hooks/useScrollProgress';
 import styles from './VinotecaMap.module.css';
 
-/** The journey's curve: Maipú (foot of the Andes) to the roof of the vinoteca in La Boca. */
-const ROUTE = 'M300 204 C 470 -20, 800 0, 980 156';
+/**
+ * The journey's curve: from the Maipú peak (300,204) to the top of the vinoteca's parapet
+ * (980,178). The CSS bottle formula uses the same four points, so keep them in sync.
+ */
+const ROUTE = 'M300 204 C 470 -20, 810 -10, 980 178';
 
 /** Vineyard rows in perspective, converging toward a point on the horizon. */
 const ROWS = Array.from({ length: 7 }, (_, i) => ({
@@ -50,13 +53,33 @@ const STARS = [
  * Fine-line journey from Maipú (Mendoza) to La Boca (Buenos Aires), gold and white on bordeaux:
  * layered Andes ridges with a little snow and vineyard rows at their foot, and the Vinoteca
  * Florio storefront. While the map passes through the viewport (--p from useScrollProgress),
- * the gold route draws itself, a small bottle travels along it (its position is the route's
- * Bézier curve evaluated in CSS) and a pin with the distance lands on the shop.
+ * the gold route draws itself with a small bottle riding its head (its position is the route's
+ * Bézier curve evaluated in CSS). The line is complete, the bottle standing on the shop's roof
+ * and the pin with the distance over it, by the time the whole map is in view.
  * Decorative: the SVG is hidden from assistive tech and a short text says what it shows.
  */
 function VinotecaMap({ distance }: { distance: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useScrollProgress(ref, 'pass');
+
+  // --p-full: the --p at which the whole map has just come into view (its bottom reaches the
+  // viewport's bottom), i.e. height / (viewport + height). It depends on the map's size, so it
+  // is measured on resize; the CSS times the journey against it.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => {
+      const h = el.offsetHeight;
+      el.style.setProperty('--p-full', (h / (window.innerHeight + h)).toFixed(4));
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    window.addEventListener('resize', measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, []);
 
   return (
     <div ref={ref} className={styles.map}>
@@ -146,18 +169,18 @@ function VinotecaMap({ distance }: { distance: string }) {
         <circle cx="640" cy="388" r="16" className={styles.thin} />
         <path className={styles.snow} d="M640 370 L645 388 L640 406 L635 388 Z" />
 
-        {/* ---- The journey: the route draws in, then the pin lands on the shop. */}
+        {/* ---- The journey: the route draws in, then the pin lands over the standing bottle. */}
         <path className={styles.route} pathLength={1} d={ROUTE} />
         <circle className={styles.start} cx="300" cy="204" r="4.5" />
         <g className={styles.pin}>
           <path
             className={styles.pinShape}
-            d="M980 156 c -12 -16 -19 -25 -19 -35 a 19 19 0 0 1 38 0 c 0 10 -7 19 -19 35 z"
+            d="M980 140 c -12 -16 -19 -25 -19 -35 a 19 19 0 0 1 38 0 c 0 10 -7 19 -19 35 z"
           />
-          <circle cx="980" cy="121" r="6" className={styles.pinDot} />
+          <circle cx="980" cy="105" r="6" className={styles.pinDot} />
         </g>
 
-        {/* The bottle riding the route (translated along the curve in CSS). */}
+        {/* The bottle riding the route's head (translated along the curve in CSS); base at y 0. */}
         <g className={styles.bottle}>
           <path d="M-5 0 h10 v-17 q0 -6 -3 -8 v-8 h-4 v8 q-3 2 -3 8 z" />
           <rect x="-3.5" y="-14" width="7" height="6" className={styles.label} />
