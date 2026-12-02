@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router';
-import ContactCards from '@/components/contacto/ContactCards';
+import ContactChannels from '@/components/contacto/ContactChannels';
 import ContactHero from '@/components/contacto/ContactHero';
 import ContactMap from '@/components/contacto/ContactMap';
 import ContactStrip from '@/components/contacto/ContactStrip';
@@ -22,7 +22,7 @@ function Contacto() {
     <>
       <title>Contacto | Bodega Florio</title>
       <ContactHero />
-      <ContactCards />
+      <ContactChannels />
       <ContactMap />
       {/* Re-mount when ?motivo= changes so the preselected reason follows the URL. */}
       <WhatsAppForm key={initialReason} initialReason={initialReason} />

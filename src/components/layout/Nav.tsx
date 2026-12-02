@@ -84,15 +84,17 @@ function Nav() {
     };
   }, [noHero]);
 
-  // Bordeaux pages (/vinos) keep the full top-state size even when scrolled.
+  // Whole-bordeaux pages (/vinos) keep the full top-state size even when scrolled; pages with
+  // only a bordeaux top block (/contacto) shrink like the rest.
+  const fullSize = theme === 'bordeaux';
   useEffect(() => {
-    if (!dark) return;
+    if (!fullSize) return;
     const root = document.documentElement;
     root.dataset.navSize = 'full';
     return () => {
       delete root.dataset.navSize;
     };
-  }, [dark]);
+  }, [fullSize]);
 
   const closeMenu = () => {
     setMenuOn(null);

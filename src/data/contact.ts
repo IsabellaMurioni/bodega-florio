@@ -4,7 +4,7 @@ import {
   INSTAGRAM_VINOTECA_URL,
   VINOTECA_MAPS_URL,
 } from '@/services/links';
-import type { ContactReason, Location } from '@/types';
+import type { BookingChannel, ContactReason, Location } from '@/types';
 
 /** The two contact channels (phone and WhatsApp), confirmed by the winery. */
 export const contactReasons: ContactReason[] = [
@@ -65,5 +65,50 @@ export const locations: Location[] = [
     city: 'CABA',
     hours: 'Todos los días, 11 a 18 hs.',
     instagram: '@vinotecaflorio',
+  },
+];
+
+// Address and hours still to be confirmed with the winery; marked only in dev.
+const pending = import.meta.env.DEV ? ' (a confirmar)' : '';
+const [turismo, minorista] = contactReasons;
+const bodega = locations[0];
+const waLink = (number: string) => `https://wa.me/${number.replace(/\D/g, '')}`;
+
+/**
+ * Contacto: the three cells under the title, same component and style as Enoturismo's booking
+ * band (ChannelList).
+ */
+export const contactChannels: BookingChannel[] = [
+  {
+    label: 'Visitas y restaurante',
+    icon: 'whatsapp',
+    lines: [turismo.display],
+    actions: [
+      {
+        label: 'WhatsApp',
+        href: waLink(turismo.whatsapp),
+        external: true,
+        pill: true,
+      },
+    ],
+  },
+  {
+    label: 'Venta y envíos',
+    icon: 'shop',
+    lines: [minorista.display, 'Hacemos envíos a todo el país.'],
+    actions: [
+      {
+        label: 'WhatsApp',
+        href: waLink(minorista.whatsapp),
+        external: true,
+        pill: true,
+      },
+    ],
+  },
+  {
+    label: 'La bodega',
+    icon: 'pin',
+    lines: [`${bodega.address}, ${bodega.city}${pending}`, `Lunes a sábado, 10 a 18 hs${pending}`],
+    actions: [{ label: 'Cómo llegar ↗', href: BODEGA_MAPS_URL, external: true, pill: true }],
   },
 ];
