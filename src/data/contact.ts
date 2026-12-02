@@ -1,4 +1,9 @@
-import { BODEGA_MAPS_URL, INSTAGRAM_VINOTECA_URL, VINOTECA_MAPS_URL } from '@/services/links';
+import {
+  BODEGA_MAPS_URL,
+  INSTAGRAM_BODEGA_URL,
+  INSTAGRAM_VINOTECA_URL,
+  VINOTECA_MAPS_URL,
+} from '@/services/links';
 import type { ContactReason, Location } from '@/types';
 
 /** The two contact channels (phone and WhatsApp), confirmed by the winery. */
@@ -22,6 +27,9 @@ export const contactReasons: ContactReason[] = [
 export const emails = {
   minorista: 'ventasbodegaflorio@gmail.com',
 };
+
+/** The winery's own Instagram (the vinoteca has its own, below). */
+export const bodegaInstagram = { handle: '@floriobodega', href: INSTAGRAM_BODEGA_URL };
 
 /**
  * Vinoteca Florio (Buenos Aires), for the Home section. Open every day; `opens`/`closes` are

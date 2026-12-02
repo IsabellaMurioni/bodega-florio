@@ -1,87 +1,83 @@
+/* Centered single-column WhatsApp form. */
 .section {
   padding-block: var(--section-padding);
-  border-top: 1px solid var(--color-rule);
+  background-color: var(--color-white);
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--space-8) var(--space-6);
-  align-items: start;
-}
-
-.formCol {
-  grid-column: 1 / span 7;
-}
-
-.aside {
-  grid-column: 9 / span 4;
-  position: sticky;
-  top: calc(var(--header-height) + var(--space-7));
-  transition: top var(--nav-duration) var(--ease-out);
-  padding-left: var(--space-6);
-  border-left: 1px solid var(--color-gold);
-}
-
-.eyebrow {
-  color: var(--color-bordeaux);
+.inner {
+  max-width: calc(720px + 2 * var(--gutter));
 }
 
 .title {
-  margin-top: 16px;
   color: var(--color-bordeaux);
+}
+
+.lead {
+  margin-top: 16px;
+  color: var(--color-muted);
+  font-size: var(--body-size);
+  text-align: center;
 }
 
 .form {
   display: grid;
-  gap: var(--space-6);
-  margin-top: var(--space-7);
+  gap: 24px;
+  margin-top: 48px;
 }
 
 .label {
   display: block;
-  margin-bottom: var(--space-3);
+  margin-bottom: 10px;
   padding: 0;
-  font-size: var(--text-eyebrow);
-  font-weight: var(--weight-semibold);
-  letter-spacing: var(--tracking-wider);
-  text-transform: uppercase;
   color: var(--color-ink);
+  font-size: var(--label-size);
+  font-weight: var(--ui-weight);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
 }
 
-/* Reason picker: native radios, styled as outlined pills. */
+/* ---- Reason: two-option segmented pill (native radios) ---- */
 .reasons {
   margin: 0;
   padding: 0;
   border: 0;
 }
 
-.options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
+.reasons .label {
+  text-align: center;
+  width: 100%;
 }
 
-.option {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 0.6em 1.2em;
-  border: 1px solid rgb(54 6 6 / 0.2);
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--color-bordeaux);
   border-radius: var(--radius-pill);
-  font-size: var(--text-small);
-  color: var(--color-muted);
+}
+
+.segment {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  color: var(--color-bordeaux);
+  font-size: var(--label-size);
+  font-weight: var(--ui-weight);
+  letter-spacing: var(--label-tracking);
+  text-align: center;
+  text-transform: uppercase;
   cursor: pointer;
   transition:
-    border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out);
+    background-color var(--dur-ui) var(--ease-ui),
+    color var(--dur-ui) var(--ease-ui);
 }
 
-.option:hover {
-  color: var(--color-ink);
-  border-color: rgb(54 6 6 / 0.4);
+.segment:hover {
+  background-color: rgb(111 0 37 / 0.06);
 }
 
 /* Visually hidden but still focusable and keyboard-operable. */
@@ -93,43 +89,39 @@
   cursor: pointer;
 }
 
-.option:has(.radio:checked) {
-  border-color: var(--color-bordeaux);
-  background-color: rgb(221 185 114 / 0.1);
-  color: var(--color-bordeaux);
+.segment:has(.radio:checked) {
+  background-color: var(--color-bordeaux);
+  color: var(--color-white);
 }
 
-.option:has(.radio:focus-visible) {
+.segment:has(.radio:focus-visible) {
   outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }
 
-.current {
-  margin-top: var(--space-4);
-  font-size: var(--text-small);
-  color: var(--color-muted);
-}
-
-.current strong {
-  font-weight: var(--weight-semibold);
-  color: var(--color-bordeaux);
+/* ---- Fields ---- */
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
 }
 
 .field {
   display: grid;
+  align-content: start;
 }
 
 .input {
   width: 100%;
   padding: 0.85em 1.1em;
-  border: 1px solid rgb(54 6 6 / 0.2);
-  border-radius: var(--radius-md);
-  background-color: var(--color-bg);
-  font-size: var(--text-body);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-btn);
+  background-color: var(--color-white);
   color: var(--color-ink);
+  font-size: var(--body-size);
   transition:
-    border-color var(--duration-fast) var(--ease-out),
-    box-shadow var(--duration-fast) var(--ease-out);
+    border-color var(--dur-ui) var(--ease-ui),
+    box-shadow var(--dur-ui) var(--ease-ui);
 }
 
 .input::placeholder {
@@ -140,7 +132,7 @@
 .input:focus-visible {
   outline: none;
   border-color: var(--color-bordeaux);
-  box-shadow: 0 0 0 3px rgb(221 185 114 / 0.45);
+  box-shadow: 0 0 0 3px rgb(111 0 37 / 0.15);
 }
 
 .input[aria-invalid='true'] {
@@ -148,40 +140,35 @@
 }
 
 .textarea {
-  min-height: 8rem;
+  min-height: 9rem;
   resize: vertical;
 }
 
 .error {
-  margin-top: var(--space-2);
+  margin-top: 8px;
+  color: var(--color-bordeaux);
   font-size: var(--text-small);
-  color: var(--color-bordeaux);
 }
 
-.quote {
-  font-family: var(--font-heading);
-  font-size: var(--text-h3);
-  line-height: var(--leading-snug);
-  color: var(--color-bordeaux);
+.submit {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
 }
 
-.asideText {
-  margin-top: var(--space-5);
-  color: var(--color-muted);
+/* Keep the WhatsApp icon on the same line as the label. */
+.submit svg {
+  display: inline-block;
+  margin-right: 8px;
+  vertical-align: -4px;
 }
 
 @media (max-width: 760px) {
-  .grid {
+  .form {
+    margin-top: 32px;
+  }
+
+  .row {
     grid-template-columns: 1fr;
-  }
-
-  .formCol,
-  .aside {
-    grid-column: auto;
-  }
-
-  .aside {
-    position: static;
-    padding-left: var(--space-5);
   }
 }

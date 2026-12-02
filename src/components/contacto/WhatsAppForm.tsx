@@ -2,20 +2,18 @@ import { useRef, useState, type FormEvent } from 'react';
 import Button from '@/components/ui/Button';
 import Reveal from '@/components/ui/Reveal';
 import DisplayTitle from '@/components/ui/DisplayTitle';
-import Eyebrow from '@/components/ui/Eyebrow';
 import WhatsAppIcon from '@/components/ui/icons/WhatsAppIcon';
 import { contactReasons } from '@/data/contact';
 import type { ContactReason } from '@/types';
 import { buildContactMessage, buildWhatsAppUrl } from '@/services/whatsapp';
-import ReasonIcon from './ReasonIcon';
 import styles from './WhatsAppForm.module.css';
 
 type ReasonId = ContactReason['id'];
 
 // Short labels used in the form (copy from the design canvas).
 const formLabels: Record<ReasonId, string> = {
-  turismo: 'Turismo y restaurante',
-  minorista: 'Venta minorista',
+  turismo: 'Visitas y restaurante',
+  minorista: 'Venta y envíos',
 };
 
 type Errors = { name?: string; message?: string };
@@ -52,41 +50,33 @@ function WhatsAppForm({ initialReason }: { initialReason: ReasonId }) {
 
   return (
     <section className={styles.section} aria-labelledby="whatsapp-title">
-      <div className={`container ${styles.grid}`}>
-        <Reveal className={styles.formCol}>
-          <Eyebrow as="p" className={styles.eyebrow}>
-            Escribinos
-          </Eyebrow>
-          <DisplayTitle id="whatsapp-title" size="m" className={styles.title}>
-            Contacto directo por WhatsApp
-          </DisplayTitle>
+      <Reveal className={`container ${styles.inner}`}>
+        <DisplayTitle id="whatsapp-title" size="m" align="center" className={styles.title}>
+          Escribinos por WhatsApp
+        </DisplayTitle>
+        <p className={styles.lead}>Te respondemos directo por WhatsApp, a la brevedad.</p>
 
-          <form className={styles.form} onSubmit={onSubmit} noValidate>
-            <fieldset className={styles.reasons}>
-              <legend className={styles.label}>¿Por qué nos escribís?</legend>
-              <div className={styles.options}>
-                {contactReasons.map(({ id }) => {
-                  return (
-                    <label key={id} className={styles.option}>
-                      <input
-                        type="radio"
-                        name="motivo"
-                        value={id}
-                        checked={reason === id}
-                        onChange={() => setReason(id)}
-                        className={styles.radio}
-                      />
-                      <ReasonIcon reason={id} size={18} />
-                      <span>{formLabels[id]}</span>
-                    </label>
-                  );
-                })}
-              </div>
-              <p className={styles.current} aria-live="polite">
-                Nos escribís por: <strong>{formLabels[reason]}</strong>
-              </p>
-            </fieldset>
+        <form className={styles.form} onSubmit={onSubmit} noValidate>
+          <fieldset className={styles.reasons}>
+            <legend className={styles.label}>¿Por qué nos escribís?</legend>
+            <div className={styles.segmented}>
+              {contactReasons.map(({ id }) => (
+                <label key={id} className={styles.segment}>
+                  <input
+                    type="radio"
+                    name="motivo"
+                    value={id}
+                    checked={reason === id}
+                    onChange={() => setReason(id)}
+                    className={styles.radio}
+                  />
+                  <span>{formLabels[id]}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
 
+          <div className={styles.row}>
             <div className={styles.field}>
               <label htmlFor="contacto-nombre" className={styles.label}>
                 Tu nombre
@@ -127,48 +117,41 @@ function WhatsAppForm({ initialReason }: { initialReason: ReasonId }) {
                 className={styles.input}
               />
             </div>
+          </div>
 
-            <div className={styles.field}>
-              <label htmlFor="contacto-mensaje" className={styles.label}>
-                Tu mensaje
-              </label>
-              <textarea
-                ref={messageRef}
-                id="contacto-mensaje"
-                rows={5}
-                placeholder="Contanos un poco más"
-                value={message}
-                onChange={(event) => {
-                  setMessage(event.target.value);
-                  if (errors.message) setErrors({ ...errors, message: undefined });
-                }}
-                aria-invalid={errors.message ? true : undefined}
-                aria-describedby={errors.message ? 'contacto-mensaje-error' : undefined}
-                className={`${styles.input} ${styles.textarea}`}
-              />
-              {errors.message && (
-                <p id="contacto-mensaje-error" className={styles.error}>
-                  {errors.message}
-                </p>
-              )}
-            </div>
+          <div className={styles.field}>
+            <label htmlFor="contacto-mensaje" className={styles.label}>
+              Tu mensaje
+            </label>
+            <textarea
+              ref={messageRef}
+              id="contacto-mensaje"
+              rows={5}
+              placeholder="Contanos un poco más"
+              value={message}
+              onChange={(event) => {
+                setMessage(event.target.value);
+                if (errors.message) setErrors({ ...errors, message: undefined });
+              }}
+              aria-invalid={errors.message ? true : undefined}
+              aria-describedby={errors.message ? 'contacto-mensaje-error' : undefined}
+              className={`${styles.input} ${styles.textarea}`}
+            />
+            {errors.message && (
+              <p id="contacto-mensaje-error" className={styles.error}>
+                {errors.message}
+              </p>
+            )}
+          </div>
 
-            <div>
-              <Button type="submit">
-                <WhatsAppIcon size={18} />
-                Enviar por WhatsApp
-              </Button>
-            </div>
-          </form>
-        </Reveal>
-
-        <Reveal className={styles.aside} delay={150}>
-          <p className={styles.quote}>Te respondemos directo por WhatsApp, a la brevedad.</p>
-          <p className={styles.asideText}>
-            Si preferís, también podés llamarnos a los teléfonos de arriba.
-          </p>
-        </Reveal>
-      </div>
+          <div className={styles.submit}>
+            <Button type="submit">
+              <WhatsAppIcon size={18} />
+              Enviar por WhatsApp
+            </Button>
+          </div>
+        </form>
+      </Reveal>
     </section>
   );
 }

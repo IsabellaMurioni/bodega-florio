@@ -1,0 +1,41 @@
+/* White hero under the light nav: same title as GrowHero, tighter. */
+.hero {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  padding: calc(var(--nav-h-top) + 56px) var(--space-sm) 64px;
+  background-color: var(--color-white);
+  color: var(--color-bordeaux);
+  text-align: center;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: min(var(--display-xl), 15vw);
+  font-weight: 400;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.intro {
+  max-width: 36em;
+  color: var(--color-ink);
+  font-size: var(--body-lead);
+  line-height: var(--body-leading);
+  text-wrap: balance;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    gap: 16px;
+    padding: calc(var(--nav-h-top) + 32px) 20px 40px;
+  }
+
+  .title {
+    font-size: 18vw;
+  }
+
+  .intro {
+    font-size: var(--body-size);
+  }
+}

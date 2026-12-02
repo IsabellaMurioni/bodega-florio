@@ -1,7 +1,9 @@
 import { useSearchParams } from 'react-router';
-import ContactSplit from '@/components/contacto/ContactSplit';
+import ContactCards from '@/components/contacto/ContactCards';
+import ContactHero from '@/components/contacto/ContactHero';
+import ContactMap from '@/components/contacto/ContactMap';
+import ContactStrip from '@/components/contacto/ContactStrip';
 import WhatsAppForm from '@/components/contacto/WhatsAppForm';
-import GrowHero from '@/components/ui/GrowHero';
 import { contactReasons } from '@/data/contact';
 import type { ContactReason } from '@/types';
 
@@ -19,10 +21,12 @@ function Contacto() {
   return (
     <>
       <title>Contacto | Bodega Florio</title>
-      <GrowHero eyebrow="Visitanos o escribinos" title="Contacto" />
-      <ContactSplit />
+      <ContactHero />
+      <ContactCards />
+      <ContactMap />
       {/* Re-mount when ?motivo= changes so the preselected reason follows the URL. */}
       <WhatsAppForm key={initialReason} initialReason={initialReason} />
+      <ContactStrip />
     </>
   );
 }

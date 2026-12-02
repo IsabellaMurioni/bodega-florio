@@ -1,0 +1,65 @@
+/* Soft band closing the page: three equal centered columns. */
+.section {
+  padding-block: var(--section-padding-sm);
+  background-color: var(--color-band);
+  color: var(--color-bordeaux);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.column {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 8px;
+  padding: 8px 24px;
+  text-align: center;
+}
+
+.column + .column {
+  border-left: 1px solid rgb(111 0 37 / 0.2);
+}
+
+.label {
+  margin-bottom: 4px;
+}
+
+.text {
+  color: var(--color-ink);
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-bordeaux);
+  font-size: var(--body-lead);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.link:hover,
+.link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .column {
+    padding: 24px 0;
+  }
+
+  .column + .column {
+    border-top: 1px solid rgb(111 0 37 / 0.2);
+    border-left: 0;
+  }
+}

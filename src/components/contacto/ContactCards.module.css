@@ -1,0 +1,187 @@
+/* Three equal contact cards, container width. */
+.section {
+  padding-bottom: var(--section-padding-sm);
+  background-color: var(--color-white);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-block: 0;
+  list-style: none;
+}
+
+/* White card; on hover/focus it fills bordeaux. Rises in on entry, staggered. */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 36px 32px 32px;
+  border: 1px solid var(--color-rule);
+  background-color: var(--color-white);
+  box-shadow: 0 12px 32px -20px rgb(54 6 6 / 0.35);
+  color: var(--color-ink);
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity var(--dur-base) var(--ease-ui) calc(var(--i) * 120ms),
+    transform var(--dur-base) var(--ease-curtain) calc(var(--i) * 120ms),
+    background-color var(--dur-ui) var(--ease-ui),
+    border-color var(--dur-ui) var(--ease-ui),
+    color var(--dur-ui) var(--ease-ui);
+}
+
+.visible .card {
+  opacity: 1;
+  transform: none;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 28px;
+  border: 1px solid var(--color-bordeaux);
+  border-radius: 50%;
+  color: var(--color-bordeaux);
+  transition:
+    background-color var(--dur-ui) var(--ease-ui),
+    border-color var(--dur-ui) var(--ease-ui),
+    color var(--dur-ui) var(--ease-ui);
+}
+
+.title {
+  color: var(--color-bordeaux);
+  font-family: var(--font-body);
+  font-size: var(--label-size);
+  font-weight: var(--ui-weight);
+  line-height: 1.4;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  transition: color var(--dur-ui) var(--ease-ui);
+}
+
+.headline {
+  margin-top: 12px;
+  color: var(--color-bordeaux);
+  font-family: var(--font-display);
+  font-size: clamp(30px, 2.6vw, 40px);
+  line-height: 1;
+  text-transform: uppercase;
+  transition: color var(--dur-ui) var(--ease-ui);
+}
+
+.text {
+  margin-top: 14px;
+  color: var(--color-muted);
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
+  transition: color var(--dur-ui) var(--ease-ui);
+}
+
+.pending {
+  font-style: italic;
+}
+
+/* Pills sit at the bottom, so every card lines up. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--color-bordeaux);
+  border-radius: var(--radius-pill);
+  color: var(--color-bordeaux);
+  font-size: var(--label-size);
+  font-weight: var(--ui-weight);
+  letter-spacing: var(--label-tracking);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background-color var(--dur-ui) var(--ease-ui),
+    border-color var(--dur-ui) var(--ease-ui),
+    color var(--dur-ui) var(--ease-ui);
+}
+
+.pill:hover,
+.pill:focus-visible {
+  background-color: var(--color-bordeaux);
+  color: var(--color-white);
+}
+
+/* ---- Active card: bordeaux fill, white text, gold circle, inverted pills ---- */
+.card:hover,
+.card:focus-within {
+  --color-focus: var(--color-gold);
+  border-color: var(--color-bordeaux);
+  background-color: var(--color-bordeaux);
+  color: var(--color-white);
+}
+
+.card:hover :is(.title, .headline),
+.card:focus-within :is(.title, .headline) {
+  color: var(--color-white);
+}
+
+.card:hover .text,
+.card:focus-within .text {
+  color: var(--color-on-dark-soft);
+}
+
+.card:hover .icon,
+.card:focus-within .icon {
+  border-color: var(--color-gold);
+  background-color: var(--color-gold);
+  color: var(--color-bordeaux);
+}
+
+.card:hover .pill,
+.card:focus-within .pill {
+  border-color: var(--color-white);
+  color: var(--color-white);
+}
+
+.card:hover .pill:hover,
+.card:hover .pill:focus-visible,
+.card:focus-within .pill:hover,
+.card:focus-within .pill:focus-visible {
+  background-color: var(--color-white);
+  color: var(--color-bordeaux);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    opacity: 1;
+    transform: none;
+    transition:
+      background-color var(--dur-ui) var(--ease-ui),
+      border-color var(--dur-ui) var(--ease-ui),
+      color var(--dur-ui) var(--ease-ui);
+  }
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .card {
+    padding: 28px 24px 24px;
+  }
+
+  .icon {
+    margin-bottom: 20px;
+  }
+}
