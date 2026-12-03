@@ -33,3 +33,5 @@ dist-ssr
 # Original wine photos (optimized WebP copies are committed)
 src/assets/images/vinos/originales/
 src/assets/images/lineas/originales/
+src/assets/images/gastronomia/originales/
+src/assets/images/enoturismo-carrusel/originales/

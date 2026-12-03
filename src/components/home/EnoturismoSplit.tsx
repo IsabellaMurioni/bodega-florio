@@ -26,6 +26,53 @@ function Arrow({ flip = false }: { flip?: boolean }) {
   );
 }
 
+// Slide media by position: "1.webp", or "4.mp4" with "4-poster.webp" for a muted loop video.
+const media = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<string>('@/assets/images/enoturismo-carrusel/*.{webp,mp4}', {
+      eager: true,
+      import: 'default',
+    }),
+  ).map(([path, url]) => [path.split('/').pop()!, url]),
+);
+
+// With reduced motion the video stays on its poster frame.
+const reduceMotion =
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function SlideMedia({ n, label }: { n: number; label: string }) {
+  const video = media[`${n}.mp4`];
+  const photo = media[`${n}.webp`];
+  if (video) {
+    return (
+      <video
+        className={styles.photo}
+        src={video}
+        poster={media[`${n}-poster.webp`]}
+        aria-label={label}
+        autoPlay={!reduceMotion}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+      />
+    );
+  }
+  if (photo) {
+    return (
+      <img
+        className={styles.photo}
+        src={photo}
+        alt={label}
+        loading={n === 1 ? 'eager' : 'lazy'}
+        decoding="async"
+        draggable={false}
+      />
+    );
+  }
+  return <ImagePlaceholder label={label} ratio="auto" className={styles.photo} />;
+}
+
 /** 50/50: text on white on the left, a full-height looping photo slider on the right. */
 function EnoturismoSplit() {
   const [emblaRef, embla] = useEmblaCarousel({ loop: true });
@@ -76,7 +123,7 @@ function EnoturismoSplit() {
                 aria-roledescription="foto"
                 aria-label={`${i + 1} de ${total}`}
               >
-                <ImagePlaceholder label={label} ratio="auto" className={styles.photo} />
+                <SlideMedia n={i + 1} label={label} />
               </div>
             ))}
           </div>

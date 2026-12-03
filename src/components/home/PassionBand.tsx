@@ -37,12 +37,12 @@ function PassionBand() {
             <WineBottle
               wineId={idOf(left)}
               label={left}
-              height={210}
+              height={230}
               color="var(--color-bordeaux)"
             />
           </div>
           <div className={`${styles.bottle} ${styles.disc} ${styles.right}`}>
-            <WineBottle wineId={idOf(right)} label={right} height={210} />
+            <WineBottle wineId={idOf(right)} label={right} height={230} />
           </div>
         </div>
 

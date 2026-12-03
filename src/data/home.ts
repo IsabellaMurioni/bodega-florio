@@ -17,13 +17,14 @@ export const homeEnoturismo = {
   titleLines: ['Una bodega', 'para descubrir', 'entre viñedos'],
   text: 'Recorré la bodega, caminá entre las hileras y terminá con una degustación guiada de nuestros estilos, de los generosos a los espumantes.',
   cta: { label: 'Descubrí el enoturismo', to: '/enoturismo' },
+  // Alt text per slide, in order; the media are assets/images/enoturismo-carrusel/<n>.webp
+  // (or <n>.mp4 + <n>-poster.webp for a video), n starting at 1.
   slides: [
-    'El viñedo',
-    'La cava de barricas',
-    'Degustación guiada',
-    'Nuestra gente',
-    'El comedor',
-    'La fachada histórica',
+    'Auto antiguo en el salón de la bodega',
+    'Revista antigua de Florio entre botellas de la casa',
+    'Visita guiada por la bodega',
+    'Manos sosteniendo un racimo de uvas tintas en el viñedo',
+    'Cava subterránea con botellas y barricas',
   ],
 };
 
@@ -37,7 +38,7 @@ export const homePassion = {
   titleLines: ['Pasión', 'por el', 'vino'], // placeholder
   eyebrow: 'Hecho a mano desde 1912',
   text: 'De los generosos que nos dieron nombre a los varietales de guarda, cada vino de la familia Florio se elabora en pequeños lotes, pensado para acompañar una mesa o una sobremesa larga.',
-  bottles: ['Mistela', 'Marsala', 'Malbec'],
+  bottles: ['Dolce Florio Rosado', 'Marsala', 'Malbec'],
 };
 
 export const homeGastronomy = {
@@ -46,10 +47,11 @@ export const homeGastronomy = {
   titleLines: ['Una mesa', 'entre los viñedos'],
   text: 'Cocina de estación, productos de la zona y nuestros vinos en la mesa. Reservá tu lugar para almorzar en la bodega.', // placeholder
   cta: { label: 'Reservar mesa', to: '/restaurante' },
+  // Alt texts for the three media (photos and a muted loop video, in assets/images/gastronomia).
   photos: {
-    large: 'Mesa puesta en el comedor',
-    small: 'Plato de estación',
-    medium: 'Copas en la galería',
+    large: 'Entrada del restaurante de la bodega',
+    small: 'Empanadas y una copa de vino tinto en la galería',
+    medium: 'Plato de carne con papas fritas y ensalada',
   },
 };
 

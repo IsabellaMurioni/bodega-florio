@@ -60,8 +60,10 @@
 }
 
 .photo {
+  display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
   border-radius: 0;
 }
 
@@ -76,7 +78,9 @@
 
 .counter {
   margin-right: 8px;
-  color: var(--color-ink);
+  color: var(--color-white);
+  /* Reads over light photos too. */
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.5);
   font-size: 12px;
   font-weight: var(--ui-weight);
   letter-spacing: var(--label-tracking);
