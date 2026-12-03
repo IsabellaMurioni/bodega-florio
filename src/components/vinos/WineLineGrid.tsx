@@ -1,10 +1,10 @@
 import { Link, useLocation } from 'react-router';
-import BottlePlaceholder from '@/components/ui/BottlePlaceholder';
+import WineBottle from '@/components/ui/WineBottle';
 import Button from '@/components/ui/Button';
 import Reveal from '@/components/ui/Reveal';
 import RevealText from '@/components/ui/RevealText';
 import { TIENDA_URL } from '@/services/links';
-import { getBuyLink } from '@/services/wines';
+import { getBuyLink, salesWhatsApp } from '@/services/wines';
 import type { Wine, WineCategoryInfo } from '@/types';
 import styles from './WineLineGrid.module.css';
 
@@ -31,7 +31,10 @@ function WineLineGrid({ line, wines }: WineLineGridProps) {
           <Reveal className={styles.asideBody}>
             <p>{line.description}</p>
             {wholesale ? (
-              <Button variant="outline" to="/contacto?motivo=mayorista">
+              <Button
+                variant="outline"
+                href={salesWhatsApp('Hola, quiero consultar por los vinos industriales.')}
+              >
                 Consultar mayoristas
               </Button>
             ) : (
@@ -57,7 +60,8 @@ function WineLineGrid({ line, wines }: WineLineGridProps) {
                   aria-label={`${wine.name}: ver ficha`}
                 >
                   <span className={styles.bottleArea}>
-                    <BottlePlaceholder
+                    <WineBottle
+                      wineId={wine.id}
                       label={wine.name}
                       height={260}
                       color="#240303"
@@ -68,15 +72,9 @@ function WineLineGrid({ line, wines }: WineLineGridProps) {
                   <h3 className={styles.name}>{wine.name}</h3>
                 </Link>
                 <p className={styles.label}>{line.label}</p>
-                {buy.to ? (
-                  <Button variant="white" to={buy.to}>
-                    Consultar
-                  </Button>
-                ) : (
-                  <Button variant="white" href={buy.href ?? ''}>
-                    Comprar
-                  </Button>
-                )}
+                <Button variant="white" href={buy.href}>
+                  {buy.label}
+                </Button>
               </Reveal>
             </li>
           );

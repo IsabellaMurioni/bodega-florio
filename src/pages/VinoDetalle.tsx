@@ -1,5 +1,5 @@
 import { Link, Navigate, useLocation, useParams } from 'react-router';
-import BottlePlaceholder from '@/components/ui/BottlePlaceholder';
+import WineBottle from '@/components/ui/WineBottle';
 import Button from '@/components/ui/Button';
 import Eyebrow from '@/components/ui/Eyebrow';
 import Reveal from '@/components/ui/Reveal';
@@ -22,13 +22,9 @@ export interface WineDetailState {
 
 function BuyButton({ wine }: { wine: Wine }) {
   const buy = getBuyLink(wine);
-  return buy.to ? (
-    <Button variant="white" to={buy.to}>
-      Consultar
-    </Button>
-  ) : (
-    <Button variant="white" href={buy.href ?? ''}>
-      Comprar
+  return (
+    <Button variant="white" href={buy.href}>
+      {buy.label}
     </Button>
   );
 }
@@ -70,9 +66,11 @@ function VinoDetalle() {
         </Link>
         {/* The giant name is the page heading, drawn behind the bottle. */}
         <RevealText as="h1" className={styles.title} lines={[wine.name]} />
-        <BottlePlaceholder
+        <WineBottle
+          wineId={wine.id}
           label={wine.name}
           height={560}
+          priority
           color={BOTTLE_COLOR}
           className={styles.heroBottle}
         />
@@ -84,7 +82,7 @@ function VinoDetalle() {
       {blocks.length > 0 ? (
         <section className={styles.sheet} aria-label="Ficha del vino">
           <div className={styles.sheetBottle} aria-hidden="true">
-            <BottlePlaceholder label={wine.name} height={480} color={BOTTLE_COLOR} />
+            <WineBottle wineId={wine.id} label={wine.name} height={480} color={BOTTLE_COLOR} />
           </div>
           <dl className={styles.blocks}>
             {blocks.map((block) => (
@@ -123,7 +121,8 @@ function VinoDetalle() {
               <li key={other.id}>
                 <Reveal delay={i * 80}>
                   <Link to={`/vinos/${other.id}`} state={{ from }} className={styles.card}>
-                    <BottlePlaceholder
+                    <WineBottle
+                      wineId={other.id}
                       label={other.name}
                       height={220}
                       color={BOTTLE_COLOR}

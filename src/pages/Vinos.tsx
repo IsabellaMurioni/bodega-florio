@@ -75,14 +75,6 @@ function Vinos() {
           ))}
         </div>
       )}
-
-      {import.meta.env.DEV && (
-        <p className={styles.devNote}>
-          {
-            'Los botones "Comprar" llevan por ahora a la tienda online general; cuando confirmemos el enlace de cada etiqueta, los conectamos producto por producto.'
-          }
-        </p>
-      )}
     </>
   );
 }

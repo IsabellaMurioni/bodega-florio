@@ -130,7 +130,7 @@
   pointer-events: none;
 }
 
-.sheetBottle svg {
+.sheetBottle :is(svg, img) {
   width: auto;
   height: var(--bottle-h);
   filter: drop-shadow(0 20px 18px rgb(0 0 0 / 0.35));

@@ -1,5 +1,6 @@
 import { useRef } from 'react';
-import BottlePlaceholder from '@/components/ui/BottlePlaceholder';
+import WineBottle from '@/components/ui/WineBottle';
+import { wines } from '@/data/wines';
 import Eyebrow from '@/components/ui/Eyebrow';
 import Reveal from '@/components/ui/Reveal';
 import RevealText from '@/components/ui/RevealText';
@@ -14,7 +15,9 @@ import styles from './PassionBand.module.css';
 function PassionBand() {
   const ref = useRef<HTMLElement>(null);
   useScrollProgress(ref, 'pass');
-  const [center, left, right] = homePassion.bottles;
+  const [center = '', left = '', right = ''] = homePassion.bottles;
+  // homePassion lists wine names; the photos are keyed by wine id.
+  const idOf = (name: string) => wines.find((wine) => wine.name === name)?.id ?? '';
 
   return (
     <>
@@ -28,13 +31,18 @@ function PassionBand() {
           />
 
           <div className={`${styles.bottle} ${styles.center}`}>
-            <BottlePlaceholder label={center ?? ''} height={440} />
+            <WineBottle wineId={idOf(center)} label={center} height={440} />
           </div>
           <div className={`${styles.bottle} ${styles.disc} ${styles.left}`}>
-            <BottlePlaceholder label={left ?? ''} height={210} color="var(--color-bordeaux)" />
+            <WineBottle
+              wineId={idOf(left)}
+              label={left}
+              height={210}
+              color="var(--color-bordeaux)"
+            />
           </div>
           <div className={`${styles.bottle} ${styles.disc} ${styles.right}`}>
-            <BottlePlaceholder label={right ?? ''} height={210} />
+            <WineBottle wineId={idOf(right)} label={right} height={210} />
           </div>
         </div>
 

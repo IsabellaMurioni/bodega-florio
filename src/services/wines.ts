@@ -1,4 +1,6 @@
+import { contactReasons } from '@/data/contact';
 import { wines } from '@/data/wines';
+import { buildWhatsAppUrl } from '@/services/whatsapp';
 import type { Wine, WineCategory } from '@/types';
 
 export function getWinesByCategory(category: WineCategory): Wine[] {
@@ -28,9 +30,15 @@ export function getRelatedWines(wine: Wine, count = 4): Wine[] {
   return [...sameLine, ...rest].slice(0, count);
 }
 
-/** Where a wine's "Comprar" button goes: its Tienda Nube link, or wholesale contact for Industriales. */
-export function getBuyLink(wine: Wine): { to?: string; href?: string } {
-  return wine.category === 'industriales'
-    ? { to: '/contacto?motivo=mayorista' }
-    : { href: wine.buyUrl };
+const sales = contactReasons.find((reason) => reason.id === 'minorista');
+
+/** WhatsApp to the sales number with a prefilled message (Industriales are not in the store). */
+export const salesWhatsApp = (message: string) =>
+  sales ? buildWhatsAppUrl(sales.whatsapp, message) : '/contacto?motivo=compras';
+
+/** A wine's buy button: "Comprar" to its Tienda Nube page, or "Consultar" by WhatsApp to sales. */
+export function getBuyLink(wine: Wine): { href: string; label: 'Comprar' | 'Consultar' } {
+  return wine.cta === 'consultar'
+    ? { href: salesWhatsApp(`Hola, quiero consultar por el ${wine.name}.`), label: 'Consultar' }
+    : { href: wine.buyUrl, label: 'Comprar' };
 }

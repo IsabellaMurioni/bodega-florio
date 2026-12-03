@@ -29,6 +29,7 @@
   min-width: 0;
   overflow: hidden;
   border-radius: var(--radius-btn);
+  background-position: center;
   background-size: cover;
   color: var(--color-white);
   text-decoration: none;
@@ -62,6 +63,10 @@
   line-height: 1;
   text-align: center;
   text-transform: uppercase;
+  /* Soft shadow so the name reads over busy photos. */
+  text-shadow:
+    0 1px 3px rgb(0 0 0 / 0.45),
+    0 2px 14px rgb(0 0 0 / 0.55);
   transition: opacity var(--dur-ui) var(--ease-ui);
 }
 

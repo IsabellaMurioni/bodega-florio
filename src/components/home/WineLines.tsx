@@ -5,7 +5,23 @@ import { homeWineLines } from '@/data/home';
 import { wineCategories } from '@/data/wineCategories';
 import styles from './WineLines.module.css';
 
-/** Provisional photo tones per line until the real images arrive. */
+// Line photos in src/assets/images/lineas, named by line id (e.g. generosos.webp); 1600x1400.
+const photos = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<string>('@/assets/images/lineas/*.webp', { eager: true, import: 'default' }),
+  ).map(([path, url]) => [path.split('/').pop()!.replace('.webp', ''), url]),
+);
+
+/** Horizontal focal point per photo, so the bottle stays in view while the card is narrow. */
+const focus: Record<string, string> = {
+  generosos: '35%',
+  espumante: '40%',
+  tintos: '60%',
+  dulces: '48%',
+  industriales: '51%',
+};
+
+/** Provisional photo tones for the lines that have no photo yet. */
 const tones: Record<string, string> = {
   generosos: 'linear-gradient(160deg, #8c6a3f, #3b2414)',
   espumante: 'linear-gradient(160deg, #b9b08a, #5d5638)',
@@ -36,7 +52,10 @@ function WineLines() {
             key={id}
             to={`/vinos?linea=${id}`}
             className={styles.card}
-            style={{ backgroundImage: tones[id] }}
+            style={{
+              backgroundImage: photos[id] ? `url(${photos[id]})` : tones[id],
+              backgroundPosition: `${focus[id] ?? '50%'} center`,
+            }}
           >
             <span className={styles.restName} aria-hidden="true">
               {label}

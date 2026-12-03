@@ -8,7 +8,7 @@ import {
 } from 'react';
 import { Link, useLocation } from 'react-router';
 import useEmblaCarousel from 'embla-carousel-react';
-import BottlePlaceholder from '@/components/ui/BottlePlaceholder';
+import WineBottle from '@/components/ui/WineBottle';
 import Button from '@/components/ui/Button';
 import { wineCategories } from '@/data/wineCategories';
 import { getBuyLink } from '@/services/wines';
@@ -151,7 +151,8 @@ function WineSlider({ wines }: { wines: Wine[] }) {
                 aria-label={`${wine.name}, ${i + 1} de ${wines.length}`}
                 onClick={() => embla?.scrollTo(i)}
               >
-                <BottlePlaceholder
+                <WineBottle
+                  wineId={wine.id}
                   label={wine.name}
                   height={420}
                   color="#240303"
@@ -189,15 +190,9 @@ function WineSlider({ wines }: { wines: Wine[] }) {
           {active.summary}
         </p>
         <div className={styles.actions}>
-          {buy.to ? (
-            <Button variant="white" to={buy.to}>
-              Consultar
-            </Button>
-          ) : (
-            <Button variant="white" href={buy.href ?? ''}>
-              Comprar
-            </Button>
-          )}
+          <Button variant="white" href={buy.href}>
+            {buy.label}
+          </Button>
           {SHOW_DETAIL_LINK && (
             <Link to={`/vinos/${active.id}`} state={{ from: search }} className={styles.detailLink}>
               Ver ficha

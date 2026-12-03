@@ -36,6 +36,11 @@
   translate: -50% -50%;
 }
 
+.center :is(svg, img) {
+  height: 440px;
+  width: auto;
+}
+
 /* Smaller bottles sit on light grey discs. */
 .disc {
   display: grid;
@@ -46,7 +51,7 @@
   background-color: rgb(0 0 0 / 0.07);
 }
 
-.disc svg {
+.disc :is(svg, img) {
   height: 170px;
   width: auto;
 }
@@ -85,7 +90,7 @@
     min-height: 420px;
   }
 
-  .center svg {
+  .center :is(svg, img) {
     height: 300px;
     width: auto;
   }
@@ -95,7 +100,7 @@
     height: 120px;
   }
 
-  .disc svg {
+  .disc :is(svg, img) {
     height: 96px;
   }
 

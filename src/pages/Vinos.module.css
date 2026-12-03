@@ -43,14 +43,6 @@
   border-bottom: 1px solid rgb(255 255 255 / 0.2);
 }
 
-.devNote {
-  max-width: 44rem;
-  margin: var(--space-sm) auto;
-  padding-inline: 20px;
-  color: rgb(255 255 255 / 0.7);
-  font-size: 13px;
-}
-
 @media (max-width: 760px) {
   .ghost {
     top: 32%;

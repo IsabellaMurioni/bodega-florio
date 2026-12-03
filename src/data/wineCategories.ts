@@ -10,7 +10,7 @@ export const wineCategories: WineCategoryInfo[] = [
   },
   {
     id: 'espumante',
-    label: 'Espumante',
+    label: 'Espumantes',
     description: 'Burbujas frescas y dulces, para brindar o acompañar una sobremesa larga.',
   },
   {

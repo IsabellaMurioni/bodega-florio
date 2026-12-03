@@ -1,6 +1,8 @@
 // Wine catalog (20 labels). `ficha` texts are verbatim from the 2026 Canva catalog (prices left out).
-// TODO: per-product Tienda Nube links are pending; every "comprar" wine points to the store home for now.
+// Each "comprar" wine links to its own Tienda Nube product page; Industriales are not sold there.
 import { TIENDA_URL } from '@/services/links';
+
+const product = (slug: string) => `${TIENDA_URL}productos/${slug}/`;
 import type { Wine } from '@/types';
 
 const OPORTO_INDUSTRIAL =
@@ -19,7 +21,7 @@ export const wines: Wine[] = [
     summary:
       'Licoroso y aromático, elaborado con Moscatel Rosada. Guarda notas a pasas de uva, almendras y cítricos, con el dulzor natural de la uva.',
     cta: 'comprar',
-    buyUrl: TIENDA_URL,
+    buyUrl: product('moscato'),
     ficha: {
       descripcion: 'Vino licoroso y aromático. Elaborado a partir de la uva moscatel rosada.',
       aromas: 'Seduce por su profusión de aromas florales, pasa de uvas y almendras.',
@@ -37,7 +39,7 @@ export const wines: Wine[] = [
     summary:
       'El vino emblema de la casa, de color caramelo oscuro, con notas a tostado, café y fruta madura.',
     cta: 'comprar',
-    buyUrl: TIENDA_URL,
+    buyUrl: product('marsala'),
     ficha: {
       descripcion:
         'Emblemático vino de Florio. Se elabora a partir de un vino rosado, con la combinación de arrope de uva.',
@@ -56,7 +58,7 @@ export const wines: Wine[] = [
     summary:
       'Tinto licoroso, estibado en barrica durante varios meses. Endulzado con arrope, con aromas a especias y fruta seca.',
     cta: 'comprar',
-    buyUrl: TIENDA_URL,
+    buyUrl: product('oporto'),
     ficha: {
       descripcion:
         'Se trata de un vino tinto licoroso. Ideal para degustarlo a temperatura ambiente.',
@@ -75,7 +77,7 @@ export const wines: Wine[] = [
     summary:
       'De tradición española, seco, criado bajo flor hasta lograr su color paja a dorado y su característico sabor a almendra.',
     cta: 'comprar',
-    buyUrl: TIENDA_URL,
+    buyUrl: product('jerez'),
     ficha: {
       descripcion:
         'Vino de tradición española. Generoso y fortificado, superando los 15° de alcohol.',
@@ -93,7 +95,7 @@ export const wines: Wine[] = [
       'Elaborada con Moscatel Rosado cosechado a fines de abril para concentrar el dulzor. El mosto fresco se fortifica con alcohol y se deja estabilizar antes de su crianza. Ideal con postres, o simplemente sola.',
     summary: 'Elaborada con Moscatel Rosado cosechado a fines de abril para concentrar el dulzor.',
     cta: 'comprar',
-    buyUrl: TIENDA_URL,
+    buyUrl: product('mistela'),
     ficha: {
       descripcion:
         'Vino de Moscatel Rosado, dulce y elegante, elaborado con uvas de cosecha tardía y añejada.',
@@ -113,7 +115,7 @@ export const wines: Wine[] = [
       'Un corte de Chenin y Sangiovese elaborado por el método Charmat. Suave, equilibrado y frutado, con notas cítricas y de frutos rojos. Se disfruta bien frío, como aperitivo o junto a pescados y mariscos.',
     summary: 'Un corte de Chenin y Sangiovese elaborado por el método Charmat.',
     cta: 'comprar',
-    buyUrl: TIENDA_URL,
+    buyUrl: product('espumante-madero'),
     ficha: {
       descripcion: 'Espumante que tiene como base un corte de vino chenin y sangiovese.',
       aromas: 'Su aroma contiene la perfecta combinación entre notas cítricas y frutos rojos.',
@@ -131,7 +133,7 @@ export const wines: Wine[] = [
       'Elaborado con la varietal Nebbiolo, de tradición piamontesa. Espumante dulce de color rojo cereza aterciopelado. Acompaña bien tostadas, carnes, pastas y quesos duros o picantes.',
     summary: 'Elaborado con la varietal Nebbiolo, de tradición piamontesa.',
     cta: 'comprar',
-    buyUrl: TIENDA_URL,
+    buyUrl: product('espumante-nebiolo'),
     ficha: {
       descripcion:
         'Vino de tradición italiana, elaborado a partir de la variedad nebiolo, una uva tradicional piamontesa.',
@@ -151,7 +153,7 @@ export const wines: Wine[] = [
     summary:
       'Un corte de Pedro Giménez y Syrah, edulcorado con mosto concentrado y carbonatado en frío.',
     cta: 'comprar',
-    buyUrl: TIENDA_URL,
+    buyUrl: product('gamba-di-pernice-rosato'),
     ficha: {
       descripcion: 'Vino llevado a 2 grados centígrados para luego ser gasificado y envasado.',
       aromas: 'Un vino muy particular, aromático y fresco.',
@@ -168,7 +170,7 @@ export const wines: Wine[] = [
       'De uva Bonarda, con un color intenso y sabor a fruta roja fresca. Las burbujas combinadas con el azúcar natural del mosto logran un equilibrio entre dulzor y acidez. Acompaña pastas, carne de ternera y tablas de quesos.',
     summary: 'De uva Bonarda, con un color intenso y sabor a fruta roja fresca.',
     cta: 'comprar',
-    buyUrl: TIENDA_URL,
+    buyUrl: product('gamba-di-pernice-rosso'),
     ficha: {
       descripcion: 'Vino elaborado a partir de uvas tintas de la variedad bonarda.',
       aromas: 'Un vino muy particular, aromático y fresco.',
@@ -186,7 +188,7 @@ export const wines: Wine[] = [
     summary:
       'Elaborado con uva Chenin, de color amarillo con reflejos dorados y aromas a fruta seca.',
     cta: 'comprar',
-    buyUrl: TIENDA_URL,
+    buyUrl: product('espumante-extra-brut'),
     ficha: {
       descripcion: 'Elaborado con vino de base chenin.',
       aromas: 'Un vino muy particular, con aromas a frutos secos.',
@@ -209,7 +211,7 @@ export const wines: Wine[] = [
     summary:
       'Rojo intenso con reflejos granate, de fermentación controlada para preservar su carácter frutado.',
     cta: 'comprar',
-    buyUrl: TIENDA_URL,
+    buyUrl: product('florio-malbec'),
     ficha: {
       descripcion: 'La característica más sobresaliente del Malbec es su color oscuro intenso.',
       aromas:
@@ -229,7 +231,7 @@ export const wines: Wine[] = [
     summary:
       '100% Malbec, elaborado de forma tradicional en la bodega. Taninos suaves, aromas intensos a fruta roja y color rojo rubí.',
     cta: 'comprar',
-    buyUrl: TIENDA_URL,
+    buyUrl: product('gran-reserva-roble-frances'),
     ficha: {
       descripcion: 'Es un vino de alta gama, elaborado de forma tradicional en nuestra bodega.',
       aromas: 'El Madero contiene aromas intensos a frutos rojos y de color rubí.',
@@ -247,7 +249,7 @@ export const wines: Wine[] = [
       'Nuestro homenaje a la pisada tradicional de la uva, el gesto fundacional de la casa. Un tinto de carácter, pensado para la mesa de todos los días.',
     summary: 'Nuestro homenaje a la pisada tradicional de la uva, el gesto fundacional de la casa.',
     cta: 'comprar',
-    buyUrl: TIENDA_URL,
+    buyUrl: product('patero'),
     ficha: {
       descripcion: 'Se caracteriza por su sabor dulce y su alto contenido de alcohol.',
       aromas: 'El Patero contiene aromas a frutas rojas frescas como la ciruela.',
@@ -269,7 +271,7 @@ export const wines: Wine[] = [
     summary:
       'Elaborado con Torrontés Riojano, con maceración pelicular nocturna en frío para extraer todo su aroma.',
     cta: 'comprar',
-    buyUrl: TIENDA_URL,
+    buyUrl: product('dolce-florio-blanco'),
     ficha: {
       descripcion:
         'Vino elaborado a partir de la selección de uvas aromáticas, como es el torrontés riojano.',
@@ -289,7 +291,7 @@ export const wines: Wine[] = [
     summary:
       'De uva Syrah, que le aporta su color característico. Aromático y fresco, con notas a fruta roja.',
     cta: 'comprar',
-    buyUrl: TIENDA_URL,
+    buyUrl: product('dolce-florio-rosato'),
     ficha: {
       descripcion:
         'Elaborado a partir de la variedad de uva syrah, aportándole el color rojo característico.',
@@ -310,7 +312,7 @@ export const wines: Wine[] = [
     summary:
       'El perfil de nuestro Oporto clásico en formato industrial, para grandes cocinas, pastelerías y heladerías.',
     cta: 'consultar',
-    buyUrl: '/contacto?motivo=mayorista',
+    buyUrl: '', // WhatsApp de ventas, see getBuyLink
   },
   {
     id: 'oporto-x20l',
@@ -320,7 +322,7 @@ export const wines: Wine[] = [
     summary:
       'El perfil de nuestro Oporto clásico en formato industrial, para grandes cocinas, pastelerías y heladerías.',
     cta: 'consultar',
-    buyUrl: '/contacto?motivo=mayorista',
+    buyUrl: '', // WhatsApp de ventas, see getBuyLink
   },
   {
     id: 'marsala-x5l',
@@ -330,7 +332,7 @@ export const wines: Wine[] = [
     summary:
       'El mismo Marsala emblema de la casa, en formato industrial — la base de nuestra provisión a heladerías y pastelerías de todo el país.',
     cta: 'consultar',
-    buyUrl: '/contacto?motivo=mayorista',
+    buyUrl: '', // WhatsApp de ventas, see getBuyLink
   },
   {
     id: 'marsala-x20l',
@@ -340,6 +342,6 @@ export const wines: Wine[] = [
     summary:
       'El mismo Marsala emblema de la casa, en formato industrial — la base de nuestra provisión a heladerías y pastelerías de todo el país.',
     cta: 'consultar',
-    buyUrl: '/contacto?motivo=mayorista',
+    buyUrl: '', // WhatsApp de ventas, see getBuyLink
   },
 ];

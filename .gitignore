@@ -29,3 +29,7 @@ dist-ssr
 
 # Vercel
 .vercel
+
+# Original wine photos (optimized WebP copies are committed)
+src/assets/images/vinos/originales/
+src/assets/images/lineas/originales/
