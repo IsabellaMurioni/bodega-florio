@@ -221,24 +221,6 @@ export const wines: Wine[] = [
     },
   },
   {
-    id: 'targa-florio',
-    name: 'Targa Florio',
-    category: 'tintos',
-    description:
-      'Un corte de Malbec con la varietal italiana Ancellotta, ensamblado a degustación por nuestro enólogo. Color oscuro y carácter frutado, con taninos maduros, notas a fruta roja y especias, y un final herbáceo intenso.',
-    summary:
-      'Un corte de Malbec con la varietal italiana Ancellotta, ensamblado a degustación por nuestro enólogo.',
-    cta: 'comprar',
-    buyUrl: TIENDA_URL,
-    ficha: {
-      descripcion:
-        'Se realiza a partir de un corte de nuestro vino Malbec. Es pigmentado y oscuro.',
-      aromas: 'Su principal característica es el aroma a frutos rojos como ciruela y guindas.',
-      sabores:
-        'Brinda sabores complejos, gracias a sus taninos maduros y equilibrados. De sabores frutados como un dejo intenso y herbáceo, el cual hace de Targa un vino diferente.',
-    },
-  },
-  {
     id: 'madero-roble-frances',
     name: 'Madero Roble Francés',
     category: 'tintos',

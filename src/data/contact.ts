@@ -52,11 +52,11 @@ export const vinoteca = {
 
 export const locations: Location[] = [
   {
-    // TODO: exact address and Google Maps link pending.
+    // Confirmed by isa (03/12/2026).
     name: 'Bodega Florio',
-    address: 'Cruz de Piedra, Maipú',
-    city: 'Mendoza',
-    hours: 'Lunes a sábado, 10 a 18 hs.',
+    address: 'Videla Aranda, Cruz de Piedra',
+    city: 'Maipú, Mendoza',
+    hours: 'Lunes a sábado, 9 a 18 hs.',
     mapsUrl: BODEGA_MAPS_URL,
   },
   {
@@ -68,11 +68,9 @@ export const locations: Location[] = [
   },
 ];
 
-// Address and hours still to be confirmed with the winery; marked only in dev.
-const pending = import.meta.env.DEV ? ' (a confirmar)' : '';
 const [turismo, minorista] = contactReasons;
 const bodega = locations[0];
-const waLink = (number: string) => `https://wa.me/${number.replace(/\D/g, '')}`;
+export const waLink = (number: string) => `https://wa.me/${number.replace(/\D/g, '')}`;
 
 /**
  * Contacto: the three cells under the title, same component and style as Enoturismo's booking
@@ -108,7 +106,7 @@ export const contactChannels: BookingChannel[] = [
   {
     label: 'La bodega',
     icon: 'pin',
-    lines: [`${bodega.address}, ${bodega.city}${pending}`, `Lunes a sábado, 10 a 18 hs${pending}`],
+    lines: [`${bodega.address}, ${bodega.city}`, 'Lunes a sábado, 9 a 18 hs'],
     actions: [{ label: 'Cómo llegar ↗', href: BODEGA_MAPS_URL, external: true, pill: true }],
   },
 ];

@@ -1,7 +1,6 @@
 import { locations } from '@/data/contact';
 import { useReveal } from '@/hooks/useReveal';
 import { BODEGA_MAPS_URL } from '@/services/links';
-import Pending from './Pending';
 import styles from './ContactMap.module.css';
 
 const bodega = locations[0];
@@ -30,7 +29,6 @@ function ContactMap() {
         <h2 className={styles.title}>Bodega Florio</h2>
         <p className={styles.address}>
           {bodega.address}, {bodega.city}
-          <Pending />
         </p>
         <a href={BODEGA_MAPS_URL} target="_blank" rel="noopener" className={styles.pill}>
           Cómo llegar <span aria-hidden="true">↗</span>

@@ -62,12 +62,8 @@ export const enoturismoBooking: BookingBandContent = {
     {
       label: 'Horarios',
       icon: 'clock',
-      // TODO: Sunday hours, duration and price are pending confirmation from the winery.
-      lines: [
-        'Lun a sáb · 10 a 18 hs',
-        'Visitas en español e inglés',
-        'Domingo, duración y precio a confirmar',
-      ],
+      // TODO: visit duration and price are still pending confirmation from the winery.
+      lines: ['Lun a sáb · 9 a 18 hs', 'Visitas en español e inglés'],
     },
     ...(turismo
       ? [

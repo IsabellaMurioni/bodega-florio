@@ -1,50 +1,65 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent, type ReactNode } from 'react';
 import Button from '@/components/ui/Button';
 import Reveal from '@/components/ui/Reveal';
 import DisplayTitle from '@/components/ui/DisplayTitle';
 import WhatsAppIcon from '@/components/ui/icons/WhatsAppIcon';
 import { contactReasons } from '@/data/contact';
-import type { ContactReason } from '@/types';
+import { formReasons, type FormReasonId } from '@/data/contactForm';
 import { buildContactMessage, buildWhatsAppUrl } from '@/services/whatsapp';
 import styles from './WhatsAppForm.module.css';
 
-type ReasonId = ContactReason['id'];
+const today = () => new Date().toISOString().slice(0, 10);
 
-// Short labels used in the form (copy from the design canvas).
-const formLabels: Record<ReasonId, string> = {
-  turismo: 'Visitas y restaurante',
-  minorista: 'Venta y envíos',
-};
+/** "2026-12-24" -> "24/12/2026", for the WhatsApp text. */
+const formatDate = (iso: string) => iso.split('-').reverse().join('/');
 
-type Errors = { name?: string; message?: string };
+type Errors = { name?: string };
 
-function WhatsAppForm({ initialReason }: { initialReason: ReasonId }) {
-  const [reason, setReason] = useState<ReasonId>(initialReason);
+function Field({ id, label, children }: { id: string; label: string; children: ReactNode }) {
+  return (
+    <div className={styles.field}>
+      <label htmlFor={id} className={styles.label}>
+        {label}
+      </label>
+      {children}
+    </div>
+  );
+}
+
+function WhatsAppForm({ initialReason }: { initialReason: FormReasonId }) {
+  const [reason, setReason] = useState<FormReasonId>(initialReason);
   const [name, setName] = useState('');
-  const [contact, setContact] = useState('');
+  const [date, setDate] = useState('');
+  const [people, setPeople] = useState('');
+  const [place, setPlace] = useState('');
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<Errors>({});
   const nameRef = useRef<HTMLInputElement>(null);
-  const messageRef = useRef<HTMLTextAreaElement>(null);
+
+  const isVisit = reason === 'visita' || reason === 'restaurante';
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const next: Errors = {};
-    if (!name.trim()) next.name = 'Contanos tu nombre.';
-    if (!message.trim()) next.message = 'Escribí tu mensaje.';
-    setErrors(next);
+    if (!name.trim()) {
+      setErrors({ name: 'Contanos tu nombre.' });
+      nameRef.current?.focus();
+      return;
+    }
+    setErrors({});
 
-    if (next.name) return nameRef.current?.focus();
-    if (next.message) return messageRef.current?.focus();
+    const selected = formReasons.find((item) => item.id === reason);
+    const target = contactReasons.find((item) => item.id === selected?.channel);
+    if (!selected || !target) return;
 
-    const target = contactReasons.find((item) => item.id === reason);
-    if (!target) return;
-    const text = buildContactMessage(
-      formLabels[reason],
-      name.trim(),
-      contact.trim(),
-      message.trim(),
-    );
+    // Only the fields that belong to the chosen reason, and only if filled.
+    const details: [string, string][] = isVisit
+      ? [
+          ['Fecha tentativa', date ? formatDate(date) : ''],
+          ['Personas', people.trim()],
+        ]
+      : [['Localidad y provincia', place.trim()]];
+
+    const text = buildContactMessage(selected.label, name.trim(), details, message.trim());
     window.open(buildWhatsAppUrl(target.whatsapp, text), '_blank', 'noopener');
   };
 
@@ -60,7 +75,7 @@ function WhatsAppForm({ initialReason }: { initialReason: ReasonId }) {
           <fieldset className={styles.reasons}>
             <legend className={styles.label}>¿Por qué nos escribís?</legend>
             <div className={styles.segmented}>
-              {contactReasons.map(({ id }) => (
+              {formReasons.map(({ id, label }) => (
                 <label key={id} className={styles.segment}>
                   <input
                     type="radio"
@@ -70,79 +85,90 @@ function WhatsAppForm({ initialReason }: { initialReason: ReasonId }) {
                     onChange={() => setReason(id)}
                     className={styles.radio}
                   />
-                  <span>{formLabels[id]}</span>
+                  <span>{label}</span>
                 </label>
               ))}
             </div>
           </fieldset>
 
-          <div className={styles.row}>
-            <div className={styles.field}>
-              <label htmlFor="contacto-nombre" className={styles.label}>
-                Tu nombre
-              </label>
-              <input
-                ref={nameRef}
-                id="contacto-nombre"
-                type="text"
-                autoComplete="name"
-                placeholder="Nombre y apellido"
-                value={name}
-                onChange={(event) => {
-                  setName(event.target.value);
-                  if (errors.name) setErrors({ ...errors, name: undefined });
-                }}
-                aria-invalid={errors.name ? true : undefined}
-                aria-describedby={errors.name ? 'contacto-nombre-error' : undefined}
-                className={styles.input}
-              />
-              {errors.name && (
-                <p id="contacto-nombre-error" className={styles.error}>
-                  {errors.name}
-                </p>
-              )}
-            </div>
-
-            <div className={styles.field}>
-              <label htmlFor="contacto-medio" className={styles.label}>
-                Teléfono o email
-              </label>
-              <input
-                id="contacto-medio"
-                type="text"
-                autoComplete="email"
-                placeholder="Para responderte si WhatsApp no está disponible"
-                value={contact}
-                onChange={(event) => setContact(event.target.value)}
-                className={styles.input}
-              />
-            </div>
+          <div className={styles.field}>
+            <label htmlFor="contacto-nombre" className={styles.label}>
+              Tu nombre
+            </label>
+            <input
+              ref={nameRef}
+              id="contacto-nombre"
+              type="text"
+              autoComplete="name"
+              placeholder="Nombre y apellido"
+              value={name}
+              onChange={(event) => {
+                setName(event.target.value);
+                if (errors.name) setErrors({});
+              }}
+              aria-invalid={errors.name ? true : undefined}
+              aria-describedby={errors.name ? 'contacto-nombre-error' : undefined}
+              className={styles.input}
+            />
+            {errors.name && (
+              <p id="contacto-nombre-error" className={styles.error}>
+                {errors.name}
+              </p>
+            )}
           </div>
 
-          <div className={styles.field}>
-            <label htmlFor="contacto-mensaje" className={styles.label}>
-              Tu mensaje
-            </label>
+          {isVisit && (
+            <div className={styles.row}>
+              <Field id="contacto-fecha" label="Fecha tentativa">
+                <input
+                  id="contacto-fecha"
+                  type="date"
+                  min={today()}
+                  value={date}
+                  onChange={(event) => setDate(event.target.value)}
+                  className={styles.input}
+                />
+              </Field>
+              <Field id="contacto-personas" label="Cantidad de personas">
+                <input
+                  id="contacto-personas"
+                  type="number"
+                  inputMode="numeric"
+                  min={1}
+                  max={50}
+                  placeholder="Ej.: 4"
+                  value={people}
+                  onChange={(event) => setPeople(event.target.value)}
+                  className={styles.input}
+                />
+              </Field>
+            </div>
+          )}
+
+          {reason === 'compras' && (
+            <Field id="contacto-localidad" label="Localidad y provincia">
+              <input
+                id="contacto-localidad"
+                type="text"
+                autoComplete="address-level2"
+                placeholder="Para cotizar el envío"
+                value={place}
+                onChange={(event) => setPlace(event.target.value)}
+                className={styles.input}
+              />
+            </Field>
+          )}
+
+          <Field id="contacto-mensaje" label="Tu mensaje (opcional)">
             <textarea
-              ref={messageRef}
               id="contacto-mensaje"
               rows={5}
               placeholder="Contanos un poco más"
               value={message}
-              onChange={(event) => {
-                setMessage(event.target.value);
-                if (errors.message) setErrors({ ...errors, message: undefined });
-              }}
-              aria-invalid={errors.message ? true : undefined}
-              aria-describedby={errors.message ? 'contacto-mensaje-error' : undefined}
+              onChange={(event) => setMessage(event.target.value)}
               className={`${styles.input} ${styles.textarea}`}
             />
-            {errors.message && (
-              <p id="contacto-mensaje-error" className={styles.error}>
-                {errors.message}
-              </p>
-            )}
-          </div>
+          </Field>
 
           <div className={styles.submit}>
             <Button type="submit">

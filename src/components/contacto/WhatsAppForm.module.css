@@ -36,7 +36,7 @@
   text-transform: uppercase;
 }
 
-/* ---- Reason: two-option segmented pill (native radios) ---- */
+/* ---- Reason: three-option segmented control (native radios) ---- */
 .reasons {
   margin: 0;
   padding: 0;
@@ -50,7 +50,7 @@
 
 .segmented {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 4px;
   padding: 4px;
   border: 1px solid var(--color-bordeaux);

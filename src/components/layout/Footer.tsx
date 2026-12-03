@@ -1,37 +1,70 @@
 import { Link } from 'react-router';
 import markWhite from '@/assets/brand/mark-white.png';
 import Reveal from '@/components/ui/Reveal';
-import { contactReasons, emails, locations } from '@/data/contact';
+import { contactReasons, emails, locations, vinoteca, waLink } from '@/data/contact';
 import { wineCategories } from '@/data/wineCategories';
-import { GOOGLE_REVIEWS_URL, INSTAGRAM_VINOTECA_URL, TIENDA_URL } from '@/services/links';
+import { GOOGLE_REVIEWS_URL, INSTAGRAM_BODEGA_URL, TIENDA_URL } from '@/services/links';
 import styles from './Footer.module.css';
 
 const bodega = locations[0];
-const phone = contactReasons.find((reason) => reason.id === 'turismo')?.whatsapp;
-const address = bodega ? `${bodega.address}, ${bodega.city}` : '';
+const turismo = contactReasons.find((reason) => reason.id === 'turismo');
+const minorista = contactReasons.find((reason) => reason.id === 'minorista');
 const year = new Date().getFullYear();
 
-type FooterLink = { label: string; to?: string; href?: string };
+type FooterIcon = 'phone' | 'pin' | 'mail';
+/** An item with `to` is an internal route, with `href` an external link, with neither plain text. */
+type FooterItem = { label: string; to?: string; href?: string; icon?: FooterIcon; email?: boolean };
+type FooterColumn = { title: string; to?: string; items: FooterItem[] };
 
-const columns: { title: string; links: FooterLink[] }[] = [
+const columns: FooterColumn[] = [
   {
     title: 'Vinos',
-    links: wineCategories.map(({ id, label }) => ({ label, to: `/vinos?linea=${id}` })),
+    items: wineCategories.map(({ id, label }) => ({ label, to: `/vinos?linea=${id}` })),
   },
   {
     title: 'Visitanos',
-    links: [
+    items: [
       { label: 'Enoturismo', to: '/enoturismo' },
       { label: 'Restaurante', to: '/restaurante' },
-      { label: 'Contacto', to: '/contacto' },
-      { label: 'Reseñas en Google ★', href: GOOGLE_REVIEWS_URL },
+      ...(bodega
+        ? [
+            {
+              label: `${bodega.address}, ${bodega.city}`,
+              href: bodega.mapsUrl,
+              icon: 'pin' as const,
+            },
+          ]
+        : []),
     ],
   },
   {
-    title: 'Tienda',
-    links: [
+    title: 'Comprar',
+    items: [
       { label: 'Tienda online ↗', href: TIENDA_URL },
-      { label: 'Instagram vinoteca ↗', href: INSTAGRAM_VINOTECA_URL },
+      // Label only; the link opens WhatsApp.
+      ...(minorista
+        ? [{ label: 'Venta y envíos', href: waLink(minorista.whatsapp), icon: 'phone' as const }]
+        : []),
+      { label: emails.minorista, href: `mailto:${emails.minorista}`, icon: 'mail', email: true },
+      { label: `${vinoteca.name} · La Boca`, href: vinoteca.mapsUrl, icon: 'pin' },
+    ],
+  },
+  {
+    title: 'Contacto',
+    to: '/contacto',
+    items: [
+      { label: 'Escribinos →', to: '/contacto' },
+      ...(turismo
+        ? [
+            {
+              label: 'Turismo y restaurante',
+              href: waLink(turismo.whatsapp),
+              icon: 'phone' as const,
+            },
+          ]
+        : []),
+      { label: '@floriobodega ↗', href: INSTAGRAM_BODEGA_URL },
+      { label: 'Reseñas en Google ★', href: GOOGLE_REVIEWS_URL },
     ],
   },
 ];
@@ -83,7 +116,63 @@ function MailIcon() {
   );
 }
 
-/** R3b footer: centered block with the logo, four columns (the last one is contact) and the legal line. */
+const icons: Record<FooterIcon, typeof PhoneIcon> = {
+  phone: PhoneIcon,
+  pin: PinIcon,
+  mail: MailIcon,
+};
+
+function ItemContent({ label, icon, email }: FooterItem) {
+  // Allow a line break before the @ in narrow columns.
+  const text = email ? (
+    <span>
+      {label.split('@')[0]}
+      <wbr />@{label.split('@')[1]}
+    </span>
+  ) : (
+    label
+  );
+  if (!icon) return <>{text}</>;
+  const Icon = icons[icon];
+  return (
+    <>
+      <span className={styles.icon} aria-hidden="true">
+        <Icon />
+      </span>
+      {text}
+    </>
+  );
+}
+
+function FooterEntry(item: FooterItem) {
+  const className = item.icon ? styles.contactItem : undefined;
+  if (item.to) {
+    return (
+      <Link to={item.to} className={className}>
+        <ItemContent {...item} />
+      </Link>
+    );
+  }
+  if (item.href) {
+    const external = item.href.startsWith('http');
+    return (
+      <a
+        href={item.href}
+        className={className}
+        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      >
+        <ItemContent {...item} />
+      </a>
+    );
+  }
+  return (
+    <span className={className}>
+      <ItemContent {...item} />
+    </span>
+  );
+}
+
+/** Footer: centered logo, four columns (Vinos, Visitanos, Comprar, Contacto) and the legal line. */
 function Footer() {
   return (
     <footer className={styles.footer}>
@@ -95,72 +184,23 @@ function Footer() {
         </Reveal>
 
         <div className={styles.columns}>
-          {columns.map(({ title, links }, i) => (
+          {columns.map(({ title, to, items }, i) => (
             <Reveal key={title} delay={120 + i * 100} className={styles.column}>
-              <h2 className={styles.heading}>{title}</h2>
+              <h2 className={styles.heading}>{to ? <Link to={to}>{title}</Link> : title}</h2>
               <ul className={styles.list}>
-                {links.map(({ label, to, href }) => (
-                  <li key={label}>
-                    {to ? (
-                      <Link to={to}>{label}</Link>
-                    ) : (
-                      <a href={href} target="_blank" rel="noopener">
-                        {label}
-                      </a>
-                    )}
+                {items.map((item) => (
+                  <li key={item.label}>
+                    <FooterEntry {...item} />
                   </li>
                 ))}
               </ul>
             </Reveal>
           ))}
-
-          <Reveal delay={120 + columns.length * 100} className={styles.column}>
-            <h2 className={styles.heading}>Contacto</h2>
-            <ul className={styles.list}>
-              {phone && (
-                <li>
-                  <a href={`tel:${phone}`} className={styles.contactItem}>
-                    <span className={styles.icon} aria-hidden="true">
-                      <PhoneIcon />
-                    </span>
-                    {phone}
-                  </a>
-                </li>
-              )}
-              {bodega && (
-                <li>
-                  <a
-                    href={bodega.mapsUrl}
-                    target="_blank"
-                    rel="noopener"
-                    className={styles.contactItem}
-                  >
-                    <span className={styles.icon} aria-hidden="true">
-                      <PinIcon />
-                    </span>
-                    {address}
-                  </a>
-                </li>
-              )}
-              <li>
-                <a href={`mailto:${emails.minorista}`} className={styles.contactItem}>
-                  <span className={styles.icon} aria-hidden="true">
-                    <MailIcon />
-                  </span>
-                  {/* Allow a line break before the @ in narrow columns. */}
-                  <span>
-                    {emails.minorista.split('@')[0]}
-                    <wbr />@{emails.minorista.split('@')[1]}
-                  </span>
-                </a>
-              </li>
-            </ul>
-          </Reveal>
         </div>
 
         <p className={styles.legal}>
           <span>© {year} Bodega Florio</span>
-          {address && <span>{address}</span>}
+          <span>Desde 1912</span>
           <span>Beber con moderación. Prohibida su venta a menores de 18 años.</span>
         </p>
       </div>

@@ -4,19 +4,12 @@ import ContactHero from '@/components/contacto/ContactHero';
 import ContactMap from '@/components/contacto/ContactMap';
 import ContactStrip from '@/components/contacto/ContactStrip';
 import WhatsAppForm from '@/components/contacto/WhatsAppForm';
-import { contactReasons } from '@/data/contact';
-import type { ContactReason } from '@/types';
-
-type ReasonId = ContactReason['id'];
-
-const isReason = (value: string | null): value is ReasonId =>
-  contactReasons.some((reason) => reason.id === value);
+import { parseFormReason } from '@/data/contactForm';
 
 function Contacto() {
   const [searchParams] = useSearchParams();
-  const param = searchParams.get('motivo');
-  // Unknown values (including the old ?motivo=comedor) fall back to turismo.
-  const initialReason: ReasonId = isReason(param) ? param : 'turismo';
+  // Unknown values (including the old ?motivo=comedor) fall back to "visita".
+  const initialReason = parseFormReason(searchParams.get('motivo'));
 
   return (
     <>
