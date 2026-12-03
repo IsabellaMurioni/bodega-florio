@@ -1,5 +1,6 @@
 /* R2 header. Top state: transparent over the hero, white. Scrolled (html[data-nav='compact']):
-   white bar with a thin rule, bordeaux. Fixed so its height change never shifts the page. */
+   solid bordeaux bar, white text and logo (isa, 03/12/2026: no white bars). Fixed so its height
+   change never shifts the page. */
 .header {
   --nav-fg: var(--color-white);
   --color-focus: var(--color-gold);
@@ -18,10 +19,10 @@
 }
 
 :root[data-nav='compact'] .header {
-  --nav-fg: var(--color-bordeaux);
-  --color-focus: var(--color-bordeaux);
-  background-color: var(--color-white);
-  border-bottom-color: var(--color-rule);
+  --nav-fg: var(--color-white);
+  --color-focus: var(--color-gold);
+  background-color: var(--color-bordeaux);
+  border-bottom-color: transparent;
 }
 
 /* Bordeaux pages (/vinos): the bar blends into the red page, white text and logo in both states.
@@ -47,18 +48,10 @@
   opacity: 0;
 }
 
-/* Light pages (/enoturismo): white hero, so the transparent top state uses bordeaux text and logo. */
+/* Light pages (/enoturismo, /restaurante): white hero, so the top state is already the solid
+   bordeaux bar instead of a transparent one. */
 .header.light {
-  --nav-fg: var(--color-bordeaux);
-  --color-focus: var(--color-bordeaux);
-}
-
-.light .logoWhite {
-  opacity: 0;
-}
-
-.light .logoBordeaux {
-  opacity: 1;
+  background-color: var(--color-bordeaux);
 }
 
 .bar {
@@ -111,13 +104,7 @@
   opacity: 0;
 }
 
-:root[data-nav='compact'] .logoWhite {
-  opacity: 0;
-}
-
-:root[data-nav='compact'] .logoBordeaux {
-  opacity: 1;
-}
+/* The bar is bordeaux in every state, so the white logo always shows. */
 
 .link {
   display: inline-flex;

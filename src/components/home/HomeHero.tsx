@@ -3,7 +3,7 @@ import { LazyMotion, useReducedMotion } from 'motion/react';
 import * as m from 'motion/react-m';
 import { loadMotionFeatures } from '@/services/loadMotionFeatures';
 import Button from '@/components/ui/Button';
-import ImagePlaceholder from '@/components/ui/ImagePlaceholder';
+import heroPhoto from '@/assets/images/hero/horizontal.webp';
 import { homeHero } from '@/data/home';
 import { useIntro } from '@/hooks/useIntro';
 import { useScrollProgress } from '@/hooks/useScrollProgress';
@@ -37,7 +37,14 @@ function HomeHero() {
       <section ref={ref} className={styles.hero} aria-labelledby="home-hero-title">
         <div className={styles.sticky}>
           <div className={styles.media}>
-            <ImagePlaceholder label={homeHero.photoLabel} ratio="auto" className={styles.image} />
+            <img
+              src={heroPhoto}
+              alt={homeHero.photoLabel}
+              className={styles.image}
+              fetchPriority="high"
+              decoding="async"
+              draggable={false}
+            />
           </div>
 
           {/* Accessible title; the big words below are its visual version. */}
