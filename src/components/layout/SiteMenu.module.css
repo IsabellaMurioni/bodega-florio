@@ -2,7 +2,7 @@
    bordeaux one, drop down (clip-path), then the content enters. */
 .menu {
   --color-focus: var(--color-gold);
-  /* outline buttons inside fill with white and show a bordeaux label on hover */
+  /* the outline close button fills with white and shows a bordeaux icon on hover */
   --btn-outline-invert: var(--color-bordeaux);
   position: fixed;
   inset: 0;
@@ -61,7 +61,7 @@
   transition: opacity 0.4s var(--ease-ui) 0.35s;
 }
 
-/* Top row: outline buttons | logo | WhatsApp + close. */
+/* Top row: empty spacer | logo | close. */
 .top {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -69,20 +69,14 @@
   gap: 16px;
 }
 
-.topActions,
 .topRight {
   display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.topRight {
   justify-content: flex-end;
 }
 
 .logo {
   display: block;
-  height: 50px;
+  height: 64px;
 }
 
 .logo img {
@@ -90,9 +84,18 @@
   height: 100%;
 }
 
+/* The nav fills the space under the top row and centers the items vertically. */
+.nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 24px;
+}
+
 /* Main items. */
 .items {
-  margin: clamp(24px, 5vh, 56px) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -119,7 +122,8 @@
   gap: 14px;
   padding-block: 0.06em 0;
   font-family: var(--font-display);
-  font-size: clamp(44px, 8vw, 117px);
+  /* Big, but capped by the height so the four items + Tienda fit without scrolling. */
+  font-size: clamp(52px, min(10vw, 15svh), 150px);
   line-height: 1;
   transform: translateY(70%) skewY(7deg);
   transform-origin: left bottom;
@@ -178,7 +182,7 @@
   margin-inline: 0.12em;
 }
 
-/* Secondary links 05-07. */
+/* Secondary link: 05 Tienda online. */
 .secondary {
   display: flex;
   flex-wrap: wrap;
@@ -194,7 +198,7 @@
   justify-items: center;
   gap: 4px;
   color: inherit;
-  font-size: 15px;
+  font-size: 18px;
   font-weight: var(--ui-weight);
   text-decoration: none;
   transition: opacity 0.1s var(--ease-ui);
@@ -209,49 +213,6 @@
   opacity: 0.7;
 }
 
-.mobileActions {
-  display: none;
-}
-
-/* Bottom row: phone, email, address, Instagram. */
-.bottom {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 32px;
-  margin-top: auto;
-  padding-top: 32px;
-  font-size: 14px;
-}
-
-.contact {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: inherit;
-  text-decoration: none;
-}
-
-.contact:hover {
-  color: inherit;
-  opacity: 0.75;
-}
-
-.circle {
-  display: inline-grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 0.8px solid currentColor;
-  border-radius: 50%;
-  color: inherit;
-}
-
-.address {
-  flex: 1;
-  opacity: 0.8;
-}
-
 @media (max-width: 760px) {
   .content {
     padding: 12px 20px 28px;
@@ -261,19 +222,9 @@
     grid-template-columns: 60px 1fr 60px;
   }
 
-  /* The left column stays as an empty spacer so the logo remains centered. */
-  .topActions > *,
-  .whatsapp {
-    display: none;
-  }
-
   .logo {
     justify-self: center;
-    height: 40px;
-  }
-
-  .items {
-    margin-top: 28px;
+    height: 48px;
   }
 
   .item {
@@ -289,26 +240,11 @@
     align-items: center;
     gap: 2px;
     padding-block: 10px;
-    font-size: 36px;
+    font-size: 48px;
   }
 
   .itemInner .number {
     margin-bottom: 0;
-  }
-
-  .mobileActions {
-    display: grid;
-    gap: 12px;
-    margin-top: 28px;
-  }
-
-  .bottom {
-    justify-content: center;
-    text-align: center;
-  }
-
-  .address {
-    flex-basis: 100%;
   }
 }
 
