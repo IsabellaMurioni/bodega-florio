@@ -30,33 +30,68 @@
 
 .card {
   display: grid;
-  gap: 12px;
+}
+
+/* The arched video with the step name laid over its bottom, centered. */
+.media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px 999px 0 0;
+}
+
+/* Darker bottom so the white name reads over any frame. */
+.media::after {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.55));
+  pointer-events: none;
 }
 
 /* Arched top, like a doorway. */
 .photo {
-  margin-bottom: 8px;
   border-radius: 999px 999px 0 0;
 }
 
-.number {
-  font-family: var(--font-display);
-  font-size: 32px;
-  line-height: 1;
+/* Muted loop video in the same arched 3:4 frame as the photos. */
+.video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
 }
 
+/* Name over the video: a thin full-width line above it, centered at the bottom. */
 .cardTitle {
+  position: absolute;
+  right: 0;
+  /* Same space below the name as between the line and the name. */
+  bottom: 16px;
+  left: 0;
+  padding-inline: 16px;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  color: var(--color-white);
   font-family: var(--font-display);
   font-size: var(--display-card);
   font-weight: 400;
   line-height: 1;
+  text-align: center;
   text-transform: uppercase;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.45);
 }
 
-.text {
-  color: var(--color-ink);
-  font-size: var(--body-size);
-  line-height: var(--body-leading);
+.cardTitle::before {
+  content: '';
+  /* Full card width: stretch past the title's side padding. */
+  justify-self: stretch;
+  margin-inline: -16px;
+  /* Hairline: half a pixel tall. */
+  height: 1px;
+  transform: scaleY(0.5);
+  background-color: currentColor;
 }
 
 /* Mobile: Embla carousel, about one and a half cards visible. */

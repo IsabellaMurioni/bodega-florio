@@ -1,4 +1,3 @@
-import { wines } from '@/data/wines';
 import { contactReasons } from '@/data/contact';
 import { WINEOBS_URL } from '@/services/links';
 import { buildWhatsAppUrl } from '@/services/whatsapp';
@@ -9,7 +8,7 @@ const FOUNDED = 1912;
 export const enoturismoHero = {
   eyebrow: 'Maipú · Mendoza',
   title: 'Enoturismo',
-  photoLabel: 'Visitantes recorriendo el viñedo',
+  photoLabel: 'La fachada de Bodega Florio',
 };
 
 // Historia: rewritten from the old site's text, no facts added.
@@ -21,34 +20,41 @@ export const historia = {
     'Con los años se sumaron dos familias argentinas, que ampliaron la gama de la casa: vinos dulces naturales, varietales tintos, vinos de guarda y espumantes.',
     'Más tarde, la bodega abrió sus puertas al turismo, con recorridos, degustaciones y experiencias.',
   ],
-  photoLabel: 'La fachada histórica de la bodega',
+  photoLabel: 'Retrato antiguo junto a los vinos de la casa',
 };
 
-/** Big numbers band. Years of history and the wine count follow the calendar and the catalog. */
-export const enoturismoStats = [
+/**
+ * Big numbers band. Years of history follow the calendar. `prefix`/`suffix` wrap the number
+ * (+100k) and `grouped` adds the thousands dot (100.000); the year must not get one.
+ */
+export const enoturismoStats: {
+  value: number;
+  label: string;
+  prefix?: string;
+  suffix?: string;
+  grouped?: boolean;
+}[] = [
   { value: FOUNDED, label: 'Año de fundación' },
   { value: new Date().getFullYear() - FOUNDED, label: 'Años de historia' },
-  { value: wines.length, label: 'Vinos' },
+  // Figure given by isa (04/12/2026).
+  { value: 100, label: 'Visitantes anuales', prefix: '+', suffix: 'k' },
 ];
 
-export const experienceTitle = 'La experiencia';
+export const experienceTitle = 'Visitas y experiencias';
 
 export const experienceSteps: ExperienceStep[] = [
   {
     n: '01',
     title: 'Caminata por el viñedo',
-    text: 'Guiada, entre las hileras y con vista a la Cordillera.',
   },
   {
     n: '02',
     title: 'Recorrido por la bodega',
-    text: 'El proceso productivo, de la cosecha a la botella.',
   },
-  { n: '03', title: 'Degustación guiada', text: 'Un recorrido por nuestros distintos estilos.' },
+  { n: '03', title: 'Degustación guiada' },
   {
     n: '04',
-    title: 'Historia y productos regionales',
-    text: 'La historia de la familia Florio y una selección local.',
+    title: 'Historia regional',
   },
 ];
 

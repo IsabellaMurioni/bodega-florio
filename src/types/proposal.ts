@@ -1,16 +1,21 @@
+/** A visit, tasting or meal, shown as a row in the Proposals section (Enoturismo, Restaurante). */
 export interface Proposal {
   id: string;
   title: string;
+  /** Small label above the title: the family the proposal belongs to. */
+  category?: string;
   summary: string;
+  /** Extra paragraphs under the summary. */
+  details?: string[];
   includes: string[];
+  /** Courses of a set menu (Entrada, Principal, Postre). */
+  courses?: { label: string; text: string }[];
+  /** Wine and what it is paired with (Vinos + Chocolate). */
+  pairings?: { wine: string; pairing: string }[];
+  /** Closing line after the lists. */
+  note?: string;
   duration?: string;
   price?: string;
-}
-
-export interface MenuSection {
-  category: string;
-  dishes: string[];
-  note?: string;
 }
 
 /** A link inside a booking cell: plain (e.g. a phone number) or a small gold-outline pill. */

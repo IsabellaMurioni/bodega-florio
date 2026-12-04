@@ -8,7 +8,9 @@ const DURATION = 1600;
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Counts from 0 up to `value` once visible; with reduced motion it shows the value at once. */
-function CountUp({ value, start }: { value: number; start: boolean }) {
+const format = (n: number, grouped?: boolean) => (grouped ? n.toLocaleString('es-AR') : String(n));
+
+function CountUp({ value, start, grouped }: { value: number; start: boolean; grouped?: boolean }) {
   const [reduceMotion] = useState(() => prefersReducedMotion());
   const [shown, setShown] = useState(() => (reduceMotion ? value : 0));
 
@@ -25,24 +27,30 @@ function CountUp({ value, start }: { value: number; start: boolean }) {
     return () => cancelAnimationFrame(frame);
   }, [start, value, reduceMotion]);
 
-  return <>{shown}</>;
+  return <>{format(shown, grouped)}</>;
 }
 
-/** Bordeaux band with the big numbers (founding year, years of history, wines). */
+/** Bordeaux band with the big numbers (founding year, years of history, yearly visitors). */
 function StatsBand() {
   const { ref, visible } = useReveal<HTMLElement>();
 
   return (
     <section ref={ref} className={styles.band} aria-label="Bodega Florio en números">
       <dl className={styles.list}>
-        {enoturismoStats.map(({ value, label }) => (
+        {enoturismoStats.map(({ value, label, prefix, suffix, grouped }) => (
           <div key={label} className={styles.item}>
             <dt className={styles.label}>{label}</dt>
             <dd className={styles.value}>
               {/* Screen readers get the final value; the animated digits are decorative. */}
-              <span className="visually-hidden">{value}</span>
+              <span className="visually-hidden">
+                {prefix}
+                {format(value, grouped)}
+                {suffix}
+              </span>
               <span aria-hidden="true">
-                <CountUp value={value} start={visible} />
+                {prefix}
+                <CountUp value={value} start={visible} grouped={grouped} />
+                {suffix}
               </span>
             </dd>
           </div>

@@ -6,6 +6,18 @@
   color: var(--color-bordeaux);
 }
 
+.head {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.lead {
+  color: var(--color-ink);
+  font-size: var(--body-lead);
+}
+
 .heading {
   font-family: var(--font-display);
   font-size: var(--display-m);
@@ -79,11 +91,66 @@
   padding-left: 1.1em;
 }
 
-.meta {
+/* Line family above the title, e.g. "Vinos + Chocolate". */
+.category {
   font-size: var(--label-size);
   font-weight: var(--ui-weight);
   letter-spacing: var(--label-tracking);
   text-transform: uppercase;
+}
+
+/* Set-menu courses: small uppercase label over each dish. */
+.courses {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+
+.courses dt,
+.pairings dt {
+  color: var(--color-bordeaux);
+  font-size: var(--label-size);
+  font-weight: var(--ui-weight);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}
+
+.courses dd,
+.pairings dd {
+  margin: 4px 0 0;
+}
+
+/* Wine + chocolate pairs, two columns. */
+.pairings {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+}
+
+.pairings > div {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.pairings dd {
+  margin: 0;
+}
+
+.note {
+  font-style: italic;
+}
+
+/* Price: the most visible line after the title. */
+.meta {
+  color: var(--color-bordeaux);
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1;
 }
 
 @media (max-width: 760px) {

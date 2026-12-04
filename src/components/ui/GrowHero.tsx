@@ -10,6 +10,8 @@ interface GrowHeroProps {
   title: string;
   /** What the photo (or video) below will show. */
   photoLabel: string;
+  /** The photo; the grey placeholder shows while it is missing. */
+  src?: string;
 }
 
 /**
@@ -17,7 +19,7 @@ interface GrowHeroProps {
  * centered rectangle and grows to full width while its pinned section scrolls (--p from
  * useScrollProgress). The placeholder can later take a wide photo or a video.
  */
-function GrowHero({ eyebrow, title, photoLabel }: GrowHeroProps) {
+function GrowHero({ eyebrow, title, photoLabel, src }: GrowHeroProps) {
   const growRef = useRef<HTMLDivElement>(null);
   useScrollProgress(growRef, 'pin');
 
@@ -33,7 +35,7 @@ function GrowHero({ eyebrow, title, photoLabel }: GrowHeroProps) {
       <div ref={growRef} className={styles.grow}>
         <div className={styles.sticky}>
           <div className={styles.frame}>
-            <ImagePlaceholder label={photoLabel} ratio="auto" className={styles.photo} />
+            <ImagePlaceholder label={photoLabel} ratio="auto" className={styles.photo} src={src} />
           </div>
         </div>
       </div>

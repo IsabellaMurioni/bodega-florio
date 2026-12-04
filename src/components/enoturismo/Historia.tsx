@@ -2,6 +2,7 @@ import Eyebrow from '@/components/ui/Eyebrow';
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder';
 import Reveal from '@/components/ui/Reveal';
 import RevealText from '@/components/ui/RevealText';
+import historiaPhoto from '@/assets/images/page-enoturismo/historia.webp';
 import { historia } from '@/data/experience';
 import styles from './Historia.module.css';
 
@@ -24,7 +25,12 @@ function Historia() {
         </div>
       </div>
       <Reveal className={styles.media}>
-        <ImagePlaceholder label={historia.photoLabel} ratio="4 / 5" className={styles.photo} />
+        <ImagePlaceholder
+          label={historia.photoLabel}
+          ratio="4 / 5"
+          className={styles.photo}
+          src={historiaPhoto}
+        />
       </Reveal>
     </section>
   );
