@@ -40,3 +40,6 @@ src/assets/images/page-enoturismo/originales/
 src/assets/images/page-restaurante/originales/
 src/assets/images/menu/originales/
 src/assets/images/restaurante/originales/
+
+.vercel
+.env*
