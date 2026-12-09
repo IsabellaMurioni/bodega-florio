@@ -17,6 +17,7 @@ function IconButton({ label, variant = 'light', className, children, ...rest }: 
       aria-label={label}
       {...rest}
       className={[styles.iconButton, styles[variant], className].filter(Boolean).join(' ')}
+      data-magnetic
     >
       <span aria-hidden="true" className={styles.icon}>
         {children}

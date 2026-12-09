@@ -1,0 +1,108 @@
+/* R11-A custom cursor. Nothing shows until Cursor.tsx adds .active to <html> (desktop with a
+   mouse, no reduced motion), so touch screens and reduced motion never see it. */
+.dot,
+.ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 400; /* above the loader (300) */
+  display: none;
+  pointer-events: none;
+  will-change: transform;
+}
+
+:global(html).active .dot,
+:global(html).active .ring {
+  display: block;
+}
+
+/* The native cursor hides; form fields keep theirs. */
+:global(html).active,
+:global(html).active * {
+  cursor: none !important;
+}
+
+:global(html).active :is(input, textarea, [contenteditable='true']) {
+  cursor: text !important;
+}
+
+/* The shapes are centered on the pointer and carry the size/color changes, so the moving
+   parents only ever translate. */
+.dotShape,
+.ringShape {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  translate: -50% -50%;
+  transition:
+    width 0.35s var(--ease-ui),
+    height 0.35s var(--ease-ui),
+    opacity 0.25s var(--ease-ui),
+    background-color 0.25s var(--ease-ui),
+    border-color 0.25s var(--ease-ui),
+    scale 0.2s var(--ease-ui);
+}
+
+.dotShape {
+  width: 8px;
+  height: 8px;
+  background-color: var(--cursor-color);
+}
+
+.ringShape {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--cursor-color);
+}
+
+/* Bordeaux on light backgrounds, white on dark ones. */
+:global(html) {
+  --cursor-color: var(--color-bordeaux);
+}
+
+:global(html)[data-cursor-tone='light'] {
+  --cursor-color: var(--color-white);
+}
+
+/* Over links and buttons: bigger ring, the dot fades. */
+:global(html)[data-cursor-state='link'] .ringShape {
+  width: 56px;
+  height: 56px;
+}
+
+:global(html)[data-cursor-state='link'] .dotShape,
+:global(html)[data-cursor-state='media'] .dotShape {
+  opacity: 0;
+}
+
+/* Over photos and videos: a larger, softly filled ring, with an optional label. */
+:global(html)[data-cursor-state='media'] .ringShape {
+  width: 84px;
+  height: 84px;
+  background-color: color-mix(in srgb, var(--cursor-color) 14%, transparent);
+}
+
+.label {
+  color: var(--cursor-color);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: var(--ui-weight);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}
+
+/* Hidden (form fields, the wine slider's own cursor) or out of the window. */
+:global(html)[data-cursor-state='hidden'] .dotShape,
+:global(html)[data-cursor-state='hidden'] .ringShape,
+:global(html)[data-cursor-state='out'] .dotShape,
+:global(html)[data-cursor-state='out'] .ringShape {
+  opacity: 0;
+}
+
+/* Press feedback. */
+:global(html)[data-cursor-down] .ringShape {
+  scale: 0.85;
+}

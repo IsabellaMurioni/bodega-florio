@@ -126,6 +126,8 @@ function WineSlider({ wines }: { wines: Wine[] }) {
       <div
         ref={stageRef}
         className={styles.stage}
+        // The slider draws its own cursor; the site cursor steps aside.
+        data-cursor="hide"
         // Lenis must not scroll the page while the wheel drives the slider.
         data-lenis-prevent-wheel
         onPointerMove={moveCursor}

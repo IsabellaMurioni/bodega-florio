@@ -54,7 +54,7 @@ function Loader({ onDone }: LoaderProps) {
         if (leaving && event.target === event.currentTarget) onDone();
       }}
     >
-      <img src={markWhite} alt="" width={56} height={56} className={styles.mark} />
+      <img src={markWhite} alt="" width={120} height={120} className={styles.mark} />
     </div>
   );
 }

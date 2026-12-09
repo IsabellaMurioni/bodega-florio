@@ -110,6 +110,7 @@ export function ChannelList({ channels }: { channels: BookingChannel[] }) {
                         key={action.href}
                         href={action.href}
                         className={styles.channelIconButton}
+                        data-magnetic
                         aria-label={action.label}
                         title={action.label}
                         {...newTab(action.external)}

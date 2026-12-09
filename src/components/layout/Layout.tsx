@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Outlet, ScrollRestoration } from 'react-router';
 import Nav from '@/components/layout/Nav';
+import Cursor from '@/components/layout/Cursor';
 import Footer from '@/components/layout/Footer';
 import Loader from '@/components/layout/Loader';
 import PageCurtain from '@/components/layout/PageCurtain';
@@ -44,6 +45,7 @@ function Layout() {
       <Footer />
       <ScrollRestoration />
       <PageCurtain />
+      <Cursor />
       {!introDone && <Loader onDone={finishIntro} />}
     </IntroContext.Provider>
   );

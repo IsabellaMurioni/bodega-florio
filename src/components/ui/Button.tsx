@@ -40,7 +40,7 @@ function Button(props: ButtonProps) {
 
   if (props.to !== undefined) {
     return (
-      <Link to={props.to} className={classes} onClick={props.onClick}>
+      <Link to={props.to} className={classes} data-magnetic onClick={props.onClick}>
         {inner}
       </Link>
     );
@@ -53,6 +53,7 @@ function Button(props: ButtonProps) {
         target="_blank"
         rel="noopener"
         className={classes}
+        data-magnetic
         onClick={props.onClick}
       >
         {inner}
@@ -68,7 +69,7 @@ function Button(props: ButtonProps) {
     ...buttonProps
   } = props;
   return (
-    <button type="button" {...buttonProps} className={classes}>
+    <button type="button" {...buttonProps} className={classes} data-magnetic>
       {inner}
     </button>
   );
