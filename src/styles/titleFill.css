@@ -1,0 +1,55 @@
+/* R11 title fill (adapted from duten.com): over a display title, a soft spot follows the
+   pointer inside the letters and fills them with gold. Cursor.tsx sets data-fill and the
+   --mx/--my/--fill-color variables on each element that holds the title's text; desktop with a
+   mouse only, off with reduced motion. Untouched titles render exactly as before. */
+@property --fill-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --mx {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --my {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+:root {
+  /* Gold on bordeaux titles over light backgrounds, light gold on white titles over dark ones. */
+  --fill-dark: var(--color-gold);
+  --fill-light: #f0d9a8;
+}
+
+[data-fill] {
+  /* The text keeps its color outside the spot (currentColor stays intact: only the fill color
+     goes transparent). */
+  background-image: radial-gradient(
+    circle var(--fill-r) at var(--mx) var(--my),
+    var(--fill-color) 0%,
+    var(--fill-color) 82%,
+    currentColor 100%
+  );
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* The spot trails the pointer a little, like liquid, and grows in / shrinks away. */
+  transition:
+    --fill-r 0.5s cubic-bezier(0.2, 0.7, 0.3, 1),
+    --mx 0.25s ease-out,
+    --my 0.25s ease-out;
+}
+
+[data-fill='on'] {
+  --fill-r: 1.1em;
+}
+
+[data-fill='off'] {
+  --fill-r: 0px;
+}

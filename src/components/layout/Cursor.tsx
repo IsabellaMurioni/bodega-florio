@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import styles from './Cursor.module.css';
 
-/** Elements the ring grows over, as a "you can click this" cue. */
+/** Elements the dot grows over, as a "you can click this" cue. */
 const INTERACTIVE = 'a, button, [role="button"], label, summary, select';
 /** Form fields keep the native cursor (the custom one hides). */
 const FIELDS = 'input, textarea, [contenteditable="true"]';
@@ -9,54 +9,83 @@ const FIELDS = 'input, textarea, [contenteditable="true"]';
 const MAGNETIC = '[data-magnetic]';
 /** Max pull of a magnetic element, px. */
 const PULL = 6;
+/** Headings that get the hover fill (display titles only, see isDisplayTitle). */
+const TITLES = 'h1, h2, h3';
+/** How long the fill takes to shrink away before its styles are dropped (matches the CSS). */
+const FILL_OUT_MS = 500;
 
 const canUse = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
   !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** True when the first painted background under `el` is dark (the cursor turns white). */
+const parseColor = (color: string) => {
+  const match = color.match(/rgba?\(([^)]+)\)/);
+  if (!match) return null;
+  const [r, g, b, a = 1] = match[1].split(/[\s,/]+/).map(Number);
+  return { lum: 0.2126 * r + 0.7152 * g + 0.0722 * b, a };
+};
+
+/** True when the first painted background under `el` is dark. */
 function isOnDark(el: Element | null) {
   for (let node = el; node && node !== document.documentElement; node = node.parentElement) {
-    const color = getComputedStyle(node).backgroundColor;
-    const match = color.match(/rgba?\(([^)]+)\)/);
-    if (!match) continue;
-    const [r, g, b, a = 1] = match[1].split(/[\s,/]+/).map(Number);
-    if (a < 0.5) continue;
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b < 140;
+    const bg = parseColor(getComputedStyle(node).backgroundColor);
+    if (!bg || bg.a < 0.5) continue;
+    return bg.lum < 140;
   }
   return false;
 }
 
+/** Display titles are the headings set in Krylon (not small headings in the body font). */
+const titleCache = new WeakMap<Element, boolean>();
+function isDisplayTitle(el: Element) {
+  let known = titleCache.get(el);
+  if (known === undefined) {
+    known = getComputedStyle(el).fontFamily.includes('Krylon');
+    titleCache.set(el, known);
+  }
+  return known;
+}
+
+/** The elements inside a title that hold its text directly (RevealText lines, word spans...). */
+function textHolders(title: Element) {
+  return [title, ...title.querySelectorAll('*')].filter((el) =>
+    [...el.childNodes].some((node) => node.nodeType === 3 && node.textContent?.trim()),
+  ) as HTMLElement[];
+}
+
 /**
- * R11-A custom cursor (desktop with a mouse only; off with reduced motion): a small dot that
- * follows the pointer exactly and a thin ring that trails it. The ring grows over links and
- * buttons (the dot fades), grows more over photos and videos, and can show a short label from a
- * `data-cursor` attribute; `data-cursor="hide"` hides it (the wine slider has its own cursor),
- * and form fields keep the native cursor. Bordeaux on light backgrounds, white on dark ones.
- * Also drives the magnetic pull of `[data-magnetic]` elements (up to 6px toward the pointer).
- * All in one rAF loop on transforms, no React re-renders.
+ * R11 cursor layer (desktop with a mouse only; off with reduced motion), one rAF loop on
+ * transforms, no React re-renders:
+ * - A small dot that follows the pointer exactly, bordeaux on light backgrounds and white on dark
+ *   ones, a bit bigger over links and buttons, with a soft warm glow trailing it.
+ *   `data-cursor="hide"` hides it (the wine slider has its own cursor); form fields keep the
+ *   native cursor.
+ * - Magnetic pull of `[data-magnetic]` elements (up to 6px toward the pointer).
+ * - Title fill: over a display title, a soft spot follows the pointer inside the letters and
+ *   fills them with gold (adapted from duten.com; the look lives in styles/titleFill.css).
  */
 function Cursor() {
   const dotRef = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
-  const labelRef = useRef<HTMLSpanElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!canUse()) return;
     const dot = dotRef.current!;
-    const ring = ringRef.current!;
-    const label = labelRef.current!;
+    const glow = glowRef.current!;
     const root = document.documentElement;
     root.classList.add(styles.active);
 
-    let x = -100;
-    let y = -100;
-    let rx = x;
-    let ry = y;
+    let x = -300;
+    let y = -300;
+    let gx = x;
+    let gy = y;
     let frame = 0;
     let lastTone = 0;
     let magnet: HTMLElement | null = null;
+    let title: Element | null = null;
+    let holders: HTMLElement[] = [];
+    const fading = new Map<HTMLElement, number>();
 
     // Glide back with WAAPI, so the element's own CSS transitions are left untouched.
     const releaseMagnet = () => {
@@ -71,13 +100,54 @@ function Cursor() {
       magnet = null;
     };
 
+    // Point the fill spot of each text holder at the pointer, in its own coordinates.
+    const aimFill = () => {
+      for (const el of holders) {
+        const box = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${x - box.left}px`);
+        el.style.setProperty('--my', `${y - box.top}px`);
+      }
+    };
+
+    const enterTitle = (next: Element) => {
+      title = next;
+      holders = textHolders(next);
+      const light = (parseColor(getComputedStyle(next).color)?.lum ?? 0) > 160;
+      for (const el of holders) {
+        clearTimeout(fading.get(el));
+        fading.delete(el);
+        el.style.setProperty('--fill-color', light ? 'var(--fill-light)' : 'var(--fill-dark)');
+      }
+      aimFill();
+      // Next frame, so the spot starts where the pointer is and only its size animates in.
+      const entering = holders;
+      requestAnimationFrame(() => {
+        for (const el of entering) if (entering === holders) el.dataset.fill = 'on';
+      });
+    };
+
+    const leaveTitle = () => {
+      for (const el of holders) {
+        el.dataset.fill = 'off';
+        fading.set(
+          el,
+          window.setTimeout(() => {
+            delete el.dataset.fill;
+            fading.delete(el);
+          }, FILL_OUT_MS),
+        );
+      }
+      title = null;
+      holders = [];
+    };
+
     const tick = () => {
-      // The ring eases toward the pointer; the dot is exact.
-      rx += (x - rx) * 0.18;
-      ry += (y - ry) * 0.18;
+      // The glow eases toward the pointer; the dot is exact.
+      gx += (x - gx) * 0.14;
+      gy += (y - gy) * 0.14;
       dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-      frame = Math.abs(x - rx) + Math.abs(y - ry) > 0.1 ? requestAnimationFrame(tick) : 0;
+      glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
+      frame = Math.abs(x - gx) + Math.abs(y - gy) > 0.1 ? requestAnimationFrame(tick) : 0;
     };
 
     const onMove = (event: PointerEvent) => {
@@ -90,16 +160,14 @@ function Cursor() {
       const hint = target.closest<HTMLElement>('[data-cursor]')?.dataset.cursor;
       let state = 'default';
       if (hint === 'hide' || target.closest(FIELDS)) state = 'hidden';
-      else if (target.closest(INTERACTIVE)) state = target.closest('img, video') ? 'media' : 'link';
-      else if (hint || target.closest('img, video')) state = 'media';
+      else if (target.closest(INTERACTIVE)) state = 'link';
       root.dataset.cursorState = state;
-      label.textContent = state === 'media' && hint && hint !== 'hide' ? hint : '';
 
-      // Color follows the background, checked at most every 120ms.
+      // Color follows the background, checked at most every 120ms. Over a link or button,
+      // read the background around it.
       const now = performance.now();
       if (now - lastTone > 120) {
         lastTone = now;
-        // Over a link or button the ring is bigger than it, so read the background around it.
         const around = target.closest(INTERACTIVE)?.parentElement ?? target;
         root.dataset.cursorTone = isOnDark(around) ? 'light' : 'dark';
       }
@@ -114,16 +182,32 @@ function Cursor() {
         const dy = ((y - (box.top + box.height / 2)) / (box.height / 2)) * PULL;
         magnet.style.translate = `${Math.max(-PULL, Math.min(PULL, dx))}px ${Math.max(-PULL, Math.min(PULL, dy))}px`;
       }
+
+      // Title fill.
+      const heading = target.closest(TITLES);
+      const nextTitle = heading && isDisplayTitle(heading) ? heading : null;
+      if (nextTitle !== title) {
+        if (title) leaveTitle();
+        if (nextTitle) enterTitle(nextTitle);
+      } else if (title) {
+        aimFill();
+      }
     };
 
     const onLeave = () => {
       root.dataset.cursorState = 'out';
       releaseMagnet();
+      if (title) leaveTitle();
+    };
+    // Scrolling moves the title under a still pointer: keep the spot under it.
+    const onScroll = () => {
+      if (title) aimFill();
     };
     const onDown = () => root.setAttribute('data-cursor-down', '');
     const onUp = () => root.removeAttribute('data-cursor-down');
 
     window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('pointerleave', onLeave);
     window.addEventListener('blur', onLeave);
     window.addEventListener('pointerdown', onDown);
@@ -131,7 +215,9 @@ function Cursor() {
     return () => {
       cancelAnimationFrame(frame);
       releaseMagnet();
+      if (title) leaveTitle();
       window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('scroll', onScroll);
       document.removeEventListener('pointerleave', onLeave);
       window.removeEventListener('blur', onLeave);
       window.removeEventListener('pointerdown', onDown);
@@ -144,10 +230,8 @@ function Cursor() {
 
   return (
     <>
-      <div ref={ringRef} className={styles.ring} aria-hidden="true">
-        <span className={styles.ringShape}>
-          <span ref={labelRef} className={styles.label} />
-        </span>
+      <div ref={glowRef} className={styles.glow} aria-hidden="true">
+        <span className={styles.glowShape} />
       </div>
       <div ref={dotRef} className={styles.dot} aria-hidden="true">
         <span className={styles.dotShape} />
