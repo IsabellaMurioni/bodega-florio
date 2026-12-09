@@ -15,7 +15,7 @@ function Reservas() {
         lead="Más que una visita, una experiencia."
         items={diningProposals}
       />
-      <BookingBand id="reserva-mesa-title" {...reservasBooking} />
+      <BookingBand fillTitle id="reserva-mesa-title" {...reservasBooking} />
     </>
   );
 }

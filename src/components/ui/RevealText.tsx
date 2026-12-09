@@ -14,6 +14,8 @@ interface RevealTextProps {
   /** Delay between lines, in ms. */
   stagger?: number;
   id?: string;
+  /** Opts the title into the hover fill (R11, see Cursor.tsx). */
+  fill?: boolean;
 }
 
 /** --ease-curtain and --dur-base from tokens.css. */
@@ -36,6 +38,7 @@ function RevealText({
   delay = 0,
   stagger = 90,
   id,
+  fill,
 }: RevealTextProps) {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
@@ -44,7 +47,7 @@ function RevealText({
   return (
     // The polymorphic tag accepts any HTMLElement ref.
     <LazyMotion features={loadMotionFeatures} strict>
-      <Tag ref={ref as never} id={id} className={className}>
+      <Tag ref={ref as never} id={id} className={className} data-fill-title={fill || undefined}>
         {lines.map((line, i) =>
           reduceMotion ? (
             <span key={i} className={styles.line}>

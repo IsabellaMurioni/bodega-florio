@@ -29,10 +29,11 @@
 [data-fill] {
   /* The text keeps its color outside the spot (currentColor stays intact: only the fill color
      goes transparent). */
+  /* A small spot with a feathered edge that melts into the title's own color. */
   background-image: radial-gradient(
     circle var(--fill-r) at var(--mx) var(--my),
     var(--fill-color) 0%,
-    var(--fill-color) 82%,
+    color-mix(in srgb, var(--fill-color) 55%, currentColor) 45%,
     currentColor 100%
   );
   background-repeat: no-repeat;
@@ -47,7 +48,7 @@
 }
 
 [data-fill='on'] {
-  --fill-r: 1.1em;
+  --fill-r: 0.6em;
 }
 
 [data-fill='off'] {

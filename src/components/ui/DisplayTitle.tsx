@@ -11,6 +11,8 @@ interface DisplayTitleProps {
   align?: 'left' | 'center';
   className?: string;
   id?: string;
+  /** Opts the title into the hover fill (R11, see Cursor.tsx). */
+  fill?: boolean;
 }
 
 /** Krylon display heading: always uppercase, line-height 1. */
@@ -21,10 +23,12 @@ function DisplayTitle({
   align = 'left',
   className,
   id,
+  fill,
 }: DisplayTitleProps) {
   return (
     <Tag
       id={id}
+      data-fill-title={fill || undefined}
       className={[styles.title, styles[size], align === 'center' && styles.center, className]
         .filter(Boolean)
         .join(' ')}

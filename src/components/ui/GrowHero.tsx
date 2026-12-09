@@ -34,7 +34,7 @@ function GrowHero({ eyebrow, title, photoLabel, src }: GrowHeroProps) {
         <Eyebrow as="p" className={styles.eyebrow}>
           {eyebrow}
         </Eyebrow>
-        <RevealText as="h1" className={styles.title} lines={[title]} delay={200} />
+        <RevealText fill as="h1" className={styles.title} lines={[title]} delay={200} />
       </header>
 
       <div ref={growRef} className={styles.grow}>

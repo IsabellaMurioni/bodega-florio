@@ -40,6 +40,7 @@ function WineLines() {
   return (
     <section className={styles.section} aria-labelledby="home-lines-title">
       <RevealText
+        fill
         as="h2"
         id="home-lines-title"
         className={styles.title}

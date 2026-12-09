@@ -44,7 +44,7 @@ function Proposals({ id, heading, label, lead, items }: ProposalsProps) {
     >
       {heading && (
         <div className={styles.head}>
-          <RevealText as="h2" id={id} className={styles.heading} lines={[heading]} />
+          <RevealText fill as="h2" id={id} className={styles.heading} lines={[heading]} />
           {lead && <p className={styles.lead}>{lead}</p>}
         </div>
       )}
@@ -68,7 +68,7 @@ function Proposals({ id, heading, label, lead, items }: ProposalsProps) {
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 {category && <p className={styles.category}>{category}</p>}
-                <RevealText as="h3" className={styles.title} lines={[title]} />
+                <RevealText fill as="h3" className={styles.title} lines={[title]} />
                 <Reveal className={styles.details}>
                   <p className={styles.summary}>{summary}</p>
                   {details?.map((paragraph) => (

@@ -58,7 +58,7 @@ function Sobremesa({ eyebrow, parts }: SobremesaData) {
           <Eyebrow as="p" className={styles.eyebrow}>
             {eyebrow}
           </Eyebrow>
-          <h1 id="sobremesa-title" className={styles.sentence}>
+          <h1 id="sobremesa-title" className={styles.sentence} data-fill-title>
             {items.map((item, i) => (
               <Fragment key={i}>
                 {i > 0 && ' '}

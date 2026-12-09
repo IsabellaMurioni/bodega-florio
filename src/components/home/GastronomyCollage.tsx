@@ -20,7 +20,7 @@ function GastronomyCollage() {
 
   return (
     <section className={styles.section} aria-labelledby="home-gastro-title">
-      <p className={styles.bigTitle} aria-hidden="true">
+      <p className={styles.bigTitle} aria-hidden="true" data-fill-title>
         {homeGastronomy.bigTitle}
       </p>
 

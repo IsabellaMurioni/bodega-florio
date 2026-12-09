@@ -51,6 +51,7 @@ function ExperienceSteps() {
   return (
     <section className={styles.section} aria-labelledby="experiencia-title">
       <RevealText
+        fill
         as="h2"
         id="experiencia-title"
         className={styles.title}

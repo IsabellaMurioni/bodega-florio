@@ -16,20 +16,22 @@ import styles from './BookingBand.module.css';
 interface BookingBandProps extends BookingBandContent {
   /** Id for the heading (the section is labelled by it). */
   id: string;
+  /** Opts the title into the hover fill (R11). */
+  fillTitle?: boolean;
 }
 
 /**
  * Bordeaux booking band closing a page (Enoturismo, Reservas): a one-line title spanning the
  * full width edge to edge, and a row of three channel cells.
  */
-function BookingBand({ id, title, titleFit, channels }: BookingBandProps) {
+function BookingBand({ id, title, titleFit, channels, fillTitle }: BookingBandProps) {
   return (
     <section
       className={styles.section}
       aria-labelledby={id}
       style={{ '--fit': titleFit } as CSSProperties}
     >
-      <RevealText as="h2" id={id} className={styles.title} lines={[title]} />
+      <RevealText fill={fillTitle} as="h2" id={id} className={styles.title} lines={[title]} />
       <ChannelList channels={channels} />
     </section>
   );

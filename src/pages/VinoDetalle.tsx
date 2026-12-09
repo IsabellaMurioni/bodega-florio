@@ -65,7 +65,7 @@ function VinoDetalle() {
           ← Todos los vinos
         </Link>
         {/* The giant name is the page heading, drawn behind the bottle. */}
-        <RevealText as="h1" className={styles.title} lines={[wine.name]} />
+        <RevealText fill as="h1" className={styles.title} lines={[wine.name]} />
         <WineBottle
           wineId={wine.id}
           label={wine.name}
@@ -102,7 +102,7 @@ function VinoDetalle() {
       )}
 
       <section className={styles.buy} aria-label="Comprar">
-        <RevealText as="p" className={styles.buyName} lines={[wine.name]} />
+        <RevealText fill as="p" className={styles.buyName} lines={[wine.name]} />
         <Reveal className={styles.buyAction}>
           <BuyButton wine={wine} />
         </Reveal>

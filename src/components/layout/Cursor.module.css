@@ -56,10 +56,10 @@
   background-color: var(--cursor-color);
 }
 
-/* Warm, diffuse light trailing the dot, like a candle: faint on white, gold on dark. */
+/* Warm, diffuse light trailing the dot, like a candle: very faint on white, soft gold on dark. */
 .glowShape {
-  width: 260px;
-  height: 260px;
+  width: 170px;
+  height: 170px;
   background: radial-gradient(
     circle,
     rgb(221 185 114 / var(--glow-alpha)) 0%,
@@ -73,13 +73,13 @@
    on dark ones. */
 :global(html) {
   --cursor-color: var(--color-bordeaux);
-  --glow-alpha: 0.22;
+  --glow-alpha: 0.12;
   --glow-blend: multiply;
 }
 
 :global(html)[data-cursor-tone='light'] {
   --cursor-color: var(--color-white);
-  --glow-alpha: 0.3;
+  --glow-alpha: 0.18;
   --glow-blend: screen;
 }
 
@@ -90,15 +90,15 @@
 }
 
 :global(html)[data-cursor-state='link'] .glowShape {
-  scale: 1.15;
+  scale: 1.1;
 }
 
 :global(html)[data-cursor-state='link'] {
-  --glow-alpha: 0.34;
+  --glow-alpha: 0.18;
 }
 
 :global(html)[data-cursor-state='link'][data-cursor-tone='light'] {
-  --glow-alpha: 0.45;
+  --glow-alpha: 0.26;
 }
 
 /* Hidden (form fields, the wine slider's own cursor) or out of the window. */

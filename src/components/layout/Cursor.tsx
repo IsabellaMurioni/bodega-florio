@@ -9,8 +9,8 @@ const FIELDS = 'input, textarea, [contenteditable="true"]';
 const MAGNETIC = '[data-magnetic]';
 /** Max pull of a magnetic element, px. */
 const PULL = 6;
-/** Headings that get the hover fill (display titles only, see isDisplayTitle). */
-const TITLES = 'h1, h2, h3';
+/** Titles that get the hover fill: opted in one by one with `data-fill-title` (isa's list). */
+const TITLES = '[data-fill-title]';
 /** How long the fill takes to shrink away before its styles are dropped (matches the CSS). */
 const FILL_OUT_MS = 500;
 
@@ -36,17 +36,6 @@ function isOnDark(el: Element | null) {
   return false;
 }
 
-/** Display titles are the headings set in Krylon (not small headings in the body font). */
-const titleCache = new WeakMap<Element, boolean>();
-function isDisplayTitle(el: Element) {
-  let known = titleCache.get(el);
-  if (known === undefined) {
-    known = getComputedStyle(el).fontFamily.includes('Krylon');
-    titleCache.set(el, known);
-  }
-  return known;
-}
-
 /** The elements inside a title that hold its text directly (RevealText lines, word spans...). */
 function textHolders(title: Element) {
   return [title, ...title.querySelectorAll('*')].filter((el) =>
@@ -62,8 +51,8 @@ function textHolders(title: Element) {
  *   `data-cursor="hide"` hides it (the wine slider has its own cursor); form fields keep the
  *   native cursor.
  * - Magnetic pull of `[data-magnetic]` elements (up to 6px toward the pointer).
- * - Title fill: over a display title, a soft spot follows the pointer inside the letters and
- *   fills them with gold (adapted from duten.com; the look lives in styles/titleFill.css).
+ * - Title fill: over a `[data-fill-title]` title, a small soft spot follows the pointer inside
+ *   the letters and tints them gold (adapted from duten.com; the look is in styles/titleFill.css).
  */
 function Cursor() {
   const dotRef = useRef<HTMLDivElement>(null);
@@ -184,8 +173,7 @@ function Cursor() {
       }
 
       // Title fill.
-      const heading = target.closest(TITLES);
-      const nextTitle = heading && isDisplayTitle(heading) ? heading : null;
+      const nextTitle = target.closest(TITLES);
       if (nextTitle !== title) {
         if (title) leaveTitle();
         if (nextTitle) enterTitle(nextTitle);

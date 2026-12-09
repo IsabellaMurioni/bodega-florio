@@ -26,6 +26,7 @@ function PassionBand() {
           <RevealText
             as="h2"
             id="home-passion-title"
+            fill
             className={styles.title}
             lines={homePassion.titleLines}
           />

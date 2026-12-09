@@ -81,6 +81,7 @@ function VinotecaSection() {
         <RevealText
           as="h2"
           id="home-vinoteca-title"
+          fill
           className={styles.title}
           lines={homeVinoteca.titleLines}
         />

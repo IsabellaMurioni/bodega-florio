@@ -66,7 +66,7 @@ function WhatsAppForm({ initialReason }: { initialReason: FormReasonId }) {
   return (
     <section className={styles.section} aria-labelledby="whatsapp-title">
       <Reveal className={`container ${styles.inner}`}>
-        <DisplayTitle id="whatsapp-title" size="m" align="center" className={styles.title}>
+        <DisplayTitle fill id="whatsapp-title" size="m" align="center" className={styles.title}>
           Escribinos por WhatsApp
         </DisplayTitle>
         <p className={styles.lead}>Te respondemos directo por WhatsApp, a la brevedad.</p>

@@ -15,6 +15,7 @@ function Historia() {
         <RevealText
           as="h2"
           id="historia-title"
+          fill
           className={styles.title}
           lines={historia.titleLines}
         />

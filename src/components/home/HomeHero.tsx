@@ -54,7 +54,7 @@ function HomeHero() {
 
           <div className={styles.content} aria-hidden="true">
             <div className={styles.lead}>
-              <span className={styles.pair}>
+              <span className={styles.pair} data-fill-title>
                 <m.span className={styles.word} {...enter(0)}>
                   {first}
                 </m.span>

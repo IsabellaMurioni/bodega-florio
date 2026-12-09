@@ -98,6 +98,7 @@ function EnoturismoSplit() {
         <RevealText
           as="h2"
           id="home-enoturismo-title"
+          fill
           className={styles.title}
           lines={homeEnoturismo.titleLines}
         />

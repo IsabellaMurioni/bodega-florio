@@ -9,7 +9,7 @@ function ContactHero() {
       <Eyebrow as="p" className={styles.eyebrow}>
         Visitanos o escribinos
       </Eyebrow>
-      <RevealText as="h1" className={styles.title} lines={['Contacto']} delay={200} />
+      <RevealText fill as="h1" className={styles.title} lines={['Contacto']} delay={200} />
       <p className={styles.intro}>
         Estamos en Maipú, Mendoza. Escribinos o llamanos y te ayudamos a planear tu visita o tu
         compra.
