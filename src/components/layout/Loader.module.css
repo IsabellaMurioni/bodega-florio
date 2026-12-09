@@ -1,8 +1,7 @@
 /* Stages: drop -> spread (while the page loads) -> full -> leaving. --s is the stain's size
-   (1 = past every corner, via --cover from Loader.tsx); --h is the exit hole's. */
+   (1 = past every corner, via --cover from Loader.tsx). */
 .loader {
   --s: 0;
-  --h: 0;
   position: fixed;
   inset: 0;
   z-index: 300; /* above the nav (100) and the page curtain (200) */
@@ -18,8 +17,7 @@
   height: 100%;
 }
 
-.stain,
-.hole {
+.stain {
   transform-box: fill-box;
   transform-origin: center;
 }
@@ -39,11 +37,6 @@
   transform: scale(calc(var(--s) * var(--cover) * 0.96));
 }
 
-.hole {
-  transform: scale(calc(var(--h) * var(--cover)));
-  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
-}
-
 /* Soaks in to about 55% of the screen while the page loads... */
 .spread {
   --s: 0.55;
@@ -58,12 +51,12 @@
   transition-duration: 0.5s;
 }
 
-/* The page shows through a hole that opens from the center. */
+/* Exit: the whole screen, mark included, fades out softly. */
 .leaving {
   --s: 1;
-  --h: 1;
-  background-color: transparent;
+  opacity: 0;
   pointer-events: none;
+  transition: opacity 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 /* The droplet: a teardrop that falls to the center and splashes into the stain. */
@@ -113,11 +106,6 @@
 .full .mark {
   opacity: 1;
   transform: none;
-}
-
-.leaving .mark {
-  opacity: 0;
-  transition: opacity 0.3s var(--ease-ui);
 }
 
 @media (max-width: 760px) {

@@ -33,8 +33,8 @@ interface LoaderProps {
  * First-load intro, "a drop of wine": on a white screen a single drop of wine falls to the
  * center and spreads like wine soaking into paper, an organic, rippling stain (SVG turbulence
  * displacement) with a darker rim, until the whole screen is bordeaux and the Florio mark shows
- * large in white. Once the fonts and the page are ready (at least 1.2s, at most 4s) the page is
- * revealed through a hole that opens from the center with the same liquid edge.
+ * large in white. Once the fonts and the page are ready (at least 1.2s, at most 4s) the whole
+ * screen fades out softly (isa, 09/12/2026).
  * Reduced motion: bordeaux screen with the mark and a short fade (see the CSS).
  * Layout mounts it once, so in-app navigation never shows it again.
  */
@@ -77,9 +77,8 @@ function Loader({ onDone }: LoaderProps) {
       aria-label="Cargando Bodega Florio"
       onTransitionEnd={(event) => {
         if (stage !== 'leaving') return;
-        const target = event.target as Element;
-        // The hole finishing (motion), or the loader's own fade (reduced motion).
-        if (target === event.currentTarget || target.classList.contains(styles.hole)) onDone();
+        // The loader's own fade (not a child's transition).
+        if (event.target === event.currentTarget) onDone();
       }}
     >
       <svg className={styles.canvas} aria-hidden="true">
@@ -108,20 +107,11 @@ function Loader({ onDone }: LoaderProps) {
               yChannelSelector="G"
             />
           </filter>
-          {/* The exit: a hole with the same liquid edge, opening from the center. */}
-          <mask id="loader-hole" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
-            <rect width="100%" height="100%" fill="white" />
-            <g filter="url(#loader-liquid)">
-              <circle className={styles.hole} cx="50%" cy="50%" r={BASE_R} fill="black" />
-            </g>
-          </mask>
         </defs>
-        <g mask="url(#loader-hole)">
-          <g filter="url(#loader-liquid)">
-            {/* Darker rim, like the edge of a wine stain, then the stain itself on top. */}
-            <circle className={`${styles.stain} ${styles.rim}`} cx="50%" cy="50%" r={BASE_R} />
-            <circle className={`${styles.stain} ${styles.body}`} cx="50%" cy="50%" r={BASE_R} />
-          </g>
+        <g filter="url(#loader-liquid)">
+          {/* Darker rim, like the edge of a wine stain, then the stain itself on top. */}
+          <circle className={`${styles.stain} ${styles.rim}`} cx="50%" cy="50%" r={BASE_R} />
+          <circle className={`${styles.stain} ${styles.body}`} cx="50%" cy="50%" r={BASE_R} />
         </g>
       </svg>
 
