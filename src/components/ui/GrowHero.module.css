@@ -53,10 +53,13 @@
   border-radius: calc(4px * (1 - var(--g)));
 }
 
+/* Phones: no pin (GrowHero uses the 'pass' progress). The photo sits close under the title in a
+   box already as tall as the grown photo (no jump), and grows to full width by the time it
+   reaches the middle of the screen. */
 @media (max-width: 760px) {
   .hero {
-    min-height: 60svh;
-    padding-inline: 20px;
+    min-height: 0;
+    padding: calc(var(--nav-h-top) + 40px) 20px 28px;
   }
 
   .title {
@@ -64,10 +67,17 @@
   }
 
   .grow {
-    height: 170svh;
+    height: auto;
+  }
+
+  .sticky {
+    position: static;
+    height: 50vw;
+    padding-top: 0;
   }
 
   .frame {
-    --start-w: min(78vw, 110svh);
+    --start-w: 78vw;
+    --end-h: 50vw;
   }
 }

@@ -133,7 +133,11 @@
   }
 
   .pair {
-    font-size: 80px;
+    font-size: min(96px, 25vw);
+  }
+
+  .text {
+    font-size: 21px;
   }
 
   .band {

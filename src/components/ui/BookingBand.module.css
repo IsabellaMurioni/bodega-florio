@@ -248,7 +248,8 @@
   }
 }
 
-/* Mobile: cells stacked, icon at the left and the text beside it. */
+/* Mobile: cells stacked, each one a centered column: icon on top, then the name, then its info
+   and buttons (isa, 09/12/2026). */
 @media (max-width: 760px) {
   .channels {
     grid-template-columns: 1fr;
@@ -260,46 +261,32 @@
   }
 
   .channelLink {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-rows: auto auto auto;
-    column-gap: 16px;
-    row-gap: 4px;
-    justify-items: start;
-    align-items: center;
-    padding: 20px 4px;
-    text-align: left;
+    gap: 10px;
+    padding: 36px 8px 32px;
   }
 
   .channelIcon {
-    grid-row: 1 / 4;
-    align-self: start;
-    width: 52px;
-    height: 52px;
-    margin: 0;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 2px;
   }
 
   .channelWord {
-    align-self: end;
     font-size: 32px;
   }
 
   .channelBody,
   .channelActions {
-    grid-column: 2;
-    align-self: start;
-    justify-items: start;
+    justify-items: center;
     gap: 6px;
   }
 
   .channelActions {
-    margin-top: 0;
+    margin-top: 4px;
   }
 
   /* No hover on touch: the arrow stays visible as the tap cue. */
   .channelArrow {
-    grid-column: 3;
-    grid-row: 1 / 4;
     opacity: 1;
     transform: none;
   }

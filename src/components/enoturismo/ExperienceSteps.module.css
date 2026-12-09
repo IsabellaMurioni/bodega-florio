@@ -95,6 +95,40 @@
 }
 
 /* Mobile: Embla carousel, about one and a half cards visible. */
+/* Swipe cue under the carousel; phones only. */
+.arrows {
+  display: none;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0 0 3px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-bordeaux);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-ui) var(--ease-ui),
+    color var(--dur-ui) var(--ease-ui),
+    opacity var(--dur-ui) var(--ease-ui);
+}
+
+.arrow:not(:disabled):active {
+  background-color: var(--color-bordeaux);
+  color: var(--color-white);
+}
+
+.arrow:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
 @media (max-width: 760px) {
   .section {
     gap: 40px;
@@ -113,6 +147,13 @@
     display: flex;
     gap: 0;
     touch-action: pan-y pinch-zoom;
+  }
+
+  .arrows {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: -16px;
   }
 
   .slide {

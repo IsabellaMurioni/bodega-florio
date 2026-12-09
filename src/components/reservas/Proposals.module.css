@@ -172,6 +172,22 @@
     order: 0;
   }
 
+  /* Zigzag: even rows (02, 04) push their text to the right (isa, 09/12/2026). */
+  .row:nth-child(even) .body,
+  .row:nth-child(even) .details {
+    justify-items: end;
+    text-align: right;
+  }
+
+  .row:nth-child(even) .details {
+    justify-self: end;
+  }
+
+  .row:nth-child(even) .includes {
+    padding-left: 0;
+    list-style-position: inside;
+  }
+
   .summary {
     font-size: 17px;
   }

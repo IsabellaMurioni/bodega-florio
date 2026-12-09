@@ -17,11 +17,16 @@ interface GrowHeroProps {
 /**
  * White page hero (Enoturismo): giant centered title, then a photo that starts as a
  * centered rectangle and grows to full width while its pinned section scrolls (--p from
- * useScrollProgress). The placeholder can later take a wide photo or a video.
+ * useScrollProgress). On phones there is no pin: the photo sits right under the title and grows
+ * to full width as it scrolls to the middle of the screen. The placeholder can later take a
+ * wide photo or a video.
  */
+// Phones skip the long pin: the photo grows while it scrolls through (isa, 09/12/2026).
+const isPhone = typeof window !== 'undefined' && window.matchMedia('(max-width: 760px)').matches;
+
 function GrowHero({ eyebrow, title, photoLabel, src }: GrowHeroProps) {
   const growRef = useRef<HTMLDivElement>(null);
-  useScrollProgress(growRef, 'pin');
+  useScrollProgress(growRef, isPhone ? 'pass' : 'pin');
 
   return (
     <>

@@ -44,6 +44,17 @@
 }
 
 @media (max-width: 760px) {
+  /* Bordeaux breathing room between the buttons and the footer (isa, 09/12/2026); the block
+     may grow past one screen instead of squeezing the buttons against the footer. */
+  .top {
+    padding-bottom: 64px;
+  }
+
+  .fit {
+    height: auto;
+    min-height: calc(100svh - var(--header-height));
+  }
+
   .ghost {
     top: 32%;
     white-space: normal;

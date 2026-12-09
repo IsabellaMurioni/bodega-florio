@@ -236,9 +236,30 @@
 }
 
 @media (max-width: 760px) {
-  /* Icons only: the cart sits next to the burger. */
+  /* Icons only: burger on the left, logo centered, cart on the right. The side groups dissolve
+     so their items sit straight in the bar's three columns. */
+  .left,
   .right {
-    gap: 14px;
+    display: contents;
+  }
+
+  .burger {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    margin-right: 0;
+    margin-left: -10px;
+  }
+
+  .logo {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .cart {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
   }
 
   .desktopOnly {

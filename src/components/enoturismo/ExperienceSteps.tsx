@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useState } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder';
 import Reveal from '@/components/ui/Reveal';
@@ -24,11 +25,28 @@ const reduceMotion =
  * video. Swipeable carousel on mobile, 4 columns on desktop. The proposals list follows it.
  */
 function ExperienceSteps() {
-  const [emblaRef] = useEmblaCarousel({
+  const [emblaRef, emblaApi] = useEmblaCarousel({
     align: 'start',
     containScroll: 'trimSnaps',
     breakpoints: { '(min-width: 761px)': { active: false } },
   });
+
+  // Arrows under the carousel (phones): dimmed at the first and last card.
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
+  const syncArrows = useCallback(() => {
+    if (!emblaApi) return;
+    setCanPrev(emblaApi.canScrollPrev());
+    setCanNext(emblaApi.canScrollNext());
+  }, [emblaApi]);
+  useEffect(() => {
+    if (!emblaApi) return;
+    syncArrows();
+    emblaApi.on('select', syncArrows).on('reInit', syncArrows);
+    return () => {
+      emblaApi.off('select', syncArrows).off('reInit', syncArrows);
+    };
+  }, [emblaApi, syncArrows]);
 
   return (
     <section className={styles.section} aria-labelledby="experiencia-title">
@@ -65,6 +83,26 @@ function ExperienceSteps() {
             </li>
           ))}
         </ol>
+      </div>
+      <div className={styles.arrows}>
+        <button
+          type="button"
+          className={styles.arrow}
+          aria-label="Experiencia anterior"
+          disabled={!canPrev}
+          onClick={() => emblaApi?.scrollPrev()}
+        >
+          ‹
+        </button>
+        <button
+          type="button"
+          className={styles.arrow}
+          aria-label="Experiencia siguiente"
+          disabled={!canNext}
+          onClick={() => emblaApi?.scrollNext()}
+        >
+          ›
+        </button>
       </div>
     </section>
   );
