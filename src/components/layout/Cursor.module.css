@@ -56,29 +56,31 @@
   background-color: var(--cursor-color);
 }
 
-/* Warm, diffuse light trailing the dot, like a candle: very faint on white, soft gold on dark. */
+/* Diffuse light trailing the dot: soft wine pink on light backgrounds, soft gold on dark. */
 .glowShape {
   width: 170px;
   height: 170px;
   background: radial-gradient(
     circle,
-    rgb(221 185 114 / var(--glow-alpha)) 0%,
-    rgb(221 185 114 / calc(var(--glow-alpha) * 0.4)) 35%,
+    rgb(var(--glow-rgb) / var(--glow-alpha)) 0%,
+    rgb(var(--glow-rgb) / calc(var(--glow-alpha) * 0.4)) 35%,
     transparent 70%
   );
   mix-blend-mode: var(--glow-blend);
 }
 
-/* Bordeaux dot and a faint warm glow on light backgrounds; white dot and a stronger gold glow
-   on dark ones. */
+/* Bordeaux dot with a pink glow on light backgrounds; white dot with a gold glow on dark ones. */
 :global(html) {
   --cursor-color: var(--color-bordeaux);
-  --glow-alpha: 0.12;
+  /* Soft wine pink around the bordeaux dot (isa, 09/12/2026). */
+  --glow-rgb: 196 92 120;
+  --glow-alpha: 0.16;
   --glow-blend: multiply;
 }
 
 :global(html)[data-cursor-tone='light'] {
   --cursor-color: var(--color-white);
+  --glow-rgb: 221 185 114;
   --glow-alpha: 0.18;
   --glow-blend: screen;
 }
@@ -94,7 +96,7 @@
 }
 
 :global(html)[data-cursor-state='link'] {
-  --glow-alpha: 0.18;
+  --glow-alpha: 0.24;
 }
 
 :global(html)[data-cursor-state='link'][data-cursor-tone='light'] {
