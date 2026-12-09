@@ -1,140 +1,152 @@
-/* Wine level, 0 (empty) to 1 (full); registered so it can transition. */
-@property --fill {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 0;
-}
-
+/* Stages: drop -> spread (while the page loads) -> full -> leaving. --s is the stain's size
+   (1 = past every corner, via --cover from Loader.tsx); --h is the exit hole's. */
 .loader {
-  --fill: 0;
-  --wave-h: 48px;
+  --s: 0;
+  --h: 0;
   position: fixed;
   inset: 0;
   z-index: 300; /* above the nav (100) and the page curtain (200) */
+  display: grid;
+  place-items: center;
   background-color: var(--color-white);
 }
 
-/* Rises to about 70% while the page loads, then fills up once it is ready. */
-.rising {
-  --fill: 0.72;
-  transition: --fill 1.2s cubic-bezier(0.3, 0.6, 0.4, 1);
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
+.stain,
+.hole {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.stain {
+  transform: scale(calc(var(--s) * var(--cover)));
+  transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.rim {
+  fill: var(--color-bordeaux-dark);
+}
+
+/* The body trails the rim slightly, leaving a darker edge. */
+.body {
+  fill: var(--color-bordeaux);
+  transform: scale(calc(var(--s) * var(--cover) * 0.96));
+}
+
+.hole {
+  transform: scale(calc(var(--h) * var(--cover)));
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Soaks in to about 55% of the screen while the page loads... */
+.spread {
+  --s: 0.55;
+}
+
+/* ...then covers it all once the page is ready. */
 .full {
-  --fill: 1;
-  transition: --fill 0.5s var(--ease-ui);
+  --s: 1;
 }
 
-/* The whole wine layer slides up and away, its wavy edge last. */
+.full .stain {
+  transition-duration: 0.5s;
+}
+
+/* The page shows through a hole that opens from the center. */
 .leaving {
-  --fill: 1;
+  --s: 1;
+  --h: 1;
+  background-color: transparent;
   pointer-events: none;
-  transform: translateY(calc(-100% - var(--wave-h)));
-  transition: transform 0.9s var(--ease-curtain);
 }
 
-/* The Florio mark, tinted through a mask so one image gives both colors. */
-.mark {
+/* The droplet: a teardrop that falls to the center and splashes into the stain. */
+.droplet {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 56px;
-  height: 56px;
-  margin: -28px 0 0 -28px;
-  mask: var(--mark) center / contain no-repeat;
-}
-
-.markBordeaux {
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50% 0 50% 50%;
   background-color: var(--color-bordeaux);
+  opacity: 0;
+  animation: fall 0.45s cubic-bezier(0.55, 0, 1, 0.45) forwards;
 }
 
-.markWhite {
-  background-color: var(--color-white);
-}
+@keyframes fall {
+  0% {
+    opacity: 1;
+    transform: translateY(-55vh) rotate(-45deg) scale(0.8, 1.2);
+  }
 
-/* The wine body, clipped to its level; the white mark inside never moves. */
-.wine {
-  position: absolute;
-  inset: 0;
-  background-color: var(--color-bordeaux);
-  clip-path: inset(calc((1 - var(--fill)) * 100%) 0 0 0);
-}
+  92% {
+    opacity: 1;
+    transform: translateY(0) rotate(-45deg) scale(0.8, 1.2);
+  }
 
-/* The surface rides on the level, just above the body. */
-.surface {
-  position: absolute;
-  top: calc((1 - var(--fill)) * 100%);
-  left: 0;
-  width: 100%;
-  height: var(--wave-h);
-  overflow: hidden;
-  transform: translateY(calc(1px - var(--wave-h)));
-}
-
-/* Hangs below the layer, upside down, for the exit. */
-.tail {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 100%;
-  height: var(--wave-h);
-  overflow: hidden;
-  transform: translateY(-1px) scaleY(-1);
-}
-
-/* Two periods wide, drifting by one period in a loop. */
-.wave {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 200%;
-  height: 100%;
-  animation: drift 2.4s linear infinite;
-}
-
-.waveFront {
-  fill: var(--color-bordeaux);
-}
-
-/* A darker, slower wave behind, a little higher and drifting the other way, for depth. */
-.waveBack {
-  bottom: 10px;
-  fill: var(--color-bordeaux-dark);
-  animation-duration: 3.6s;
-  animation-direction: reverse;
-}
-
-@keyframes drift {
-  to {
-    transform: translateX(-50%);
+  100% {
+    opacity: 0;
+    transform: translateY(0) rotate(-45deg) scale(1.6, 0.6);
   }
 }
 
-/* Reduced motion: bordeaux screen with the white mark, then a short fade. */
+/* The mark, large and white, comes up once the stain has passed under it. */
+.mark {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 0.6s var(--ease-ui) 0.35s,
+    transform 0.8s var(--ease-ui) 0.35s;
+}
+
+.spread .mark,
+.full .mark {
+  opacity: 1;
+  transform: none;
+}
+
+.leaving .mark {
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-ui);
+}
+
+@media (max-width: 760px) {
+  .mark {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+/* Reduced motion: bordeaux screen with the mark, then a short fade. */
 @media (prefers-reduced-motion: reduce) {
-  .loader,
-  .rising,
-  .full {
-    transition: none;
+  .loader {
+    background-color: var(--color-bordeaux);
   }
 
-  .wine {
-    clip-path: none;
-  }
-
-  .surface,
-  .tail,
-  .markBordeaux {
+  .canvas,
+  .droplet {
     display: none;
   }
 
-  .wave {
-    animation: none;
+  .mark {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
   .leaving {
+    background-color: var(--color-bordeaux);
     opacity: 0;
-    transform: none;
     transition: opacity 0.2s var(--ease-ui);
   }
 }

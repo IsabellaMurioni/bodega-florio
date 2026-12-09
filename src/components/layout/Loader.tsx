@@ -2,10 +2,13 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import markWhite from '@/assets/brand/mark-white.png';
 import styles from './Loader.module.css';
 
+const DROP_MS = 450;
 const MIN_MS = 1200;
 const MAX_MS = 4000;
-/** How long the last stretch of the fill takes once the page is ready (matches the CSS). */
+/** How long the stain takes to finish covering once the page is ready (matches the CSS). */
 const FILL_END_MS = 500;
+/** Radius the stain circle is drawn at; CSS scales it up to cover the screen. */
+const BASE_R = 10;
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
@@ -16,38 +19,35 @@ const pageLoaded = () =>
         window.addEventListener('load', () => resolve(), { once: true }),
       );
 
-type Stage = 'empty' | 'rising' | 'full' | 'leaving';
+/** Scale that makes the stain reach past every corner, with room for its rippling edge. */
+const coverScale = () => (Math.hypot(window.innerWidth, window.innerHeight) / 2 + 120) / BASE_R;
+
+type Stage = 'drop' | 'spread' | 'full' | 'leaving';
 
 interface LoaderProps {
   /** Called when the loader has fully left the screen. */
   onDone: () => void;
 }
 
-/** One period of the wine's surface, drawn twice side by side so it can drift in a loop. */
-function Wave({ className }: { className: string }) {
-  return (
-    <svg className={className} viewBox="0 0 2880 48" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 24 Q360 4 720 24 T1440 24 T2160 24 T2880 24 V48 H0 Z" />
-    </svg>
-  );
-}
-
 /**
- * First-load intro, "a glass filling with wine": a white screen with the Florio mark in
- * bordeaux; bordeaux wine with a moving wavy surface rises from the bottom, turning the mark
- * white where it covers it; once the fonts and the page are ready (at least 1.2s, at most 4s)
- * it fills up and the whole wine layer slides up and away, its wavy edge last, revealing the
- * page. Reduced motion: bordeaux screen with the white mark and a short fade (see the CSS).
+ * First-load intro, "a drop of wine": on a white screen a single drop of wine falls to the
+ * center and spreads like wine soaking into paper, an organic, rippling stain (SVG turbulence
+ * displacement) with a darker rim, until the whole screen is bordeaux and the Florio mark shows
+ * large in white. Once the fonts and the page are ready (at least 1.2s, at most 4s) the page is
+ * revealed through a hole that opens from the center with the same liquid edge.
+ * Reduced motion: bordeaux screen with the mark and a short fade (see the CSS).
  * Layout mounts it once, so in-app navigation never shows it again.
  */
 function Loader({ onDone }: LoaderProps) {
-  const [stage, setStage] = useState<Stage>('empty');
+  const [stage, setStage] = useState<Stage>('drop');
+  const [cover] = useState(coverScale);
 
   useEffect(() => {
     let cancelled = false;
-    // Start rising on the next frame so the transition runs from empty.
-    const raf = requestAnimationFrame(() => setStage('rising'));
-    const ready = Promise.all([document.fonts.ready, pageLoaded(), wait(MIN_MS)]);
+    const landed = wait(DROP_MS).then(() => {
+      if (!cancelled) setStage('spread');
+    });
+    const ready = Promise.all([document.fonts.ready, pageLoaded(), wait(MIN_MS), landed]);
     Promise.race([ready, wait(MAX_MS)])
       .then(() => {
         if (cancelled) return;
@@ -59,7 +59,6 @@ function Loader({ onDone }: LoaderProps) {
       });
     return () => {
       cancelled = true;
-      cancelAnimationFrame(raf);
     };
   }, []);
 
@@ -70,36 +69,64 @@ function Loader({ onDone }: LoaderProps) {
     return () => clearTimeout(id);
   }, [stage, onDone]);
 
-  const mark = { '--mark': `url(${markWhite})` } as CSSProperties;
-
   return (
     <div
       className={`${styles.loader} ${styles[stage]}`}
+      style={{ '--cover': cover } as CSSProperties}
       role="status"
       aria-label="Cargando Bodega Florio"
       onTransitionEnd={(event) => {
-        if (stage === 'leaving' && event.target === event.currentTarget) onDone();
+        if (stage !== 'leaving') return;
+        const target = event.target as Element;
+        // The hole finishing (motion), or the loader's own fade (reduced motion).
+        if (target === event.currentTarget || target.classList.contains(styles.hole)) onDone();
       }}
     >
-      {/* The empty glass: the mark in bordeaux on white. */}
-      <span className={`${styles.mark} ${styles.markBordeaux}`} style={mark} />
+      <svg className={styles.canvas} aria-hidden="true">
+        <defs>
+          {/* Liquid edge: slowly shifting noise pushes the circle's outline around. */}
+          <filter
+            id="loader-liquid"
+            filterUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="100%"
+            height="100%"
+          >
+            <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" seed="7">
+              <animate
+                attributeName="baseFrequency"
+                dur="3.2s"
+                values="0.009;0.013;0.009"
+                repeatCount="indefinite"
+              />
+            </feTurbulence>
+            <feDisplacementMap
+              in="SourceGraphic"
+              scale="70"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+          {/* The exit: a hole with the same liquid edge, opening from the center. */}
+          <mask id="loader-hole" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+            <rect width="100%" height="100%" fill="white" />
+            <g filter="url(#loader-liquid)">
+              <circle className={styles.hole} cx="50%" cy="50%" r={BASE_R} fill="black" />
+            </g>
+          </mask>
+        </defs>
+        <g mask="url(#loader-hole)">
+          <g filter="url(#loader-liquid)">
+            {/* Darker rim, like the edge of a wine stain, then the stain itself on top. */}
+            <circle className={`${styles.stain} ${styles.rim}`} cx="50%" cy="50%" r={BASE_R} />
+            <circle className={`${styles.stain} ${styles.body}`} cx="50%" cy="50%" r={BASE_R} />
+          </g>
+        </g>
+      </svg>
 
-      {/* The wine: clipped to its level, with the white mark inside so it shows only where
-          the wine covers it. */}
-      <div className={styles.wine}>
-        <span className={`${styles.mark} ${styles.markWhite}`} style={mark} />
-      </div>
-
-      {/* Its surface, riding on the level. */}
-      <div className={styles.surface} aria-hidden="true">
-        <Wave className={`${styles.wave} ${styles.waveBack}`} />
-        <Wave className={`${styles.wave} ${styles.waveFront}`} />
-      </div>
-
-      {/* The same surface hanging under the layer as it leaves upwards. */}
-      <div className={styles.tail} aria-hidden="true">
-        <Wave className={`${styles.wave} ${styles.waveFront}`} />
-      </div>
+      <span className={styles.droplet} aria-hidden="true" />
+      <img src={markWhite} alt="" width={120} height={120} className={styles.mark} />
     </div>
   );
 }
