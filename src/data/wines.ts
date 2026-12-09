@@ -146,7 +146,7 @@ export const wines: Wine[] = [
   },
   {
     id: 'gamba-di-pernice-rosado',
-    name: 'Gamba di Pernice Rosado',
+    name: 'Gamba di Pernice Rosato',
     category: 'espumante',
     description:
       'Un corte de Pedro Giménez y Syrah, edulcorado con mosto concentrado y carbonatado en frío. Refrescante y con notas dulces marcadas — ideal bien frío, como aperitivo o para una ocasión especial.',
@@ -164,7 +164,7 @@ export const wines: Wine[] = [
   },
   {
     id: 'gamba-di-pernice-tinto',
-    name: 'Gamba di Pernice Tinto',
+    name: 'Gamba di Pernice Rosso',
     category: 'espumante',
     description:
       'De uva Bonarda, con un color intenso y sabor a fruta roja fresca. Las burbujas combinadas con el azúcar natural del mosto logran un equilibrio entre dulzor y acidez. Acompaña pastas, carne de ternera y tablas de quesos.',
@@ -181,7 +181,7 @@ export const wines: Wine[] = [
   },
   {
     id: 'extra-brut',
-    name: 'Extra Brut',
+    name: 'Espumante Extra Brut',
     category: 'espumante',
     description:
       'Elaborado con uva Chenin, de color amarillo con reflejos dorados y aromas a fruta seca. Se sirve frío, junto a pescados, mariscos, quesos y fiambres.',

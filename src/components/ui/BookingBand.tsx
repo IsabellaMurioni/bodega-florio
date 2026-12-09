@@ -2,6 +2,8 @@ import type { CSSProperties } from 'react';
 import RevealText from '@/components/ui/RevealText';
 import ClockIcon from '@/components/ui/icons/ClockIcon';
 import GlobeIcon from '@/components/ui/icons/GlobeIcon';
+import LandlinePhoneIcon from '@/components/ui/icons/LandlinePhoneIcon';
+import MailIcon from '@/components/ui/icons/MailIcon';
 import PhoneIcon from '@/components/ui/icons/PhoneIcon';
 import PinIcon from '@/components/ui/icons/PinIcon';
 import ShopIcon from '@/components/ui/icons/ShopIcon';
@@ -35,12 +37,19 @@ function BookingBand({ id, title, titleFit, channels }: BookingBandProps) {
 
 const CHANNEL_ICONS = {
   phone: PhoneIcon,
+  landline: LandlinePhoneIcon,
   whatsapp: WhatsAppIcon,
   online: GlobeIcon,
   clock: ClockIcon,
   shop: ShopIcon,
   pin: PinIcon,
   social: SocialIcon,
+};
+
+const ACTION_ICONS = {
+  whatsapp: WhatsAppIcon,
+  instagram: SocialIcon,
+  mail: MailIcon,
 };
 
 const newTab = (external?: boolean) => external && { target: '_blank', rel: 'noopener' };
@@ -93,16 +102,33 @@ export function ChannelList({ channels }: { channels: BookingChannel[] }) {
                   stack ? `${styles.channelActions} ${styles.stack}` : styles.channelActions
                 }
               >
-                {actions.map((action) => (
-                  <a
-                    key={action.href}
-                    href={action.href}
-                    className={action.pill ? styles.channelPill : styles.channelAction}
-                    {...newTab(action.external)}
-                  >
-                    {action.label}
-                  </a>
-                ))}
+                {actions.map((action) => {
+                  if (action.icon) {
+                    const ActionIcon = ACTION_ICONS[action.icon];
+                    return (
+                      <a
+                        key={action.href}
+                        href={action.href}
+                        className={styles.channelIconButton}
+                        aria-label={action.label}
+                        title={action.label}
+                        {...newTab(action.external)}
+                      >
+                        <ActionIcon size={22} />
+                      </a>
+                    );
+                  }
+                  return (
+                    <a
+                      key={action.href}
+                      href={action.href}
+                      className={action.pill ? styles.channelPill : styles.channelAction}
+                      {...newTab(action.external)}
+                    >
+                      {action.label}
+                    </a>
+                  );
+                })}
               </span>
             )}
             {href && (

@@ -53,25 +53,21 @@
   transform: scale(var(--t));
 }
 
-.photo img {
+.photo img,
+.photo video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-/* Small cue between the block and the proposals. */
+/* Thin line between the block and the proposals. */
 .cue {
   display: grid;
   justify-items: center;
-  gap: 16px;
   padding: 0 var(--space-sm) var(--space-sm);
   background-color: var(--color-white);
   color: var(--color-bordeaux);
-  font-size: var(--label-size);
-  font-weight: var(--ui-weight);
-  letter-spacing: var(--label-tracking);
-  text-transform: uppercase;
 }
 
 .line {
@@ -80,7 +76,19 @@
   background-color: currentColor;
 }
 
+.still {
+  display: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .motion {
+    display: none !important;
+  }
+
+  .still {
+    display: block !important;
+  }
+
   .pin {
     height: auto;
   }

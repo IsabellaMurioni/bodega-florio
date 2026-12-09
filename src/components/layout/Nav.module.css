@@ -1,6 +1,5 @@
 /* R2 header. Top state: transparent over the hero, white. Scrolled (html[data-nav='compact']):
-   solid bordeaux bar, white text and logo (isa, 03/12/2026: no white bars). Fixed so its height
-   change never shifts the page. */
+   white bar with a thin rule, bordeaux. Fixed so its height change never shifts the page. */
 .header {
   --nav-fg: var(--color-white);
   --color-focus: var(--color-gold);
@@ -19,10 +18,10 @@
 }
 
 :root[data-nav='compact'] .header {
-  --nav-fg: var(--color-white);
-  --color-focus: var(--color-gold);
-  background-color: var(--color-bordeaux);
-  border-bottom-color: transparent;
+  --nav-fg: var(--color-bordeaux);
+  --color-focus: var(--color-bordeaux);
+  background-color: var(--color-white);
+  border-bottom-color: var(--color-rule);
 }
 
 /* Bordeaux pages (/vinos): the bar blends into the red page, white text and logo in both states.
@@ -48,10 +47,18 @@
   opacity: 0;
 }
 
-/* Light pages (/enoturismo, /restaurante): white hero, so the top state is already the solid
-   bordeaux bar instead of a transparent one. */
+/* Light pages (/enoturismo, /restaurante): white hero, so the transparent top state uses bordeaux text and logo. */
 .header.light {
-  background-color: var(--color-bordeaux);
+  --nav-fg: var(--color-bordeaux);
+  --color-focus: var(--color-bordeaux);
+}
+
+.light .logoWhite {
+  opacity: 0;
+}
+
+.light .logoBordeaux {
+  opacity: 1;
 }
 
 .bar {
@@ -104,7 +111,13 @@
   opacity: 0;
 }
 
-/* The bar is bordeaux in every state, so the white logo always shows. */
+:root[data-nav='compact'] .logoWhite {
+  opacity: 0;
+}
+
+:root[data-nav='compact'] .logoBordeaux {
+  opacity: 1;
+}
 
 .link {
   display: inline-flex;
@@ -124,13 +137,54 @@
   transition: opacity 0.1s var(--ease-ui);
 }
 
-.link:hover {
-  color: inherit;
-  opacity: 0.65;
+/* Underline that draws in from the left: full on the current page (also on arrival), a lighter
+   preview on hover. Follows the link color, so bordeaux on the white bar, white on red. */
+.link {
+  position: relative;
 }
 
-.active {
+.link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.45;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-curtain);
+}
+
+.link:hover {
+  color: inherit;
+}
+
+.link:hover::after {
+  transform: scaleX(1);
+}
+
+.active::after {
   opacity: 1;
+  animation: draw-line 0.6s var(--ease-curtain) both;
+  transform: scaleX(1);
+}
+
+@keyframes draw-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link::after {
+    transition: none;
+  }
+
+  .active::after {
+    animation: none;
+  }
 }
 
 .cart {

@@ -24,6 +24,8 @@ export interface BookingAction {
   href: string;
   external?: boolean;
   pill?: boolean;
+  /** Shows a round icon button instead of text; `label` becomes its accessible name. */
+  icon?: 'whatsapp' | 'instagram' | 'mail';
 }
 
 /**
@@ -32,7 +34,7 @@ export interface BookingAction {
  */
 export interface BookingChannel {
   label: string;
-  icon: 'phone' | 'whatsapp' | 'online' | 'clock' | 'shop' | 'pin' | 'social';
+  icon: 'phone' | 'landline' | 'whatsapp' | 'online' | 'clock' | 'shop' | 'pin' | 'social';
   /** Small status pill under the label, e.g. "Abierto ahora" (`on` lights its dot). */
   badge?: { label: string; on: boolean };
   /** Small line under the label, e.g. the phone number. */
@@ -41,8 +43,9 @@ export interface BookingChannel {
   lines?: string[];
   actions?: BookingAction[];
   /**
-   * Stacks the actions right under the label as one column with an even gap (no 44px link
-   * boxes, not pinned to the cell's bottom). Used by the Home vinoteca's Contacto cell.
+   * Puts the actions right under the label instead of pinned to the cell's bottom (a column
+   * of text links, or one row when they are icon buttons). Used by the Home vinoteca's
+   * Contacto cell.
    */
   stack?: boolean;
   href?: string;
@@ -60,12 +63,20 @@ export interface BookingBandContent {
 }
 
 /** One piece of the Reservas "Sobremesa" sentence: words, or a small inline photo. */
-export type SobremesaPart = string | { photo: string; src?: string };
+/** Text, or a small inline pill: a looping muted `video` (with its `poster`) or a photo `src`. */
+export type SobremesaPart =
+  | string
+  | {
+      photo: string;
+      src?: string;
+      video?: string;
+      poster?: string;
+      /** CSS object-position for the clip, e.g. 'center 65%' (default centered). */
+      position?: string;
+    };
 
 export interface Sobremesa {
   eyebrow: string;
   /** The sentence in order; text parts are split into words for the scroll fill. */
   parts: SobremesaPart[];
-  /** Small cue under the block, pointing to the proposals. */
-  cue: string;
 }

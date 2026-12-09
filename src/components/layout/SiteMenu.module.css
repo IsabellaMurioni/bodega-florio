@@ -169,8 +169,9 @@
   width: 0;
   height: 0.83em;
   margin-inline: 0;
-  border-radius: var(--radius-btn);
+  border-radius: 0.12em;
   background-size: cover;
+  background-position: center;
   transition:
     width var(--dur-ui) var(--ease-curtain),
     margin var(--dur-ui) var(--ease-curtain);

@@ -2,20 +2,30 @@ import { contactReasons } from '@/data/contact';
 import { WINEOBS_URL } from '@/services/links';
 import { buildWhatsAppUrl } from '@/services/whatsapp';
 import type { BookingBandContent, Proposal, Sobremesa } from '@/types';
+import mesaPoster from '@/assets/images/restaurante/1-poster.webp';
+import mesaVideo from '@/assets/images/restaurante/1.mp4';
+import vinoPoster from '@/assets/images/restaurante/2-poster.webp';
+import vinoVideo from '@/assets/images/restaurante/2.mp4';
+import tardePoster from '@/assets/images/restaurante/3-poster.webp';
+import tardeVideo from '@/assets/images/restaurante/3.mp4';
 
-/** Reservas intro: a large sentence with three small inline photos, filled in on scroll. */
+/** Reservas intro: a large sentence with three small inline looping videos, filled in on scroll. */
 export const reservasSobremesa: Sobremesa = {
   eyebrow: 'Restaurante Florio',
   parts: [
     'Una mesa larga,',
-    { photo: 'Mesa larga puesta entre los viñedos' },
+    { photo: 'Mesa larga puesta entre los viñedos', video: mesaVideo, poster: mesaPoster },
     'un vino de la casa',
-    { photo: 'Copa de vino Florio' },
+    { photo: 'Copa de vino Florio', video: vinoVideo, poster: vinoPoster, position: 'center 58%' },
     'y una tarde',
-    { photo: 'Atardecer sobre los viñedos' },
+    {
+      photo: 'Atardecer sobre los viñedos',
+      video: tardeVideo,
+      poster: tardePoster,
+      position: 'center 35%',
+    },
     'que no termina.',
   ],
-  cue: 'Nuestras propuestas',
 };
 
 /** Restaurant phone, shown as written locally and dialled in international format. */

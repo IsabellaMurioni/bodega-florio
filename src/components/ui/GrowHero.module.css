@@ -31,14 +31,20 @@
   display: grid;
   place-items: center;
   height: 100svh;
+  padding-top: var(--nav-h-compact); /* the white bar sits over the top: keep the photo below it */
   overflow: hidden;
 }
 
-/* --p goes 0 -> 1 over the first half of the pin, then the full-bleed photo holds. */
+/* --p goes 0 -> 1 over the first half of the pin, then the grown photo holds. It starts as a
+   2:1 rectangle and ends full width: 2:1 when that fits below the nav, otherwise as tall as the
+   space below the nav, with the photo (2:1) covering it, so a slightly wider screen trims a bit
+   of sky and ground but never shows white at the sides (isa, 09/12/2026). */
 .frame {
   --g: min(1, calc(var(--p, 0) * 2));
-  width: calc(56% + 44% * var(--g));
-  height: calc(62% + 38% * var(--g));
+  --start-w: min(56vw, 110svh);
+  --end-h: min(50vw, 100svh - var(--nav-h-compact));
+  width: calc(var(--start-w) + (100vw - var(--start-w)) * var(--g));
+  height: calc(var(--start-w) / 2 + (var(--end-h) - var(--start-w) / 2) * var(--g));
 }
 
 .photo {
@@ -62,7 +68,6 @@
   }
 
   .frame {
-    width: calc(78% + 22% * var(--g));
-    height: calc(52% + 48% * var(--g));
+    --start-w: min(78vw, 110svh);
   }
 }

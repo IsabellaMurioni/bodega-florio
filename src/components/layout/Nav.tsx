@@ -9,9 +9,11 @@ import { TIENDA_URL } from '@/services/links';
 import SiteMenu, { MENU_ID } from './SiteMenu';
 import styles from './Nav.module.css';
 
-/** Left side of the bar; Vinos and Tienda sit on the right. */
+/** Left side of the bar; Contacto, Tienda and the burger sit on the right. */
 const pageLinks = [
+  { to: '/', label: 'Inicio' },
   { to: '/enoturismo', label: 'Enoturismo' },
+  { to: '/vinos', label: 'Vinos' },
   { to: '/restaurante', label: 'Restaurante' },
 ];
 
@@ -118,6 +120,7 @@ function Nav() {
             <NavLink
               key={to}
               to={to}
+              end={to === '/'}
               className={(state) => `${linkClass(state)} ${styles.reveal} ${styles.desktopOnly}`}
               style={{ '--i': i } as CSSProperties}
             >
@@ -133,18 +136,18 @@ function Nav() {
 
         <div className={styles.right}>
           <NavLink
-            to="/vinos"
+            to="/contacto"
             className={(state) => `${linkClass(state)} ${styles.reveal} ${styles.desktopOnly}`}
-            style={{ '--i': 2 } as CSSProperties}
+            style={{ '--i': 4 } as CSSProperties}
           >
-            Vinos
+            Contacto
           </NavLink>
           <a
             href={TIENDA_URL}
             target="_blank"
             rel="noopener"
             className={`${styles.link} ${styles.reveal} ${styles.desktopOnly}`}
-            style={{ '--i': 3 } as CSSProperties}
+            style={{ '--i': 5 } as CSSProperties}
           >
             Tienda <ArrowUpRight />
           </a>
@@ -161,7 +164,7 @@ function Nav() {
             ref={burgerRef}
             type="button"
             className={`${styles.burger} ${styles.reveal}`}
-            style={{ '--i': 4 } as CSSProperties}
+            style={{ '--i': 6 } as CSSProperties}
             aria-expanded={menuOpen}
             aria-controls={MENU_ID}
             aria-label="Abrir menú"

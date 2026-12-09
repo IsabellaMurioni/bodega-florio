@@ -149,6 +149,34 @@
   margin-top: 12px;
 }
 
+/* A row of icon buttons (Home vinoteca Contacto: WhatsApp, Instagram, email). */
+.channelActions.stack:has(.channelIconButton) {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* Round gold-outline icon button inside a cell; fills gold on hover. */
+.channelIconButton {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--color-gold);
+  border-radius: 50%;
+  color: inherit;
+  transition:
+    background-color var(--dur-ui) var(--ease-ui),
+    color var(--dur-ui) var(--ease-ui);
+}
+
+.channelIconButton:hover,
+.channelIconButton:focus-visible {
+  background-color: var(--color-gold);
+  color: var(--color-bordeaux-dark);
+}
+
 /* Small gold-outline pill inside a cell, e.g. WhatsApp. */
 .channelPill {
   display: inline-flex;

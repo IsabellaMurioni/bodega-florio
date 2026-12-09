@@ -4,7 +4,16 @@ import { useScrollProgress } from '@/hooks/useScrollProgress';
 import type { Sobremesa as SobremesaData } from '@/types';
 import styles from './Sobremesa.module.css';
 
-type Item = { kind: 'word'; text: string } | { kind: 'photo'; label: string; src?: string };
+type Item =
+  | { kind: 'word'; text: string }
+  | {
+      kind: 'photo';
+      label: string;
+      src?: string;
+      video?: string;
+      poster?: string;
+      position?: string;
+    };
 
 /** Flattens the sentence into words and photos, so each one gets its turn in the scroll fill. */
 function toItems(parts: SobremesaData['parts']): Item[] {
@@ -14,7 +23,16 @@ function toItems(parts: SobremesaData['parts']): Item[] {
           .split(/\s+/)
           .filter(Boolean)
           .map((text) => ({ kind: 'word', text }))
-      : [{ kind: 'photo', label: part.photo, src: part.src }],
+      : [
+          {
+            kind: 'photo',
+            label: part.photo,
+            src: part.src,
+            video: part.video,
+            poster: part.poster,
+            position: part.position,
+          },
+        ],
   );
 }
 
@@ -23,7 +41,7 @@ function toItems(parts: SobremesaData['parts']): Item[] {
  * The block stays pinned while you scroll; each word goes from light grey to bordeaux in order
  * and each photo grows in on its turn (--p from useScrollProgress). Reduced motion: all filled.
  */
-function Sobremesa({ eyebrow, parts, cue }: SobremesaData) {
+function Sobremesa({ eyebrow, parts }: SobremesaData) {
   const pinRef = useRef<HTMLElement>(null);
   useScrollProgress(pinRef, 'pin');
   const items = toItems(parts);
@@ -55,7 +73,33 @@ function Sobremesa({ eyebrow, parts, cue }: SobremesaData) {
                     aria-hidden="true"
                     title={item.label}
                   >
-                    {item.src && <img src={item.src} alt="" decoding="async" />}
+                    {item.video ? (
+                      <>
+                        {/* Looping muted clip; with reduced motion only the still poster shows. */}
+                        <video
+                          className={styles.motion}
+                          src={item.video}
+                          poster={item.poster}
+                          style={{ objectPosition: item.position }}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          preload="metadata"
+                        />
+                        {item.poster && (
+                          <img
+                            className={styles.still}
+                            src={item.poster}
+                            alt=""
+                            decoding="async"
+                            style={{ objectPosition: item.position }}
+                          />
+                        )}
+                      </>
+                    ) : (
+                      item.src && <img src={item.src} alt="" decoding="async" />
+                    )}
                   </span>
                 )}
               </Fragment>
@@ -63,10 +107,10 @@ function Sobremesa({ eyebrow, parts, cue }: SobremesaData) {
           </h1>
         </div>
       </section>
-      <p className={styles.cue}>
-        <span>{cue}</span>
-        <span className={styles.line} aria-hidden="true" />
-      </p>
+      {/* Thin line pointing down to the proposals. */}
+      <div className={styles.cue} aria-hidden="true">
+        <span className={styles.line} />
+      </div>
     </>
   );
 }

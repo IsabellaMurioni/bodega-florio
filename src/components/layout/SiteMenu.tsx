@@ -4,16 +4,20 @@ import logoWhite from '@/assets/brand/logo-white.png';
 import IconButton from '@/components/ui/IconButton';
 import { TIENDA_URL } from '@/services/links';
 import { lockScroll, unlockScroll } from '@/services/smoothScroll';
+import chipContacto from '@/assets/images/menu/contacto.webp';
+import chipEnoturismo from '@/assets/images/menu/enoturismo.webp';
+import chipRestaurante from '@/assets/images/menu/restaurante.webp';
+import chipVinos from '@/assets/images/menu/vinos.webp';
 import styles from './SiteMenu.module.css';
 
 export const MENU_ID = 'site-menu';
 
-/** Main items. `chip` is the provisional image shown inside the word on hover. */
+/** Main items. `chip` is the photo shown inside the word on hover (720 x 300 WebP, 2.4:1). */
 const items = [
-  { to: '/enoturismo', word: 'Enoturismo', chip: 'linear-gradient(150deg, #8a8f6a, #3f4a2c)' },
-  { to: '/vinos', word: 'Vinos', chip: 'linear-gradient(150deg, #7a2236, #2c0a12)' },
-  { to: '/restaurante', word: 'Restaurante', chip: 'linear-gradient(150deg, #c9b9a3, #6e5a45)' },
-  { to: '/contacto', word: 'Contacto', chip: 'linear-gradient(150deg, #b5aa98, #5f564a)' },
+  { to: '/enoturismo', word: 'Enoturismo', chip: `url(${chipEnoturismo})` },
+  { to: '/vinos', word: 'Vinos', chip: `url(${chipVinos})` },
+  { to: '/restaurante', word: 'Restaurante', chip: `url(${chipRestaurante})` },
+  { to: '/contacto', word: 'Contacto', chip: `url(${chipContacto})` },
 ];
 
 const pad = (n: number) => String(n).padStart(2, '0');
