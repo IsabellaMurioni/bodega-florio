@@ -115,12 +115,9 @@
     padding-inline: 20px;
   }
 
-  /* A bit bigger, justified so every line is as wide as the next; the last one centered
-     (isa, 09/12/2026). */
+  /* A bit bigger than before (isa, 09/12/2026). */
   .sentence {
     font-size: clamp(33px, 10.4vw, 48px);
-    text-align: justify;
-    text-align-last: center;
   }
 
   .cue {
