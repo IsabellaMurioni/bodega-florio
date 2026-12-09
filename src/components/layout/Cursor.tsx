@@ -23,7 +23,7 @@ const parseColor = (color: string) => {
   const match = color.match(/rgba?\(([^)]+)\)/);
   if (!match) return null;
   const [r, g, b, a = 1] = match[1].split(/[\s,/]+/).map(Number);
-  return { lum: 0.2126 * r + 0.7152 * g + 0.0722 * b, a };
+  return { lum: 0.2126 * r + 0.7152 * g + 0.0722 * b, a, warm: r - b > 60 };
 };
 
 /** True when the first painted background under `el` is dark. */
@@ -69,6 +69,9 @@ function Cursor() {
     let y = -300;
     let gx = x;
     let gy = y;
+    // The fill spot's own position, easing toward the pointer for a liquid follow.
+    let sx = x;
+    let sy = y;
     let frame = 0;
     let lastTone = 0;
     let magnet: HTMLElement | null = null;
@@ -89,24 +92,34 @@ function Cursor() {
       magnet = null;
     };
 
-    // Point the fill spot of each text holder at the pointer, in its own coordinates.
+    // Point the fill spot of each text holder at (sx, sy), in its own coordinates.
     const aimFill = () => {
       for (const el of holders) {
         const box = el.getBoundingClientRect();
-        el.style.setProperty('--mx', `${x - box.left}px`);
-        el.style.setProperty('--my', `${y - box.top}px`);
+        el.style.setProperty('--mx', `${sx - box.left}px`);
+        el.style.setProperty('--my', `${sy - box.top}px`);
       }
     };
 
     const enterTitle = (next: Element) => {
       title = next;
       holders = textHolders(next);
-      const light = (parseColor(getComputedStyle(next).color)?.lum ?? 0) > 160;
+      // Bordeaux titles fill gold, white titles light gold, gold titles (Nuestros vinos) white.
+      const ink = parseColor(getComputedStyle(next).color);
+      const light = (ink?.lum ?? 0) > 160;
+      const fill =
+        light && ink?.warm
+          ? 'var(--color-white)'
+          : light
+            ? 'var(--fill-light)'
+            : 'var(--fill-dark)';
       for (const el of holders) {
         clearTimeout(fading.get(el));
         fading.delete(el);
-        el.style.setProperty('--fill-color', light ? 'var(--fill-light)' : 'var(--fill-dark)');
+        el.style.setProperty('--fill-color', fill);
       }
+      sx = x;
+      sy = y;
       aimFill();
       // Next frame, so the spot starts where the pointer is and only its size animates in.
       const entering = holders;
@@ -131,12 +144,18 @@ function Cursor() {
     };
 
     const tick = () => {
-      // The glow eases toward the pointer; the dot is exact.
+      // The glow and the fill spot ease toward the pointer; the dot is exact.
       gx += (x - gx) * 0.14;
       gy += (y - gy) * 0.14;
+      sx += (x - sx) * 0.12;
+      sy += (y - sy) * 0.12;
       dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
-      frame = Math.abs(x - gx) + Math.abs(y - gy) > 0.1 ? requestAnimationFrame(tick) : 0;
+      if (title) aimFill();
+      const moving =
+        Math.abs(x - gx) + Math.abs(y - gy) > 0.1 ||
+        (title !== null && Math.abs(x - sx) + Math.abs(y - sy) > 0.1);
+      frame = moving ? requestAnimationFrame(tick) : 0;
     };
 
     const onMove = (event: PointerEvent) => {
@@ -177,8 +196,6 @@ function Cursor() {
       if (nextTitle !== title) {
         if (title) leaveTitle();
         if (nextTitle) enterTitle(nextTitle);
-      } else if (title) {
-        aimFill();
       }
     };
 
@@ -189,7 +206,7 @@ function Cursor() {
     };
     // Scrolling moves the title under a still pointer: keep the spot under it.
     const onScroll = () => {
-      if (title) aimFill();
+      if (title && !frame) aimFill();
     };
     const onDown = () => root.setAttribute('data-cursor-down', '');
     const onUp = () => root.removeAttribute('data-cursor-down');
