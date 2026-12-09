@@ -1,43 +1,140 @@
+/* Wine level, 0 (empty) to 1 (full); registered so it can transition. */
+@property --fill {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 .loader {
+  --fill: 0;
+  --wave-h: 48px;
   position: fixed;
   inset: 0;
   z-index: 300; /* above the nav (100) and the page curtain (200) */
-  display: grid;
-  place-items: center;
-  background-color: var(--color-bordeaux);
-  transition: opacity var(--dur-ui) var(--ease-ui);
+  background-color: var(--color-white);
 }
 
+/* Rises to about 70% while the page loads, then fills up once it is ready. */
+.rising {
+  --fill: 0.72;
+  transition: --fill 1.2s cubic-bezier(0.3, 0.6, 0.4, 1);
+}
+
+.full {
+  --fill: 1;
+  transition: --fill 0.5s var(--ease-ui);
+}
+
+/* The whole wine layer slides up and away, its wavy edge last. */
 .leaving {
-  opacity: 0;
+  --fill: 1;
   pointer-events: none;
+  transform: translateY(calc(-100% - var(--wave-h)));
+  transition: transform 0.9s var(--ease-curtain);
 }
 
+/* The Florio mark, tinted through a mask so one image gives both colors. */
 .mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
   width: 56px;
   height: 56px;
-  /* A rotating "F" reads oddly, so the mark breathes instead. */
-  animation: breathe 1.8s var(--ease-ui) infinite alternate;
+  margin: -28px 0 0 -28px;
+  mask: var(--mark) center / contain no-repeat;
 }
 
-@keyframes breathe {
-  from {
-    opacity: 0.55;
-    transform: scale(0.92);
-  }
+.markBordeaux {
+  background-color: var(--color-bordeaux);
+}
 
+.markWhite {
+  background-color: var(--color-white);
+}
+
+/* The wine body, clipped to its level; the white mark inside never moves. */
+.wine {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-bordeaux);
+  clip-path: inset(calc((1 - var(--fill)) * 100%) 0 0 0);
+}
+
+/* The surface rides on the level, just above the body. */
+.surface {
+  position: absolute;
+  top: calc((1 - var(--fill)) * 100%);
+  left: 0;
+  width: 100%;
+  height: var(--wave-h);
+  overflow: hidden;
+  transform: translateY(calc(1px - var(--wave-h)));
+}
+
+/* Hangs below the layer, upside down, for the exit. */
+.tail {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: var(--wave-h);
+  overflow: hidden;
+  transform: translateY(-1px) scaleY(-1);
+}
+
+/* Two periods wide, drifting by one period in a loop. */
+.wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  animation: drift 2.4s linear infinite;
+}
+
+.waveFront {
+  fill: var(--color-bordeaux);
+}
+
+/* A darker, slower wave behind, a little higher and drifting the other way, for depth. */
+.waveBack {
+  bottom: 10px;
+  fill: var(--color-bordeaux-dark);
+  animation-duration: 3.6s;
+  animation-direction: reverse;
+}
+
+@keyframes drift {
   to {
-    opacity: 1;
-    transform: scale(1);
+    transform: translateX(-50%);
   }
 }
 
+/* Reduced motion: bordeaux screen with the white mark, then a short fade. */
 @media (prefers-reduced-motion: reduce) {
-  .loader {
-    transition-duration: 0.2s !important;
+  .loader,
+  .rising,
+  .full {
+    transition: none;
   }
 
-  .mark {
+  .wine {
+    clip-path: none;
+  }
+
+  .surface,
+  .tail,
+  .markBordeaux {
+    display: none;
+  }
+
+  .wave {
     animation: none;
+  }
+
+  .leaving {
+    opacity: 0;
+    transform: none;
+    transition: opacity 0.2s var(--ease-ui);
   }
 }
