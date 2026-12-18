@@ -40,23 +40,47 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  cursor: grab;
 }
 
-.viewport:active {
-  cursor: grabbing;
-}
-
+/* Slides stacked in the same frame, crossfading (same format as the Menú Madero slideshow). */
 .track {
-  display: flex;
+  position: relative;
   height: 100%;
   touch-action: pan-y pinch-zoom;
 }
 
 .slide {
-  flex: 0 0 100%;
-  min-width: 0;
-  height: 100%;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-ui);
+}
+
+.slideOn {
+  opacity: 1;
+}
+
+.dots {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+  translate: -50% 0;
+}
+
+.dot,
+.dotOn {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: rgb(255 255 255 / 0.5);
+  transition: background-color 0.4s var(--ease-ui);
+}
+
+.dotOn {
+  background-color: var(--color-white);
 }
 
 .photo {
@@ -65,25 +89,6 @@
   height: 100%;
   object-fit: cover;
   border-radius: 0;
-}
-
-.controls {
-  position: absolute;
-  right: 24px;
-  bottom: 24px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.counter {
-  margin-right: 8px;
-  color: var(--color-white);
-  /* Reads over light photos too. */
-  text-shadow: 0 1px 6px rgb(0 0 0 / 0.5);
-  font-size: 12px;
-  font-weight: var(--ui-weight);
-  letter-spacing: var(--label-tracking);
 }
 
 @media (max-width: 760px) {
@@ -99,10 +104,5 @@
   .slider {
     min-height: 0;
     aspect-ratio: 4 / 5;
-  }
-
-  .controls {
-    right: 16px;
-    bottom: 16px;
   }
 }

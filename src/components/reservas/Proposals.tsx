@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import Button from '@/components/ui/Button';
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder';
 import Reveal from '@/components/ui/Reveal';
@@ -9,7 +10,8 @@ import styles from './Proposals.module.css';
 
 const turismo = contactReasons.find((reason) => reason.id === 'turismo');
 
-// Proposal photos, named by proposal id (e.g. page-enoturismo/visita-dinamica.webp, 4:3).
+// Proposal photos, named by proposal id (e.g. page-enoturismo/visita-dinamica.webp, 4:3). Extra
+// photos named <id>-2.webp, <id>-3.webp... turn that proposal's photo into a slideshow.
 const photos = Object.fromEntries(
   Object.entries(
     import.meta.glob<string>('@/assets/images/{page-enoturismo,page-restaurante}/*.webp', {
@@ -18,6 +20,51 @@ const photos = Object.fromEntries(
     }),
   ).map(([path, url]) => [path.split('/').pop()!.replace('.webp', ''), url]),
 );
+
+const photosOf = (id: string) =>
+  [photos[id], ...[2, 3, 4, 5].map((n) => photos[`${id}-${n}`])].filter(Boolean) as string[];
+
+const SLIDE_MS = 8000;
+
+const reduceMotion =
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Several photos of one proposal, crossfading every 8 s (still with reduced motion). */
+function Slideshow({ srcs, label }: { srcs: string[]; label: string }) {
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    if (reduceMotion) return;
+    const timer = setInterval(() => setCurrent((n) => (n + 1) % srcs.length), SLIDE_MS);
+    return () => clearInterval(timer);
+  }, [srcs.length]);
+
+  return (
+    <div
+      className={styles.slideshow}
+      role="group"
+      aria-roledescription="carrusel"
+      aria-label={label}
+    >
+      {srcs.map((src, i) => (
+        <img
+          key={src}
+          src={src}
+          alt={i === 0 ? label : ''}
+          aria-hidden={i === current ? undefined : true}
+          loading="lazy"
+          decoding="async"
+          className={i === current ? `${styles.slide} ${styles.slideOn}` : styles.slide}
+        />
+      ))}
+      <div className={styles.dots} aria-hidden="true">
+        {srcs.map((src, i) => (
+          <span key={src} className={i === current ? styles.dotOn : styles.dot} />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 interface ProposalsProps {
   /** Id of the section heading (also the anchor). */
@@ -55,12 +102,16 @@ function Proposals({ id, heading, label, lead, items }: ProposalsProps) {
           return (
             <li key={item.id} className={styles.row}>
               <Reveal className={styles.media}>
-                <ImagePlaceholder
-                  label={title}
-                  ratio="4 / 3"
-                  className={styles.photo}
-                  src={photos[item.id]}
-                />
+                {photosOf(item.id).length > 1 ? (
+                  <Slideshow srcs={photosOf(item.id)} label={title} />
+                ) : (
+                  <ImagePlaceholder
+                    label={title}
+                    ratio="4 / 3"
+                    className={styles.photo}
+                    src={photos[item.id]}
+                  />
+                )}
               </Reveal>
 
               <div className={styles.body}>

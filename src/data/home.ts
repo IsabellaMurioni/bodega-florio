@@ -20,10 +20,9 @@ export const homeEnoturismo = {
   // Alt text per slide, in order; the media are assets/images/enoturismo-carrusel/<n>.webp
   // (or <n>.mp4 + <n>-poster.webp for a video), n starting at 1.
   slides: [
-    'Auto antiguo en el salón de la bodega',
-    'Revista antigua de Florio entre botellas de la casa',
-    'Visita guiada por la bodega',
     'Manos sosteniendo un racimo de uvas tintas en el viñedo',
+    'Visita guiada por la bodega',
+    'Grupo de visitantes bajo el arco de la bodega',
     'Cava subterránea con botellas y barricas',
   ],
 };
@@ -44,7 +43,7 @@ export const homePassion = {
 export const homeGastronomy = {
   bigTitle: 'Gastronomía',
   eyebrow: 'Restaurante',
-  titleLines: ['Una mesa', 'entre los viñedos'],
+  titleLines: ['Una mesa', 'con historia'],
   text: 'Cocina de estación, productos de la zona y nuestros vinos en la mesa. Reservá tu lugar para almorzar en la bodega.', // placeholder
   cta: { label: 'Reservar mesa', to: '/restaurante' },
   // Alt texts for the three media (photos and a muted loop video, in assets/images/gastronomia).

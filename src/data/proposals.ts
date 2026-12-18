@@ -14,7 +14,7 @@ export const reservasSobremesa: Sobremesa = {
   eyebrow: 'Restaurante Florio',
   parts: [
     'Una mesa larga,',
-    { photo: 'Mesa larga puesta entre los viñedos', video: mesaVideo, poster: mesaPoster },
+    { photo: 'Mesa larga puesta en el restaurante', video: mesaVideo, poster: mesaPoster },
     'un vino de la casa',
     { photo: 'Copa de vino Florio', video: vinoVideo, poster: vinoPoster, position: 'center 58%' },
     'y una tarde',
@@ -28,10 +28,7 @@ export const reservasSobremesa: Sobremesa = {
   ],
 };
 
-/** Restaurant phone, shown as written locally and dialled in international format. */
-export const restaurantPhone = { display: '261 661 4184', tel: '+542616614184' };
-
-// Restaurant bookings go through the "Turismo y restaurante" WhatsApp.
+// The restaurant uses the "Turismo y restaurante" number for calls and WhatsApp (isa, 14/12/2026).
 const comedor = contactReasons.find((reason) => reason.id === 'turismo');
 
 /** "Reservá tu mesa" band on Reservas: the three booking channels as a row of cells. */
@@ -39,14 +36,14 @@ export const reservasBooking: BookingBandContent = {
   title: 'Reservá tu mesa',
   titleFit: 7.9,
   channels: [
-    {
-      label: 'Llamar',
-      icon: 'phone',
-      detail: restaurantPhone.display,
-      href: `tel:${restaurantPhone.tel}`,
-    },
     ...(comedor
       ? [
+          {
+            label: 'Llamar',
+            icon: 'phone' as const,
+            detail: comedor.display,
+            href: `tel:${comedor.whatsapp}`,
+          },
           {
             label: 'WhatsApp',
             icon: 'whatsapp' as const,
@@ -129,7 +126,7 @@ export const diningProposals: Proposal[] = [
       { label: 'Entrada', text: '1 empanada mendocina casera con vino Moscato.' },
       {
         label: 'Principal',
-        text: 'Pollo al disco o canelones de ricota y verdura con salsa filetto, acompañado de vino Malbec o vino dulce natural.',
+        text: 'Bondiola de cerdo braseada con reducción de vino y papas rústicas o canelones de ricota y verdura con salsa filetto, acompañado de vino Malbec o vino dulce natural.',
       },
       {
         label: 'Postre',

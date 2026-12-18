@@ -45,7 +45,14 @@ function EyeIcon() {
  * and "Comprar". On desktop a 60px white "eye" circle follows the pointer over the bottles.
  */
 function WineSlider({ wines }: { wines: Wine[] }) {
-  const [emblaRef, embla] = useEmblaCarousel({ align: 'center', loop: wines.length > 2 });
+  // A short line (2 to 4 wines) fits the viewport, and Embla would then collapse it to one snap
+  // with the first bottle at the left edge and no way to move. containScroll: false keeps one
+  // centered snap per wine; loop only once there are enough wines to fill both sides.
+  const [emblaRef, embla] = useEmblaCarousel({
+    align: 'center',
+    containScroll: false,
+    loop: wines.length >= 5,
+  });
   const [index, setIndex] = useState(0);
   const cursorRef = useRef<HTMLSpanElement>(null);
   const { search } = useLocation();

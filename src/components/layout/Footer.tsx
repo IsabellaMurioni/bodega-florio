@@ -14,11 +14,13 @@ const year = new Date().getFullYear();
 type FooterIcon = 'phone' | 'pin' | 'mail';
 /** An item with `to` is an internal route, with `href` an external link, with neither plain text. */
 type FooterItem = { label: string; to?: string; href?: string; icon?: FooterIcon; email?: boolean };
-type FooterColumn = { title: string; to?: string; items: FooterItem[] };
+/** A column heading links to `to` (route) or `href` (external, new tab) when given. */
+type FooterColumn = { title: string; to?: string; href?: string; items: FooterItem[] };
 
 const columns: FooterColumn[] = [
   {
     title: 'Vinos',
+    to: '/vinos',
     items: wineCategories.map(({ id, label }) => ({ label, to: `/vinos?linea=${id}` })),
   },
   {
@@ -39,6 +41,7 @@ const columns: FooterColumn[] = [
   },
   {
     title: 'Comprar',
+    href: TIENDA_URL,
     items: [
       { label: 'Tienda online ↗', href: TIENDA_URL },
       // Label only; the link opens WhatsApp.
@@ -184,9 +187,19 @@ function Footer() {
         </Reveal>
 
         <div className={styles.columns}>
-          {columns.map(({ title, to, items }, i) => (
+          {columns.map(({ title, to, href, items }, i) => (
             <Reveal key={title} delay={120 + i * 100} className={styles.column}>
-              <h2 className={styles.heading}>{to ? <Link to={to}>{title}</Link> : title}</h2>
+              <h2 className={styles.heading}>
+                {to ? (
+                  <Link to={to}>{title}</Link>
+                ) : href ? (
+                  <a href={href} target="_blank" rel="noopener noreferrer">
+                    {title}
+                  </a>
+                ) : (
+                  title
+                )}
+              </h2>
               <ul className={styles.list}>
                 {items.map((item) => (
                   <li key={item.label}>
@@ -200,7 +213,6 @@ function Footer() {
 
         <p className={styles.legal}>
           <span>© {year} Bodega Florio</span>
-          <span>Desde 1912</span>
           <span>Beber con moderación. Prohibida su venta a menores de 18 años.</span>
         </p>
       </div>

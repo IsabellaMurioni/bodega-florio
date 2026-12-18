@@ -1,30 +1,10 @@
-import { useCallback, useEffect, useState } from 'react';
-import useEmblaCarousel from 'embla-carousel-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Button from '@/components/ui/Button';
-import IconButton from '@/components/ui/IconButton';
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder';
 import Reveal from '@/components/ui/Reveal';
 import RevealText from '@/components/ui/RevealText';
 import { homeEnoturismo } from '@/data/home';
 import styles from './EnoturismoSplit.module.css';
-
-const pad = (n: number) => String(n).padStart(2, '0');
-
-function Arrow({ flip = false }: { flip?: boolean }) {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.4"
-      style={flip ? { transform: 'scaleX(-1)' } : undefined}
-    >
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
 
 // Slide media by position: "1.webp", or "4.mp4" with "4-poster.webp" for a muted loop video.
 const media = Object.fromEntries(
@@ -73,24 +53,28 @@ function SlideMedia({ n, label }: { n: number; label: string }) {
   return <ImagePlaceholder label={label} ratio="auto" className={styles.photo} />;
 }
 
-/** 50/50: text on white on the left, a full-height looping photo slider on the right. */
+const SLIDE_MS = 8000;
+
+/**
+ * 50/50: text on white on the left, a full-height photo slideshow on the right. Same format as
+ * the Menú Madero slideshow: crossfade, autoplay every 8 s and dots; a swipe still moves it
+ * by hand. Autoplay pauses on hover or focus and is off with reduced motion.
+ */
 function EnoturismoSplit() {
-  const [emblaRef, embla] = useEmblaCarousel({ loop: true });
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const total = homeEnoturismo.slides.length;
+  const swipeX = useRef<number | null>(null);
 
+  const prev = useCallback(() => setIndex((n) => (n - 1 + total) % total), [total]);
+  const next = useCallback(() => setIndex((n) => (n + 1) % total), [total]);
+
+  // Restarts after every change, so a manual step also gets its full 8 s.
   useEffect(() => {
-    if (!embla) return;
-    const onSelect = () => setIndex(embla.selectedScrollSnap());
-    onSelect();
-    embla.on('select', onSelect);
-    return () => {
-      embla.off('select', onSelect);
-    };
-  }, [embla]);
-
-  const prev = useCallback(() => embla?.scrollPrev(), [embla]);
-  const next = useCallback(() => embla?.scrollNext(), [embla]);
+    if (reduceMotion || paused) return;
+    const timer = setTimeout(next, SLIDE_MS);
+    return () => clearTimeout(timer);
+  }, [index, paused, next]);
 
   return (
     <section className={styles.split} aria-labelledby="home-enoturismo-title">
@@ -114,32 +98,41 @@ function EnoturismoSplit() {
         aria-roledescription="carrusel"
         aria-label="Fotos de la bodega"
       >
-        <div className={styles.viewport} ref={emblaRef}>
+        <div
+          className={styles.viewport}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={() => setPaused(false)}
+          onPointerDown={(event) => {
+            swipeX.current = event.clientX;
+          }}
+          onPointerUp={(event) => {
+            if (swipeX.current === null) return;
+            const dx = event.clientX - swipeX.current;
+            swipeX.current = null;
+            if (Math.abs(dx) > 40) (dx < 0 ? next : prev)();
+          }}
+        >
           <div className={styles.track}>
             {homeEnoturismo.slides.map((label, i) => (
               <div
                 key={label}
-                className={styles.slide}
+                className={i === index ? `${styles.slide} ${styles.slideOn}` : styles.slide}
                 role="group"
                 aria-roledescription="foto"
                 aria-label={`${i + 1} de ${total}`}
+                aria-hidden={i === index ? undefined : true}
               >
                 <SlideMedia n={i + 1} label={label} />
               </div>
             ))}
           </div>
-        </div>
-
-        <div className={styles.controls}>
-          <span className={styles.counter} aria-live="polite">
-            {pad(index + 1)}/{pad(total)}
-          </span>
-          <IconButton label="Foto anterior" onClick={prev}>
-            <Arrow flip />
-          </IconButton>
-          <IconButton label="Foto siguiente" onClick={next}>
-            <Arrow />
-          </IconButton>
+          <div className={styles.dots} aria-hidden="true">
+            {homeEnoturismo.slides.map((label, i) => (
+              <span key={label} className={i === index ? styles.dotOn : styles.dot} />
+            ))}
+          </div>
         </div>
       </div>
     </section>
