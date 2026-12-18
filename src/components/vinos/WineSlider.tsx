@@ -45,15 +45,20 @@ function EyeIcon() {
  * and "Comprar". On desktop a 60px white "eye" circle follows the pointer over the bottles.
  */
 function WineSlider({ wines }: { wines: Wine[] }) {
-  // A short line (2 to 4 wines) fits the viewport, and Embla would then collapse it to one snap
-  // with the first bottle at the left edge and no way to move. containScroll: false keeps one
-  // centered snap per wine; loop only once there are enough wines to fill both sides.
+  // Embla can only loop when the slides overflow the viewport. A line of 3 or 4 wines is shown
+  // twice (copies are hidden from screen readers) so it loops like the rest, with the last wine
+  // on the left of the first. A line of 2 does not loop; containScroll: false keeps every wine
+  // on its own centered snap instead of collapsing a short line to the left edge.
+  const n = wines.length;
+  const copies = n >= 3 && n < 5 ? 2 : 1;
+  const slides = Array.from({ length: copies }, () => wines).flat();
   const [emblaRef, embla] = useEmblaCarousel({
     align: 'center',
     containScroll: false,
-    loop: wines.length >= 5,
+    loop: n >= 3,
   });
-  const [index, setIndex] = useState(0);
+  const [slideIndex, setIndex] = useState(0);
+  const index = slideIndex % n;
   const cursorRef = useRef<HTMLSpanElement>(null);
   const { search } = useLocation();
   const active = wines[index] ?? wines[0];
@@ -151,13 +156,14 @@ function WineSlider({ wines }: { wines: Wine[] }) {
           aria-label="Usá las flechas para recorrer los vinos"
         >
           <div className={styles.track}>
-            {wines.map((wine, i) => (
+            {slides.map((wine, i) => (
               <div
-                key={wine.id}
-                className={i === index ? `${styles.slide} ${styles.current}` : styles.slide}
+                key={`${wine.id}-${Math.floor(i / n)}`}
+                className={i === slideIndex ? `${styles.slide} ${styles.current}` : styles.slide}
                 role="group"
                 aria-roledescription="vino"
-                aria-label={`${wine.name}, ${i + 1} de ${wines.length}`}
+                aria-label={`${wine.name}, ${(i % n) + 1} de ${n}`}
+                aria-hidden={i >= n ? true : undefined}
                 onClick={() => embla?.scrollTo(i)}
               >
                 <WineBottle
@@ -184,7 +190,8 @@ function WineSlider({ wines }: { wines: Wine[] }) {
             className={i === index ? `${styles.dot} ${styles.dotActive}` : styles.dot}
             aria-label={wine.name}
             aria-current={i === index}
-            onClick={() => embla?.scrollTo(i)}
+            // Go to this wine in the copy currently on screen.
+            onClick={() => embla?.scrollTo(slideIndex - index + i)}
           />
         ))}
       </div>
