@@ -79,7 +79,7 @@
 
 .pair {
   /* Fills most of the width; capped by height so two lines fit on short screens. */
-  font-size: clamp(96px, min(16vw, 25svh), 260px);
+  font-size: clamp(80px, min(13.5vw, 21svh), 220px);
   line-height: 0.9;
   /* Soft shadow so the title reads over bright skies. A filter on the pair (not text-shadow on
      the words), so it follows the hover fill instead of showing through it as grey. */
@@ -131,7 +131,7 @@
   }
 
   .pair {
-    font-size: min(96px, 25vw);
+    font-size: min(82px, 21vw);
   }
 
   .text {
