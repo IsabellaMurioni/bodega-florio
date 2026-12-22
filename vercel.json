@@ -1,3 +1,66 @@
 {
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/generosos.html", "destination": "/vinos?linea=generosos", "permanent": true },
+    { "source": "/spumanti.html", "destination": "/vinos?linea=espumante", "permanent": true },
+    { "source": "/varietal.html", "destination": "/vinos?linea=tintos", "permanent": true },
+    { "source": "/dolce.html", "destination": "/vinos?linea=dulces", "permanent": true },
+    {
+      "source": "/industriales.html",
+      "destination": "/vinos?linea=industriales",
+      "permanent": true
+    },
+    { "source": "/moscato.html", "destination": "/vinos/moscato", "permanent": true },
+    { "source": "/marsala.html", "destination": "/vinos/marsala", "permanent": true },
+    { "source": "/oporto.html", "destination": "/vinos/oporto", "permanent": true },
+    { "source": "/jerez.html", "destination": "/vinos/jerez", "permanent": true },
+    { "source": "/mistela.html", "destination": "/vinos/mistela", "permanent": true },
+    {
+      "source": "/espumantemadero.html",
+      "destination": "/vinos/espumante-madero",
+      "permanent": true
+    },
+    { "source": "/nebiolo.html", "destination": "/vinos/nebiolo", "permanent": true },
+    {
+      "source": "/gambadi.html",
+      "destination": "/vinos/gamba-di-pernice-rosado",
+      "permanent": true
+    },
+    {
+      "source": "/gambatinto.html",
+      "destination": "/vinos/gamba-di-pernice-tinto",
+      "permanent": true
+    },
+    { "source": "/extrabrut.html", "destination": "/vinos/extra-brut", "permanent": true },
+    { "source": "/malbec.html", "destination": "/vinos/malbec", "permanent": true },
+    {
+      "source": "/maderotinto.html",
+      "destination": "/vinos/madero-roble-frances",
+      "permanent": true
+    },
+    { "source": "/patero.html", "destination": "/vinos/patero", "permanent": true },
+    { "source": "/targaflorio.html", "destination": "/vinos?linea=tintos", "permanent": true },
+    {
+      "source": "/maderogranreserva.html",
+      "destination": "/vinos?linea=tintos",
+      "permanent": true
+    },
+    { "source": "/dolceflorio.html", "destination": "/vinos/dolce-florio", "permanent": true },
+    {
+      "source": "/dolcefloriorosado.html",
+      "destination": "/vinos/dolce-florio-rosado",
+      "permanent": true
+    },
+    { "source": "/maderoblanco.html", "destination": "/vinos?linea=dulces", "permanent": true },
+    { "source": "/oporto5.html", "destination": "/vinos/oporto-x5l", "permanent": true },
+    { "source": "/oportox5.html", "destination": "/vinos/oporto-x5l", "permanent": true },
+    { "source": "/oportox20.html", "destination": "/vinos/oporto-x20l", "permanent": true },
+    { "source": "/marsalax5.html", "destination": "/vinos/marsala-x5l", "permanent": true },
+    { "source": "/marsalax20.html", "destination": "/vinos/marsala-x20l", "permanent": true },
+    { "source": "/receta1.html", "destination": "/vinos", "permanent": true },
+    { "source": "/receta2.html", "destination": "/vinos", "permanent": true },
+    { "source": "/receta3.html", "destination": "/vinos", "permanent": true },
+    { "source": "/receta4.html", "destination": "/vinos", "permanent": true }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
